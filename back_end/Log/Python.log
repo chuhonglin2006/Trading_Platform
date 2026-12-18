@@ -1,0 +1,295 @@
+2026-12-16 08:23:22 | INFO     | uvicorn.error | Started server process [16540]
+2026-12-16 08:23:22 | INFO     | uvicorn.error | Waiting for application startup.
+2026-12-16 08:23:22 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-16 08:23:22 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-16 08:23:22 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-16 08:23:22 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-16 08:23:22 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-16 08:23:22 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-16 08:23:22 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-16 08:23:22 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-16 08:23:22 | INFO     | uvicorn.error | Application startup complete.
+2026-12-16 08:23:22 | INFO     | uvicorn.error | Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-16 08:23:32 | INFO     | backend.python.__main__ | HTTP请求 request_id=c26f570a3e97 method=GET path=/api/products/categories status=200 duration_ms=3.8 client=127.0.0.1
+2026-12-16 08:23:32 | INFO     | backend.python.__main__ | HTTP请求 request_id=03c98d0ebd1a method=GET path=/api/products status=200 duration_ms=9.6 client=127.0.0.1
+2026-12-16 08:23:32 | INFO     | backend.python.__main__ | HTTP请求 request_id=56191e3b6dcc method=GET path=/api/announcements status=200 duration_ms=38.5 client=127.0.0.1
+2026-12-16 08:23:32 | WARNING  | backend.python.__main__ | HTTP请求 request_id=3c062ef9133e method=GET path=/api/products/campuses status=422 duration_ms=1.2 client=127.0.0.1
+2026-12-16 08:23:52 | WARNING  | backend.python.__main__ | HTTP请求 request_id=ce4e7dfee33d method=POST path=/api/auth/login status=422 duration_ms=1.5 client=127.0.0.1
+2026-12-16 08:23:55 | WARNING  | backend.python.__main__ | HTTP请求 request_id=dd366f0a5250 method=POST path=/api/auth/login status=422 duration_ms=0.9 client=127.0.0.1
+2026-12-16 08:23:55 | WARNING  | backend.python.__main__ | HTTP请求 request_id=a7ef2ad6da03 method=POST path=/api/auth/login status=422 duration_ms=1.0 client=127.0.0.1
+2026-12-16 08:25:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=cae69be781d8 method=GET path=/api/announcements status=200 duration_ms=2.4 client=127.0.0.1
+2026-12-16 08:25:22 | WARNING  | backend.python.__main__ | HTTP请求 request_id=8c7f3e02fae5 method=GET path=/api/products/campuses status=422 duration_ms=1.4 client=127.0.0.1
+2026-12-16 08:25:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=21bdd05763a7 method=GET path=/api/captcha status=200 duration_ms=19.8 client=127.0.0.1
+2026-12-16 08:25:27 | INFO     | backend.python.__main__ | HTTP请求 request_id=84f82528ebcd method=GET path=/api/captcha status=200 duration_ms=3.3 client=127.0.0.1
+2026-12-16 08:25:27 | INFO     | backend.python.__main__ | HTTP请求 request_id=f4b7b0935b9a method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:25:27 | INFO     | backend.python.__main__ | HTTP请求 request_id=0d2896783c17 method=GET path=/api/captcha status=200 duration_ms=3.2 client=127.0.0.1
+2026-12-16 08:25:27 | INFO     | backend.python.__main__ | HTTP请求 request_id=2c3bd5113062 method=GET path=/api/captcha status=200 duration_ms=3.4 client=127.0.0.1
+2026-12-16 08:25:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=b4ec8a7f3728 method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:25:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=0368e5a75afa method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:25:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=6207a24e9920 method=GET path=/api/captcha status=200 duration_ms=3.4 client=127.0.0.1
+2026-12-16 08:25:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=72b9052329e2 method=GET path=/api/captcha status=200 duration_ms=2.6 client=127.0.0.1
+2026-12-16 08:25:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=dd4f93f27d9b method=GET path=/api/captcha status=200 duration_ms=2.9 client=127.0.0.1
+2026-12-16 08:25:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=e37455a38e8c method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:25:29 | INFO     | backend.python.__main__ | HTTP请求 request_id=2037510d2737 method=GET path=/api/captcha status=200 duration_ms=2.6 client=127.0.0.1
+2026-12-16 08:25:29 | INFO     | backend.python.__main__ | HTTP请求 request_id=6f01b58ec38b method=GET path=/api/captcha status=200 duration_ms=3.1 client=127.0.0.1
+2026-12-16 08:25:29 | INFO     | backend.python.__main__ | HTTP请求 request_id=290a26e8558f method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:25:29 | INFO     | backend.python.__main__ | HTTP请求 request_id=bc93d28632a9 method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:25:31 | INFO     | backend.python.__main__ | HTTP请求 request_id=fa18a00e6bdd method=GET path=/api/products/categories status=200 duration_ms=1.7 client=127.0.0.1
+2026-12-16 08:25:31 | INFO     | backend.python.__main__ | HTTP请求 request_id=37ae38da6cf4 method=GET path=/api/products status=200 duration_ms=4.6 client=127.0.0.1
+2026-12-16 08:25:35 | WARNING  | backend.python.__main__ | HTTP请求 request_id=ed6b348ea7ae method=GET path=/downloads/releases.json status=404 duration_ms=1.2 client=127.0.0.1
+2026-12-16 08:25:37 | INFO     | backend.python.__main__ | HTTP请求 request_id=530151ef0ad3 method=GET path=/api/products status=200 duration_ms=2.1 client=127.0.0.1
+2026-12-16 08:25:37 | INFO     | backend.python.__main__ | HTTP请求 request_id=0770a0d39f44 method=GET path=/api/products/categories status=200 duration_ms=1.4 client=127.0.0.1
+2026-12-16 08:27:20 | INFO     | backend.python.__main__ | HTTP请求 request_id=e0f78f6407fe method=GET path=/api/announcements status=200 duration_ms=3.4 client=127.0.0.1
+2026-12-16 08:27:20 | INFO     | backend.python.__main__ | HTTP请求 request_id=ecfc1ecccb39 method=GET path=/api/products/categories status=200 duration_ms=1.2 client=127.0.0.1
+2026-12-16 08:27:20 | INFO     | backend.python.__main__ | HTTP请求 request_id=1ce0f5b3ebb4 method=GET path=/api/products status=200 duration_ms=6.6 client=127.0.0.1
+2026-12-16 08:27:20 | WARNING  | backend.python.__main__ | HTTP请求 request_id=724e374f347c method=GET path=/api/products/campuses status=422 duration_ms=1.3 client=127.0.0.1
+2026-12-16 08:27:22 | WARNING  | backend.python.__main__ | HTTP请求 request_id=105508abcc0e method=GET path=/downloads/releases.json status=404 duration_ms=0.9 client=127.0.0.1
+2026-12-16 08:28:38 | INFO     | backend.python.__main__ | HTTP请求 request_id=bbbaf805f07f method=GET path=/api/announcements status=200 duration_ms=2.0 client=127.0.0.1
+2026-12-16 08:28:38 | INFO     | backend.python.__main__ | HTTP请求 request_id=ca6f87d81eda method=GET path=/api/products/categories status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-16 08:28:38 | INFO     | backend.python.__main__ | HTTP请求 request_id=cf468dae6f3a method=GET path=/api/products status=200 duration_ms=6.4 client=127.0.0.1
+2026-12-16 08:28:38 | WARNING  | backend.python.__main__ | HTTP请求 request_id=7aa27160dc42 method=GET path=/api/products/campuses status=422 duration_ms=1.2 client=127.0.0.1
+2026-12-16 08:28:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=6f860a497b19 method=GET path=/api/announcements status=200 duration_ms=1.2 client=127.0.0.1
+2026-12-16 08:28:40 | WARNING  | backend.python.__main__ | HTTP请求 request_id=82e37d018595 method=GET path=/api/products/campuses status=422 duration_ms=0.8 client=127.0.0.1
+2026-12-16 08:28:40 | WARNING  | backend.python.__main__ | HTTP请求 request_id=1e23e7f61f30 method=GET path=/downloads/releases.json status=404 duration_ms=0.7 client=127.0.0.1
+2026-12-16 08:31:04 | INFO     | uvicorn.error | Shutting down
+2026-12-16 08:31:04 | INFO     | uvicorn.error | Waiting for application shutdown.
+2026-12-16 08:31:04 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-16 08:31:04 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-16 08:31:04 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-16 08:31:04 | INFO     | uvicorn.error | Application shutdown complete.
+2026-12-16 08:31:04 | INFO     | uvicorn.error | Finished server process [16540]
+2026-12-16 08:33:43 | INFO     | uvicorn.error | Started server process [9904]
+2026-12-16 08:33:43 | INFO     | uvicorn.error | Waiting for application startup.
+2026-12-16 08:33:43 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-16 08:33:43 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-16 08:33:43 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-16 08:33:43 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-16 08:33:43 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-16 08:33:43 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-16 08:33:43 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-16 08:33:43 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-16 08:33:43 | INFO     | uvicorn.error | Application startup complete.
+2026-12-16 08:33:43 | INFO     | uvicorn.error | Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-16 08:33:44 | INFO     | backend.python.__main__ | HTTP请求 request_id=01cc5fcf6a95 method=GET path=/api/products status=200 duration_ms=5.2 client=127.0.0.1
+2026-12-16 08:33:44 | INFO     | backend.python.__main__ | HTTP请求 request_id=32893a38f746 method=GET path=/api/products/categories status=200 duration_ms=6.4 client=127.0.0.1
+2026-12-16 08:33:44 | INFO     | backend.python.__main__ | HTTP请求 request_id=9e505d505a76 method=GET path=/api/announcements status=200 duration_ms=23.3 client=127.0.0.1
+2026-12-16 08:33:47 | WARNING  | backend.python.__main__ | HTTP请求 request_id=953c1bccf898 method=GET path=/downloads/releases.json status=404 duration_ms=1.7 client=127.0.0.1
+2026-12-16 08:33:50 | INFO     | backend.python.__main__ | HTTP请求 request_id=96017b423dc9 method=GET path=/api/announcements status=200 duration_ms=0.9 client=127.0.0.1
+2026-12-16 08:33:50 | INFO     | backend.python.__main__ | HTTP请求 request_id=10eb5a0252aa method=GET path=/api/products/categories status=200 duration_ms=0.6 client=127.0.0.1
+2026-12-16 08:33:50 | INFO     | backend.python.__main__ | HTTP请求 request_id=378333fe0253 method=GET path=/api/products status=200 duration_ms=1.6 client=127.0.0.1
+2026-12-16 08:33:53 | INFO     | uvicorn.error | Shutting down
+2026-12-16 08:33:53 | INFO     | uvicorn.error | Waiting for application shutdown.
+2026-12-16 08:33:53 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-16 08:33:53 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-16 08:33:53 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-16 08:33:53 | INFO     | uvicorn.error | Application shutdown complete.
+2026-12-16 08:33:53 | INFO     | uvicorn.error | Finished server process [9904]
+2026-12-18 20:29:17 | INFO     | uvicorn.error | Started server process [19688]
+2026-12-18 20:29:17 | INFO     | uvicorn.error | Waiting for application startup.
+2026-12-18 20:29:17 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-18 20:29:17 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-18 20:29:17 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-18 20:29:17 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-18 20:29:17 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-18 20:29:17 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-18 20:29:17 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-18 20:29:17 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-18 20:29:17 | INFO     | uvicorn.error | Application startup complete.
+2026-12-18 20:29:17 | INFO     | uvicorn.error | Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-18 20:29:20 | INFO     | backend.python.__main__ | HTTP请求 request_id=c9191336006a method=GET path=/api/products status=200 duration_ms=8.7 client=127.0.0.1
+2026-12-18 20:29:20 | INFO     | backend.python.__main__ | HTTP请求 request_id=91174afaaafb method=GET path=/api/products/categories status=200 duration_ms=9.6 client=127.0.0.1
+2026-12-18 20:29:20 | INFO     | backend.python.__main__ | HTTP请求 request_id=39899dc2496a method=GET path=/api/announcements status=200 duration_ms=43.3 client=127.0.0.1
+2026-12-18 20:29:20 | WARNING  | backend.python.__main__ | HTTP请求 request_id=9939b84095be method=GET path=/api/products/campuses status=422 duration_ms=2.0 client=127.0.0.1
+2026-12-18 20:29:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=16424efb0ca9 method=GET path=/api/captcha status=200 duration_ms=29.6 client=127.0.0.1
+2026-12-18 20:29:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=70042e7dd7a3 method=GET path=/api/captcha status=200 duration_ms=3.6 client=127.0.0.1
+2026-12-18 20:29:23 | INFO     | backend.python.__main__ | HTTP请求 request_id=6958b8138b44 method=GET path=/api/captcha status=200 duration_ms=3.5 client=127.0.0.1
+2026-12-18 20:29:23 | INFO     | backend.python.__main__ | HTTP请求 request_id=e352273a8781 method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-18 20:29:23 | INFO     | backend.python.__main__ | HTTP请求 request_id=c73eea668dbc method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:23 | INFO     | backend.python.__main__ | HTTP请求 request_id=f9977e4f8362 method=GET path=/api/captcha status=200 duration_ms=3.3 client=127.0.0.1
+2026-12-18 20:29:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=1e34d87dded8 method=GET path=/api/captcha status=200 duration_ms=3.9 client=127.0.0.1
+2026-12-18 20:29:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=6d941e8c4531 method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=4a55f539c7e7 method=GET path=/api/captcha status=200 duration_ms=3.1 client=127.0.0.1
+2026-12-18 20:29:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=510ad4a4e5c6 method=GET path=/api/captcha status=200 duration_ms=3.0 client=127.0.0.1
+2026-12-18 20:29:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=8ebf34ae159e method=GET path=/api/captcha status=200 duration_ms=2.9 client=127.0.0.1
+2026-12-18 20:29:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=ffa0897f6d0b method=GET path=/api/captcha status=200 duration_ms=3.1 client=127.0.0.1
+2026-12-18 20:29:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=4ee684b92707 method=GET path=/api/captcha status=200 duration_ms=2.9 client=127.0.0.1
+2026-12-18 20:29:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=069c62e5efae method=GET path=/api/captcha status=200 duration_ms=2.5 client=127.0.0.1
+2026-12-18 20:29:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=9f2bfd03f0fa method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=4f27eac8fefe method=GET path=/api/captcha status=200 duration_ms=3.0 client=127.0.0.1
+2026-12-18 20:29:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=424b2367d9a6 method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:26 | INFO     | backend.python.__main__ | HTTP请求 request_id=24a8a04666ca method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:26 | INFO     | backend.python.__main__ | HTTP请求 request_id=7665a1c1c68e method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:26 | INFO     | backend.python.__main__ | HTTP请求 request_id=b3fcc95e3c7b method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:26 | INFO     | backend.python.__main__ | HTTP请求 request_id=fccf08e07537 method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-18 20:29:26 | INFO     | backend.python.__main__ | HTTP请求 request_id=4a3dbcf2e897 method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:27 | INFO     | backend.python.__main__ | HTTP请求 request_id=31d30aa77778 method=GET path=/api/captcha status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-18 20:29:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=dea668e4545e method=GET path=/api/captcha status=200 duration_ms=2.6 client=127.0.0.1
+2026-12-18 20:29:29 | INFO     | backend.python.__main__ | HTTP请求 request_id=96adde165be0 method=GET path=/api/captcha status=200 duration_ms=2.8 client=127.0.0.1
+2026-12-18 20:29:32 | INFO     | uvicorn.error | Shutting down
+2026-12-18 20:29:32 | INFO     | uvicorn.error | Waiting for application shutdown.
+2026-12-18 20:29:32 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-18 20:29:32 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-18 20:29:32 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-18 20:29:32 | INFO     | uvicorn.error | Application shutdown complete.
+2026-12-18 20:29:32 | INFO     | uvicorn.error | Finished server process [19688]
+2026-12-18 20:55:46 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-18 20:55:46 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-18 20:55:46 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-18 20:55:46 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-18 20:55:46 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-18 20:55:46 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-18 20:55:46 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-18 20:55:46 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-18 20:55:46 | INFO     | backend.python.main | HTTP请求 request_id=e5be30a51275 method=GET path=/api/products/campuses status=200 duration_ms=27.8 client=unknown
+2026-12-18 20:55:46 | INFO     | backend.python.crud.users | 用户登录成功 user_id=101002 ip=unknown
+2026-12-18 20:55:46 | INFO     | backend.python.main | HTTP请求 request_id=25a2fd3ae2fa method=POST path=/api/auth/login status=200 duration_ms=176.2 client=unknown
+2026-12-18 20:55:47 | WARNING  | backend.python.crud.users | 用户登录失败原因=密码错误 user_id=101002 ip=unknown
+2026-12-18 20:55:47 | WARNING  | backend.python.main | HTTP请求 request_id=2cf370579f17 method=POST path=/api/auth/login status=401 duration_ms=155.5 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=6c0e94ef1c08 method=GET path=/api/auth/me status=200 duration_ms=3.9 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.crud.users | 用户头像更新 user_id=101002
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=44dc2de6d743 method=POST path=/api/users/me/avatar status=200 duration_ms=4.7 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=92557a4e96b4 method=GET path=/api/auth/me status=200 duration_ms=1.7 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=3c3244d304d1 method=GET path=/api/users/101002 status=200 duration_ms=0.7 client=unknown
+2026-12-18 20:55:47 | WARNING  | backend.python.main | HTTP请求 request_id=de040122bcea method=POST path=/api/users/me/avatar status=400 duration_ms=0.6 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.crud.users | 用户头像移除 user_id=101002
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=3649a5473189 method=DELETE path=/api/users/me/avatar status=200 duration_ms=3.5 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=b8d46a0f035f method=GET path=/api/auth/me status=200 duration_ms=1.6 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=7407621c7f20 method=GET path=/api/admin/campuses status=200 duration_ms=30.0 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.crud.campuses | 校区创建成功 campus_id=3 name=QA测试校区
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=605de58181bd method=POST path=/api/admin/campuses status=200 duration_ms=5.8 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.crud.campuses | 校区改名成功 campus_id=3 old=QA测试校区 new=QA测试校区2
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=117b2b58f3f1 method=PATCH path=/api/admin/campuses/3 status=200 duration_ms=7.3 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=f116b79ce017 method=GET path=/api/products/campuses status=200 duration_ms=1.7 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.crud.campuses | 校区删除成功 campus_id=3 name=QA测试校区2
+2026-12-18 20:55:47 | INFO     | backend.python.main | HTTP请求 request_id=36f15cb27603 method=DELETE path=/api/admin/campuses/3 status=200 duration_ms=4.9 client=unknown
+2026-12-18 20:55:47 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-18 20:55:47 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-18 20:55:47 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-18 21:00:44 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-18 21:00:44 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-18 21:00:44 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-18 21:00:44 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-18 21:00:44 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-18 21:00:44 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-18 21:00:44 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-18 21:00:44 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-18 21:00:44 | INFO     | backend.python.main | HTTP请求 request_id=71ce4da6bd43 method=GET path=/api/products/campuses status=200 duration_ms=57.1 client=unknown
+2026-12-18 21:00:44 | INFO     | backend.python.crud.users | 用户登录成功 user_id=101003 ip=unknown
+2026-12-18 21:00:44 | INFO     | backend.python.main | HTTP请求 request_id=3d864e59fdaa method=POST path=/api/auth/login status=200 duration_ms=226.2 client=unknown
+2026-12-18 21:00:45 | WARNING  | backend.python.crud.users | 用户登录失败原因=密码错误 user_id=101003 ip=unknown
+2026-12-18 21:00:45 | WARNING  | backend.python.main | HTTP请求 request_id=9423f84798b0 method=POST path=/api/auth/login status=401 duration_ms=221.8 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=25d7366a2b89 method=GET path=/api/auth/me status=200 duration_ms=3.4 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.crud.users | 用户头像更新 user_id=101003
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=2dcfa8969001 method=POST path=/api/users/me/avatar status=200 duration_ms=6.4 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=6f385a07c3b4 method=GET path=/api/auth/me status=200 duration_ms=8.0 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=8e03912e2425 method=GET path=/api/users/101003 status=200 duration_ms=0.9 client=unknown
+2026-12-18 21:00:45 | WARNING  | backend.python.main | HTTP请求 request_id=923a320376df method=POST path=/api/users/me/avatar status=400 duration_ms=1.1 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.crud.users | 用户头像移除 user_id=101003
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=4bdb7c03353e method=DELETE path=/api/users/me/avatar status=200 duration_ms=8.3 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=a319f67f07e8 method=GET path=/api/auth/me status=200 duration_ms=6.2 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=4c078332b865 method=GET path=/api/admin/campuses status=200 duration_ms=76.5 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.crud.campuses | 校区创建成功 campus_id=4 name=QA测试校区
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=83cbf111a899 method=POST path=/api/admin/campuses status=200 duration_ms=18.2 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.crud.campuses | 校区改名成功 campus_id=4 old=QA测试校区 new=QA测试校区2
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=b76cda33bba2 method=PATCH path=/api/admin/campuses/4 status=200 duration_ms=24.7 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=4335cf073736 method=GET path=/api/products/campuses status=200 duration_ms=5.1 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.crud.campuses | 校区删除成功 campus_id=4 name=QA测试校区2
+2026-12-18 21:00:45 | INFO     | backend.python.main | HTTP请求 request_id=fdffc127b39f method=DELETE path=/api/admin/campuses/4 status=200 duration_ms=18.3 client=unknown
+2026-12-18 21:00:45 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-18 21:00:45 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-18 21:00:45 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-18 21:06:01 | INFO     | uvicorn.error | Started server process [23120]
+2026-12-18 21:06:01 | INFO     | uvicorn.error | Waiting for application startup.
+2026-12-18 21:06:01 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-18 21:06:01 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-18 21:06:01 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-18 21:06:01 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-18 21:06:01 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-18 21:06:01 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-18 21:06:01 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-18 21:06:01 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-18 21:06:01 | INFO     | uvicorn.error | Application startup complete.
+2026-12-18 21:06:01 | INFO     | uvicorn.error | Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-18 21:06:02 | INFO     | backend.python.__main__ | HTTP请求 request_id=2d29f6dbd0b9 method=GET path=/api/products/categories status=200 duration_ms=13.2 client=127.0.0.1
+2026-12-18 21:06:02 | INFO     | backend.python.__main__ | HTTP请求 request_id=99e137feca4a method=GET path=/api/announcements status=200 duration_ms=36.9 client=127.0.0.1
+2026-12-18 21:06:02 | INFO     | backend.python.__main__ | HTTP请求 request_id=d6e278a79223 method=GET path=/api/products status=200 duration_ms=14.5 client=127.0.0.1
+2026-12-18 21:06:02 | INFO     | backend.python.__main__ | HTTP请求 request_id=0db08c007a31 method=GET path=/api/products/campuses status=200 duration_ms=5.9 client=127.0.0.1
+2026-12-18 21:06:19 | WARNING  | backend.python.crud.users | 用户登录失败原因=密码错误 user_id=1 ip=127.0.0.1
+2026-12-18 21:06:19 | WARNING  | backend.python.__main__ | HTTP请求 request_id=1b6f18e23739 method=POST path=/api/auth/login status=401 duration_ms=161.1 client=127.0.0.1
+2026-12-18 21:06:22 | WARNING  | backend.python.crud.users | 用户登录失败原因=密码错误 user_id=1 ip=127.0.0.1
+2026-12-18 21:06:22 | WARNING  | backend.python.__main__ | HTTP请求 request_id=41acd45a0d35 method=POST path=/api/auth/login status=401 duration_ms=160.3 client=127.0.0.1
+2026-12-18 21:06:24 | INFO     | backend.python.crud.users | 用户登录成功 user_id=1 ip=127.0.0.1
+2026-12-18 21:06:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=783da3e71114 method=POST path=/api/auth/login status=200 duration_ms=172.7 client=127.0.0.1
+2026-12-18 21:06:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=59b628abe814 method=GET path=/api/favorite status=200 duration_ms=6.2 client=127.0.0.1
+2026-12-18 21:06:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=2caefbb5bf50 method=GET path=/api/products status=200 duration_ms=1.9 client=127.0.0.1
+2026-12-18 21:06:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=a9176bd739df method=GET path=/api/products/categories status=200 duration_ms=1.2 client=127.0.0.1
+2026-12-18 21:06:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=752334fe71a8 method=GET path=/api/favorite status=200 duration_ms=0.8 client=127.0.0.1
+2026-12-18 21:06:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=f090f6f09784 method=GET path=/api/favorite status=200 duration_ms=3.8 client=127.0.0.1
+2026-12-18 21:06:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=3cde7c1b6cbc method=GET path=/api/orders/my status=200 duration_ms=7.2 client=127.0.0.1
+2026-12-18 21:06:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=5f796c8887c6 method=GET path=/api/sales/my status=200 duration_ms=19.3 client=127.0.0.1
+2026-12-18 21:06:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=cdf9e3a96e1f method=GET path=/api/my status=200 duration_ms=14.2 client=127.0.0.1
+2026-12-18 21:06:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=732fdda10785 method=GET path=/images/101002/de0fb8a95d854562b089f9b0d626cbd1.png status=200 duration_ms=25.3 client=127.0.0.1
+2026-12-18 21:06:25 | INFO     | backend.python.__main__ | HTTP请求 request_id=20819bbe7dee method=GET path=/images/101001/4efd114341754658a749e707e1d637a2.png status=200 duration_ms=24.7 client=127.0.0.1
+2026-12-18 21:06:36 | INFO     | backend.python.crud.users | 用户头像更新 user_id=1
+2026-12-18 21:06:36 | INFO     | backend.python.__main__ | HTTP请求 request_id=c921010eaf11 method=POST path=/api/users/me/avatar status=200 duration_ms=8.0 client=127.0.0.1
+2026-12-18 21:06:36 | INFO     | backend.python.__main__ | HTTP请求 request_id=c89b5085e256 method=GET path=/images/avatars/1dc6d6de21fc40a693508cefe434a022.jpg status=200 duration_ms=1.0 client=127.0.0.1
+2026-12-18 21:06:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=6461b9414da7 method=GET path=/api/products status=200 duration_ms=1.4 client=127.0.0.1
+2026-12-18 21:06:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=1322e676e0e6 method=GET path=/api/products/categories status=200 duration_ms=1.1 client=127.0.0.1
+2026-12-18 21:06:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=729307e19347 method=GET path=/api/favorite status=200 duration_ms=2.4 client=127.0.0.1
+2026-12-18 21:07:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=afd94e323948 method=GET path=/api/my status=200 duration_ms=4.4 client=127.0.0.1
+2026-12-18 21:07:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=96d58aec3b0a method=GET path=/api/favorite status=200 duration_ms=4.6 client=127.0.0.1
+2026-12-18 21:07:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=d59c4b070363 method=GET path=/api/orders/my status=200 duration_ms=9.6 client=127.0.0.1
+2026-12-18 21:07:22 | INFO     | backend.python.__main__ | HTTP请求 request_id=1546116ac545 method=GET path=/api/sales/my status=200 duration_ms=11.2 client=127.0.0.1
+2026-12-18 21:07:24 | INFO     | backend.python.crud.users | 用户头像移除 user_id=1
+2026-12-18 21:07:24 | INFO     | backend.python.__main__ | HTTP请求 request_id=674fe7fc7c65 method=DELETE path=/api/users/me/avatar status=200 duration_ms=4.6 client=127.0.0.1
+2026-12-18 21:07:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=a956a825e7a6 method=GET path=/admin status=307 duration_ms=0.5 client=127.0.0.1
+2026-12-18 21:07:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=8b97806f250d method=GET path=/admin/login.html status=200 duration_ms=1.4 client=127.0.0.1
+2026-12-18 21:07:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=16da1502d9a4 method=GET path=/admin/css/style.css status=200 duration_ms=1.3 client=127.0.0.1
+2026-12-18 21:07:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=d9d54b44a142 method=GET path=/admin/js/login.js status=200 duration_ms=1.7 client=127.0.0.1
+2026-12-18 21:07:40 | INFO     | backend.python.__main__ | HTTP请求 request_id=81a8eb17982c method=GET path=/api/captcha status=200 duration_ms=22.4 client=127.0.0.1
+2026-12-18 21:07:40 | WARNING  | backend.python.__main__ | HTTP请求 request_id=77f1269431a6 method=GET path=/favicon.ico status=404 duration_ms=29.6 client=127.0.0.1
+2026-12-18 21:08:05 | WARNING  | backend.python.admin.curd_a.admins | 管理员登录失败 username=chuhl ip=127.0.0.1
+2026-12-18 21:08:05 | WARNING  | backend.python.__main__ | HTTP请求 request_id=25f4eac1947b method=POST path=/api/admin/login status=401 duration_ms=153.2 client=127.0.0.1
+2026-12-18 21:08:05 | INFO     | backend.python.__main__ | HTTP请求 request_id=638555852aee method=GET path=/api/captcha status=200 duration_ms=5.1 client=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.admin.curd_a.admins | 管理员登录成功 admin_id=1 username=chuhl ip=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.__main__ | HTTP请求 request_id=8d6adde32037 method=POST path=/api/admin/login status=200 duration_ms=157.6 client=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.__main__ | HTTP请求 request_id=ae7a9819e68f method=GET path=/admin/ status=200 duration_ms=1.4 client=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.__main__ | HTTP请求 request_id=93b6707f813e method=GET path=/admin/css/style.css status=200 duration_ms=1.6 client=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.__main__ | HTTP请求 request_id=bd87c19a22e1 method=GET path=/admin/js/dashboard.js status=200 duration_ms=2.0 client=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.__main__ | HTTP请求 request_id=59d44fe3bffb method=GET path=/api/admin/me status=200 duration_ms=3.8 client=127.0.0.1
+2026-12-18 21:08:11 | INFO     | backend.python.__main__ | HTTP请求 request_id=500fa2918970 method=GET path=/api/admin/overview status=200 duration_ms=11.7 client=127.0.0.1
+2026-12-18 21:08:13 | INFO     | backend.python.__main__ | HTTP请求 request_id=72028a13395c method=GET path=/api/admin/system status=200 duration_ms=601.5 client=127.0.0.1
+2026-12-18 21:08:18 | INFO     | backend.python.__main__ | HTTP请求 request_id=e1830f94aa12 method=GET path=/api/admin/system status=200 duration_ms=8.8 client=127.0.0.1
+2026-12-18 21:08:23 | INFO     | backend.python.__main__ | HTTP请求 request_id=97dfdc59aa3b method=GET path=/api/admin/system status=200 duration_ms=222.2 client=127.0.0.1
+2026-12-18 21:08:28 | INFO     | backend.python.__main__ | HTTP请求 request_id=2b607c021fa2 method=GET path=/api/admin/system status=200 duration_ms=7.7 client=127.0.0.1
+2026-12-18 21:08:31 | INFO     | backend.python.__main__ | HTTP请求 request_id=c166906d91ab method=GET path=/api/admin/logs status=200 duration_ms=4.3 client=127.0.0.1
+2026-12-18 21:08:32 | INFO     | backend.python.__main__ | HTTP请求 request_id=f61c6812eb32 method=GET path=/api/admin/accounts status=200 duration_ms=3.4 client=127.0.0.1
+2026-12-18 21:08:32 | INFO     | backend.python.__main__ | HTTP请求 request_id=165162d0737a method=GET path=/api/admin/logs status=200 duration_ms=3.1 client=127.0.0.1
+2026-12-18 21:08:33 | INFO     | backend.python.__main__ | HTTP请求 request_id=188bc5390626 method=GET path=/api/admin/system status=200 duration_ms=231.9 client=127.0.0.1
+2026-12-18 21:08:33 | INFO     | backend.python.__main__ | HTTP请求 request_id=4c75211fc1d5 method=GET path=/api/admin/campuses status=200 duration_ms=3.5 client=127.0.0.1
+2026-12-18 21:08:33 | INFO     | backend.python.__main__ | HTTP请求 request_id=6cbbdc93d453 method=GET path=/api/admin/reports status=200 duration_ms=4.2 client=127.0.0.1
+2026-12-18 21:08:34 | INFO     | backend.python.__main__ | HTTP请求 request_id=60e56f3ec82c method=GET path=/api/admin/orders status=200 duration_ms=9.6 client=127.0.0.1
+2026-12-18 21:08:34 | INFO     | backend.python.__main__ | HTTP请求 request_id=e933670b0602 method=GET path=/api/admin/users status=200 duration_ms=5.0 client=127.0.0.1
+2026-12-18 21:08:34 | INFO     | backend.python.__main__ | HTTP请求 request_id=10fce7e5a53b method=GET path=/api/admin/overview status=200 duration_ms=4.6 client=127.0.0.1
+2026-12-18 21:08:35 | INFO     | backend.python.__main__ | HTTP请求 request_id=763c119ca731 method=GET path=/api/admin/users status=200 duration_ms=3.2 client=127.0.0.1
+2026-12-18 21:08:35 | INFO     | backend.python.__main__ | HTTP请求 request_id=2b3f624512d2 method=GET path=/api/admin/products status=200 duration_ms=22.7 client=127.0.0.1
+2026-12-18 21:08:35 | INFO     | backend.python.__main__ | HTTP请求 request_id=950acd410a61 method=GET path=/images/101002/de0fb8a95d854562b089f9b0d626cbd1.png status=200 duration_ms=1.3 client=127.0.0.1
+2026-12-18 21:08:35 | INFO     | backend.python.__main__ | HTTP请求 request_id=ede0a7e155d7 method=GET path=/images/101001/4efd114341754658a749e707e1d637a2.png status=200 duration_ms=1.5 client=127.0.0.1
+2026-12-18 21:08:36 | INFO     | backend.python.__main__ | HTTP请求 request_id=21217d608122 method=GET path=/api/admin/orders status=200 duration_ms=6.5 client=127.0.0.1
+2026-12-18 21:08:36 | INFO     | backend.python.__main__ | HTTP请求 request_id=6c460d53f781 method=GET path=/api/admin/reports status=200 duration_ms=3.5 client=127.0.0.1
+2026-12-18 21:08:37 | INFO     | backend.python.__main__ | HTTP请求 request_id=f39ed5f01290 method=GET path=/api/admin/announcements status=200 duration_ms=3.8 client=127.0.0.1
+2026-12-18 21:08:37 | INFO     | backend.python.__main__ | HTTP请求 request_id=721aacb7162c method=GET path=/api/admin/orders status=200 duration_ms=5.6 client=127.0.0.1
+2026-12-18 21:08:37 | INFO     | backend.python.__main__ | HTTP请求 request_id=566b133c4e76 method=GET path=/api/admin/reports status=200 duration_ms=2.9 client=127.0.0.1
+2026-12-18 21:08:38 | INFO     | backend.python.__main__ | HTTP请求 request_id=168c854c2a18 method=GET path=/api/admin/announcements status=200 duration_ms=3.6 client=127.0.0.1
+2026-12-18 21:08:38 | INFO     | backend.python.__main__ | HTTP请求 request_id=85b51dfaa29f method=GET path=/api/admin/campuses status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-18 21:08:46 | INFO     | backend.python.__main__ | HTTP请求 request_id=e23db6f12f46 method=GET path=/api/admin/overview status=200 duration_ms=4.3 client=127.0.0.1
+2026-12-18 21:08:49 | INFO     | backend.python.__main__ | HTTP请求 request_id=9b2a100fa34e method=GET path=/api/products/categories status=200 duration_ms=2.7 client=127.0.0.1
+2026-12-18 21:08:49 | INFO     | backend.python.__main__ | HTTP请求 request_id=e6902240f464 method=GET path=/api/products status=200 duration_ms=7.4 client=127.0.0.1
+2026-12-18 21:08:49 | INFO     | backend.python.__main__ | HTTP请求 request_id=453a53479832 method=GET path=/api/favorite status=200 duration_ms=4.1 client=127.0.0.1
+2026-12-18 21:10:19 | INFO     | uvicorn.error | Shutting down
+2026-12-18 21:10:19 | INFO     | uvicorn.error | Waiting for application shutdown.
+2026-12-18 21:10:19 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-18 21:10:19 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-18 21:10:19 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-18 21:10:19 | INFO     | uvicorn.error | Application shutdown complete.
+2026-12-18 21:10:19 | INFO     | uvicorn.error | Finished server process [23120]
