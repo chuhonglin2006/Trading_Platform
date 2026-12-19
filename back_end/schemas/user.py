@@ -9,6 +9,9 @@ class Login(BaseModel):
     # 兼容仍按邮箱登录的旧客户端
     user_email: str | None = Field(default=None, max_length=100)
     password: str = Field(min_length=1, max_length=64)
+    # 浏览器/App 计算出的设备指纹，用于判断是否为新设备
+    device_fingerprint: str | None = Field(default=None, max_length=128)
+    device_name: str | None = Field(default=None, max_length=100)
 
     @model_validator(mode="after")
     def _require_identifier(self):
@@ -37,6 +40,21 @@ class Register(BaseModel):
         pattern=r"^[0-9]{6}$",
     )
     password: str = Field(min_length=6, max_length=64)
+    device_fingerprint: str | None = Field(default=None, max_length=128)
+    device_name: str | None = Field(default=None, max_length=100)
+
+
+"""新设备登录：发送邮箱验证码"""
+class DeviceCodeRequest(BaseModel):
+    verify_ticket: str = Field(min_length=1, max_length=128)
+    email: EmailStr
+
+
+"""新设备登录：校验邮箱验证码"""
+class DeviceVerifyRequest(BaseModel):
+    verify_ticket: str = Field(min_length=1, max_length=128)
+    email: EmailStr
+    code: str = Field(min_length=6, max_length=6, pattern=r"^[0-9]{6}$")
 
 """刷新token / 退出登录模型类"""
 class RefreshRequest(BaseModel):

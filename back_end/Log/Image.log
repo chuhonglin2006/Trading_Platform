@@ -1,6 +1,0 @@
-2026-12-18 20:55:47 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=15659e80d0c148918959e5d0a3f22dbb.jpg size=4725
-2026-12-18 20:55:47 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=15659e80d0c148918959e5d0a3f22dbb.jpg
-2026-12-18 21:00:45 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=403a73b7033c46b3bd60137abfe2e55c.jpg size=4725
-2026-12-18 21:00:45 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=403a73b7033c46b3bd60137abfe2e55c.jpg
-2026-12-18 21:06:36 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=1dc6d6de21fc40a693508cefe434a022.jpg size=4866
-2026-12-18 21:07:24 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=1dc6d6de21fc40a693508cefe434a022.jpg

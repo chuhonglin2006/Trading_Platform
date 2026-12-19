@@ -3,15 +3,19 @@ from typing import Any
 from crud.users import (
     get_seller_public_info,
     get_user_info,
+    list_user_devices,
+    remove_user_device,
     remove_user_avatar,
     refresh_tokens,
+    request_device_login_code,
     revoke_refresh_token,
     send_code,
     set_user_avatar,
     user_login,
     user_register,
     user_reset_password,
-    send_reset_code
+    send_reset_code,
+    verify_device_login,
 )
 from database.redis_config import get_redis
 from fastapi import (
@@ -23,7 +27,15 @@ from fastapi import (
     Response,
     UploadFile,
 )
-from schemas.user import Login, RefreshRequest, Register, SendCodeRequest,ResetPassword
+from schemas.user import (
+    DeviceCodeRequest,
+    DeviceVerifyRequest,
+    Login,
+    RefreshRequest,
+    Register,
+    ResetPassword,
+    SendCodeRequest,
+)
 from tools.client_ip import get_client_ip
 from tools.image_captcha import create_image_captcha, verify_image_captcha
 from tools.limit import ip_rate_limit
@@ -35,8 +47,53 @@ user = APIRouter()
 @user.post("/api/auth/login",dependencies=[Depends(ip_rate_limit("login", 60, 300))])
 async def login(data:Login,request:Request,redis = Depends(get_redis)) -> dict[str,Any]:
     login_ip = get_client_ip(request)
-    result = await user_login(redis,data.username,data.password,login_ip)
+    result = await user_login(
+        redis,
+        data.username,
+        data.password,
+        login_ip,
+        device_fingerprint=data.device_fingerprint,
+        device_name=data.device_name,
+        user_agent=request.headers.get("user-agent"),
+    )
     return result
+
+
+"""新设备登录：发送邮箱验证码"""
+@user.post(
+    "/api/auth/login/send-device-code",
+    dependencies=[Depends(ip_rate_limit("login_device_code", 30, 600))]
+)
+async def send_device_code(
+    data: DeviceCodeRequest,
+    request: Request,
+    redis = Depends(get_redis)
+) -> dict[str, Any]:
+    return await request_device_login_code(
+        redis,
+        data.verify_ticket,
+        str(data.email),
+        get_client_ip(request),
+    )
+
+
+"""新设备登录：校验邮箱验证码并签发 token"""
+@user.post(
+    "/api/auth/login/verify-device",
+    dependencies=[Depends(ip_rate_limit("login_device_verify", 30, 600))]
+)
+async def verify_device(
+    data: DeviceVerifyRequest,
+    request: Request,
+    redis = Depends(get_redis)
+) -> dict[str, Any]:
+    return await verify_device_login(
+        redis,
+        data.verify_ticket,
+        str(data.email),
+        data.code,
+        get_client_ip(request),
+    )
 
 
 """上传 / 更换当前用户头像接口"""
@@ -56,6 +113,25 @@ async def delete_my_avatar(
     redis = Depends(get_redis)
 ) -> dict[str, Any]:
     return await remove_user_avatar(redis, current_user["id"])
+
+
+"""获取当前用户已信任设备列表"""
+@user.get("/api/users/me/devices")
+async def get_my_devices(
+    current_user: dict = Depends(get_user_info),
+    redis = Depends(get_redis)
+) -> dict[str, Any]:
+    return await list_user_devices(redis, current_user["id"])
+
+
+"""移除当前用户的一个信任设备"""
+@user.delete("/api/users/me/devices/{device_id}")
+async def delete_my_device(
+    device_id: int,
+    current_user: dict = Depends(get_user_info),
+    redis = Depends(get_redis)
+) -> dict[str, Any]:
+    return await remove_user_device(redis, current_user["id"], device_id)
 
 """刷新token接口"""
 @user.post("/api/auth/refresh",dependencies=[Depends(ip_rate_limit("refresh", 60, 60))])
@@ -107,6 +183,9 @@ async def register(data:Register,request:Request,redis = Depends(get_redis)) -> 
         data.password,
         data.code,
         register_ip,
+        device_fingerprint=data.device_fingerprint,
+        device_name=data.device_name,
+        user_agent=request.headers.get("user-agent"),
     )
     return result
 

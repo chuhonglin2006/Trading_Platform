@@ -37,16 +37,21 @@ def send_email(user_email: str,content: str,subject: str = "二手交易网站")
         with smtplib.SMTP_SSL(EMAIL_HOST,EMAIL_PORT,timeout=15) as smtp:
             smtp.login(EMAIL_ADDRESS,EMAIL_AUTH_CODE)
             smtp.sendmail(EMAIL_ADDRESS,[user_email],msg.as_string())
-    except Exception:
-        logger.exception(
-            "邮件发送失败 host=%s port=%s",
+    except Exception as exc:
+        # 邮箱不存在、被拒收等属于业务上的预期失败，只记 info，不输出整段堆栈
+        logger.debug(
+            "邮件发送失败 host=%s port=%s to=%s reason=%s",
             EMAIL_HOST,
-            EMAIL_PORT
+            EMAIL_PORT,
+            user_email,
+            exc
         )
-        raise HTTPException(
+        error = HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="发送失败,请稍后重试"
         )
+        error.original_error = str(exc)
+        raise error
 
 def send_cancel_notification(user_email: str,info: dict) -> None:
     """

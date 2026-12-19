@@ -981,24 +981,99 @@
             const result = await get(API.overview);
             const data = result.data ?? {};
 
-            const cards = [
+            const userCards = [
+                ['今日访问量（UV）', data.today_visits ?? 0],
+                ['今日请求数（PV）', data.today_pv ?? 0],
+                ['当前在线人数', data.online_users ?? 0],
+                ['月活跃用户', data.monthly_active_users ?? 0],
                 ['用户总数', data.total_users ?? 0],
+                ['今日新增用户', data.new_users_today ?? 0],
+                ['近 7 日新增', data.new_users_week ?? 0],
+                ['近 30 日新增', data.new_users_month ?? 0],
+            ];
+
+            const tradeCards = [
+                ['总销售额', formatMoney(data.total_sales ?? 0)],
+                ['平均每日销售额', formatMoney(data.avg_daily_sales ?? 0)],
+                ['已完成订单', data.completed_orders ?? 0],
+                ['今日销售额', formatMoney(data.today_sales ?? 0)],
+            ];
+
+            const platformCards = [
                 ['在售商品', data.on_sale_products ?? 0],
                 ['待审核商品', data.pending_products ?? 0],
                 ['订单总数', data.total_orders ?? 0],
-                ['待处理举报', data.pending_reports ?? 0]
+                ['待处理举报', data.pending_reports ?? 0],
+                ['累计访问（去重 IP）', data.total_visits ?? 0],
             ];
 
-            container.innerHTML = `
-                <div class="admin-stat-grid">
-                    ${cards.map(([label, value]) => `
-                            <div class="admin-stat-card">
+            const growth = Array.isArray(data.user_growth)
+                ? data.user_growth
+                : [];
+            const growthMax = Math.max(
+                1,
+                ...growth.map(item => Number(item.count) || 0)
+            );
+
+            const growthBars = growth.map(item => {
+                const count = Number(item.count) || 0;
+                const height = Math.max(2, Math.round(count / growthMax * 100));
+                return `
+                    <div class="notion-growth-col">
+                        <div class="notion-growth-bar-wrap">
+                            <div class="notion-growth-bar" style="height:${height}%"></div>
+                        </div>
+                        <b>${escapeHTML(count)}</b>
+                        <span>${escapeHTML(item.label ?? '')}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const cardGrid = (title, subtitle, cards) => `
+                <section class="notion-section">
+                    <div class="notion-section-head">
+                        <h3>${escapeHTML(title)}</h3>
+                        ${subtitle ? `<p>${escapeHTML(subtitle)}</p>` : ''}
+                    </div>
+                    <div class="notion-card-grid">
+                        ${cards.map(([label, value]) => `
+                            <div class="notion-card">
                                 <span>${escapeHTML(label)}</span>
                                 <strong>${escapeHTML(value)}</strong>
                             </div>
-                        `).join('')
-                }
-                </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+
+            container.innerHTML = `
+                ${cardGrid(
+                    '用户数据',
+                    '访问、在线与增长情况',
+                    userCards
+                )}
+
+                <section class="notion-section">
+                    <div class="notion-section-head">
+                        <h3>用户增长</h3>
+                        <p>最近 7 天每日新增注册</p>
+                    </div>
+                    <div class="notion-growth">
+                        ${growthBars || '<div class="dash-empty">暂无增长数据</div>'}
+                    </div>
+                </section>
+
+                ${cardGrid(
+                    '交易数据',
+                    '销售额按已完成订单统计',
+                    tradeCards
+                )}
+
+                ${cardGrid(
+                    '平台概览',
+                    '商品、订单与举报',
+                    platformCards
+                )}
             `;
         } catch (error) {
             container.innerHTML = `
@@ -1777,6 +1852,41 @@
             .sys-table th {
                 color: #6b7280;
                 font-weight: 500;
+            }
+
+            .sys-toolbar label,
+            .sys-card span,
+            .sys-card small,
+            .sys-legend small,
+            .sys-axis,
+            .sys-kv,
+            .sys-disk small,
+            .sys-table th {
+                color: #7a756d;
+            }
+
+            .sys-card,
+            .sys-panel {
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                box-shadow: none;
+            }
+
+            .sys-card strong,
+            .sys-panel h4,
+            .sys-chart-head strong,
+            .sys-core b {
+                color: #37352f;
+            }
+
+            .sys-grid {
+                stroke: #e9e7e4;
+            }
+
+            .sys-table th,
+            .sys-table td {
+                border-bottom: 1px solid #e9e7e4;
             }
         `;
 
@@ -3222,7 +3332,7 @@
         style.textContent = `
             .log-file-description {
                 margin: 6px 0 18px;
-                color: #6b7280;
+                color: #8f8a82;
                 font-size: 14px;
             }
 
@@ -3232,15 +3342,15 @@
             }
 
             .log-file-row:hover {
-                background: rgba(59, 130, 246, .08);
+                background: #efedea;
             }
 
             .log-file-name {
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
-                font-family: Consolas, Monaco, "Courier New", monospace;
-                font-weight: 600;
+                font-family: inherit;
+                font-weight: 500;
             }
 
             .log-viewer-meta {
@@ -3249,16 +3359,16 @@
                 gap: 10px;
                 margin-bottom: 14px;
                 padding: 12px;
-                border: 1px solid var(--border-color, #e5e7eb);
-                border-radius: 8px;
-                background: #f8fafc;
-                color: #4b5563;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                background: #f7f6f3;
+                color: #37352f;
                 font-size: 13px;
             }
 
             .log-viewer-meta span {
                 padding-right: 12px;
-                border-right: 1px solid #e5e7eb;
+                border-right: 1px solid #e9e7e4;
             }
 
             .log-viewer-meta span:last-child {
@@ -3273,9 +3383,10 @@
                 margin: 0;
                 padding: 16px;
                 overflow: auto;
-                border-radius: 8px;
-                background: #111827;
-                color: #e5e7eb;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                background: #fff;
+                color: #37352f;
                 font-family: Consolas, Monaco, "Courier New", monospace;
                 font-size: 13px;
                 line-height: 1.6;
@@ -3305,19 +3416,20 @@
         document.head.appendChild(style);
     }
 
-    async function openLogFile(filename) {
+    async function openLogFile(key) {
         try {
-            const url = `${API.logContent}?filename=${encodeURIComponent(filename)}&lines=5000`;
+            const url = `${API.logContent}?key=${encodeURIComponent(key)}&lines=5000`;
             const result = await get(url);
             const data = result.data ?? {};
 
             installLogStyles();
 
             openModal({
-                title: data.name || filename,
+                title: data.name || key,
                 width: '1100px',
                 content: `
                     <div class="log-viewer-meta">
+                        <span>来源：${data.source === 'server' ? 'Ubuntu 服务器' : '应用日志'}</span>
                         <span>文件大小：${escapeHTML(formatFileSize(data.size))}</span>
                         <span>总行数：${escapeHTML(data.total_lines ?? 0)}</span>
                         <span>当前显示：${escapeHTML(data.show_lines ?? 0)} 行</span>
@@ -3341,30 +3453,35 @@
             <div class="dash-panel">
                 <div class="dash-panel-header">
                     <div>
-                        <h3>日志文件</h3>
-                        <p class="log-file-description">双击日志文件即可打开并查看内容</p>
+                        <h3>应用日志</h3>
+                        <p class="log-file-description">后端 FastAPI 运行日志，双击文件查看内容</p>
                     </div>
                 </div>
-
-                <div id="log-file-list">
+                <div id="app-log-list">
                     <div class="dash-empty">正在加载日志文件...</div>
+                </div>
+            </div>
+
+            <div class="dash-panel notion-log-panel">
+                <div class="dash-panel-header">
+                    <div>
+                        <h3>服务器日志（Ubuntu）</h3>
+                        <p class="log-file-description">
+                            系统、认证、内核与 Nginx 日志。这里只展示白名单内的文件。
+                        </p>
+                    </div>
+                </div>
+                <div id="server-log-list">
+                    <div class="dash-empty">正在加载服务器日志...</div>
                 </div>
             </div>
         `;
 
-        try {
-            const result = await get(API.logs);
-            const files = Array.isArray(result.data) ? result.data : [];
-            const list = $('#log-file-list');
-
-            if (!list) return;
-
+        const renderFiles = (files, emptyText) => {
             if (!files.length) {
-                list.innerHTML = '<div class="dash-empty">暂无日志文件</div>';
-                return;
+                return `<div class="dash-empty">${escapeHTML(emptyText)}</div>`;
             }
-
-            list.innerHTML = `
+            return `
                 <div class="table-wrap">
                     <table class="dash-table">
                         <thead>
@@ -3378,11 +3495,11 @@
                             ${files.map(file => `
                                 <tr
                                     class="log-file-row"
-                                    data-log-file="${escapeHTML(file.name)}"
+                                    data-log-key="${escapeHTML(file.key || '')}"
                                     title="双击打开日志"
                                 >
                                     <td>
-                                        <span class="log-file-name">📄 ${escapeHTML(file.name)}</span>
+                                        <span class="log-file-name">${escapeHTML(file.name)}</span>
                                     </td>
                                     <td>${escapeHTML(formatFileSize(file.size))}</td>
                                     <td>${escapeHTML(formatDate(file.modified_at))}</td>
@@ -3392,22 +3509,42 @@
                     </table>
                 </div>
             `;
+        };
+
+        try {
+            const result = await get(API.logs);
+            const files = Array.isArray(result.data) ? result.data : [];
+            const appList = $('#app-log-list');
+            const serverList = $('#server-log-list');
+
+            if (appList) {
+                appList.innerHTML = renderFiles(
+                    files.filter(file => file.source !== 'server'),
+                    '暂无应用日志文件'
+                );
+            }
+
+            if (serverList) {
+                serverList.innerHTML = renderFiles(
+                    files.filter(file => file.source === 'server'),
+                    '未找到可访问的服务器日志（需 Ubuntu 上存在 /var/log/syslog 等文件并具备读取权限）'
+                );
+            }
 
             $$('.log-file-row').forEach(row => {
                 row.addEventListener('dblclick', () => {
-                    const filename = row.dataset.logFile;
-                    if (filename) openLogFile(filename);
+                    const key = row.dataset.logKey;
+                    if (key) openLogFile(key);
                 });
             });
         } catch (error) {
-            const list = $('#log-file-list');
-            if (list) {
-                list.innerHTML = `
+            [$('#app-log-list'), $('#server-log-list')].forEach(list => {
+                if (list) list.innerHTML = `
                     <div class="dash-empty error">
                         ${escapeHTML(error.message)}
                     </div>
                 `;
-            }
+            });
         }
     }
 
@@ -4132,6 +4269,353 @@
                 .preview-main img {
                     max-width: 75vw;
                 }
+            }
+
+            /* ==================== Notion 风格覆盖 ==================== */
+
+            .dash-panel {
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                padding: 16px;
+                box-shadow: none;
+            }
+
+            .dash-panel + .dash-panel {
+                margin-top: 16px;
+            }
+
+            .dash-panel-header {
+                margin-bottom: 12px;
+            }
+
+            .dash-panel-header h3 {
+                font-size: 18px;
+                font-weight: 600;
+                margin: 0;
+            }
+
+            .dash-toolbar {
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .dash-input,
+            .dash-select,
+            .dash-textarea {
+                padding: 6px 8px;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                background: #fff;
+                color: #37352f;
+                outline: none;
+            }
+
+            .dash-input:focus,
+            .dash-select:focus,
+            .dash-textarea:focus {
+                border-color: #2eaadc;
+            }
+
+            .dash-form-label {
+                font-weight: 500;
+                font-size: 13px;
+                margin: 12px 0 6px;
+            }
+
+            .dash-btn {
+                padding: 4px 8px;
+                border: 1px solid transparent;
+                border-radius: 4px;
+                background: transparent;
+                color: #37352f;
+                font-size: 13px;
+                font-weight: 500;
+                transition: background-color .15s ease;
+                box-shadow: none;
+            }
+
+            .dash-btn:hover {
+                background: #efedea;
+            }
+
+            .dash-btn:active {
+                background: #e3e1db;
+            }
+
+            .dash-btn.primary {
+                background: #2eaadc;
+                border-color: #2eaadc;
+                color: #fff;
+            }
+
+            .dash-btn.primary:hover {
+                background: #2496c4;
+            }
+
+            .dash-btn.secondary {
+                border-color: #e9e7e4;
+                background: transparent;
+                color: #37352f;
+            }
+
+            .dash-btn.success {
+                border-color: #e9e7e4;
+                background: transparent;
+                color: #37352f;
+            }
+
+            .dash-btn.danger {
+                border-color: #e9e7e4;
+                background: transparent;
+                color: #eb5757;
+            }
+
+            .dash-table {
+                font-size: 14px;
+            }
+
+            .dash-table th,
+            .dash-table td {
+                padding: 8px;
+                border-bottom: 1px solid #e9e7e4;
+            }
+
+            .dash-table th {
+                background: transparent;
+                color: #7a756d;
+                font-size: 12px;
+                font-weight: 500;
+                letter-spacing: .02em;
+            }
+
+            .dash-table tbody tr:hover {
+                background: #f7f6f3;
+            }
+
+            .dash-badge {
+                padding: 2px 8px;
+                border-radius: 999px;
+                background: #efedea;
+                color: #37352f;
+                font-size: 12px;
+            }
+
+            .dash-badge[data-status="approved"],
+            .dash-badge[data-status="normal"],
+            .dash-badge[data-status="on_sale"],
+            .dash-badge[data-status="resolved"] {
+                background: #efedea;
+                color: #37352f;
+            }
+
+            .dash-badge[data-status="pending"] {
+                background: #f7f0dc;
+                color: #8a641a;
+            }
+
+            .dash-badge[data-status="rejected"],
+            .dash-badge[data-status="banned"],
+            .dash-badge[data-status="off_sale"] {
+                background: #fbe9e9;
+                color: #b23b3b;
+            }
+
+            .dash-pagination {
+                margin-top: 12px;
+                color: #7a756d;
+                font-size: 12px;
+            }
+
+            .dash-empty {
+                padding: 32px 16px;
+                color: #8f8a82;
+            }
+
+            .dash-empty.error {
+                color: #eb5757;
+            }
+
+            .notion-section {
+                margin-bottom: 32px;
+            }
+
+            .notion-section:last-child {
+                margin-bottom: 0;
+            }
+
+            .notion-section-head {
+                margin-bottom: 10px;
+            }
+
+            .notion-section-head h3 {
+                margin: 0;
+                font-size: 18px;
+                font-weight: 600;
+            }
+
+            .notion-section-head p {
+                margin: 4px 0 0;
+                color: #8f8a82;
+                font-size: 12px;
+            }
+
+            .notion-card-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 8px;
+            }
+
+            .notion-card {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                padding: 12px 14px;
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+            }
+
+            .notion-card span {
+                color: #7a756d;
+                font-size: 12px;
+            }
+
+            .notion-card strong {
+                font-size: 22px;
+                font-weight: 600;
+                line-height: 1.2;
+            }
+
+            .notion-growth {
+                display: flex;
+                align-items: flex-end;
+                gap: 8px;
+                height: 160px;
+                padding: 12px 16px;
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+            }
+
+            .notion-growth-col {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 4px;
+            }
+
+            .notion-growth-bar-wrap {
+                flex: 1;
+                width: 100%;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+            }
+
+            .notion-growth-bar {
+                width: 60%;
+                max-width: 36px;
+                background: #37352f;
+                border-radius: 2px 2px 0 0;
+            }
+
+            .notion-growth-col b {
+                font-size: 11px;
+                font-weight: 500;
+            }
+
+            .notion-growth-col span {
+                font-size: 11px;
+                color: #8f8a82;
+            }
+
+            .notion-log-panel {
+                margin-top: 16px;
+            }
+
+            .admin-stat-grid {
+                gap: 8px;
+            }
+
+            .admin-stat-card {
+                padding: 12px 14px;
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                gap: 6px;
+            }
+
+            .admin-stat-card span {
+                color: #7a756d;
+                font-size: 12px;
+            }
+
+            .admin-stat-card strong {
+                font-size: 22px;
+                font-weight: 600;
+            }
+
+            .admin-modal-mask {
+                background: rgba(55, 53, 47, .18);
+            }
+
+            .admin-modal {
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                box-shadow: 0 8px 24px rgba(15, 15, 15, .12);
+            }
+
+            .admin-modal-header {
+                border-bottom: 1px solid #e9e7e4;
+            }
+
+            .admin-modal-header h3 {
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .admin-modal-footer {
+                border-top: 1px solid #e9e7e4;
+            }
+
+            .admin-detail-list dt {
+                color: #8f8a82;
+            }
+
+            .admin-detail-list dd {
+                color: #37352f;
+            }
+
+            .sys-panel,
+            .sys-card {
+                background: #fff;
+                border: 1px solid #e9e7e4;
+                border-radius: 4px;
+                box-shadow: none;
+            }
+
+            .sys-card strong,
+            .sys-panel h4,
+            .sys-chart-head strong {
+                color: #37352f;
+            }
+
+            .sys-card span,
+            .sys-card small,
+            .sys-legend small,
+            .sys-axis,
+            .sys-toolbar label {
+                color: #7a756d;
+            }
+
+            .sys-grid {
+                stroke: #e9e7e4;
             }
         `;
 

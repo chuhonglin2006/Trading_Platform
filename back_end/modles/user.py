@@ -60,6 +60,12 @@ class User(Base):
         nullable=True
     )
 
+    # 最近一次信任的设备指纹，仅用于展示；完整设备列表在 user_devices 表
+    last_device_fingerprint: Mapped[str | None] = mapped_column(
+        String(128),
+        nullable=True
+    )
+
     # 对应数据库：
     status: Mapped[str] = mapped_column(
         Enum("normal", "banned"),

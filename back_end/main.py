@@ -69,6 +69,28 @@ async def add_security_headers(request, call_next):
         get_client_ip(request)
     )
 
+    # 统计前台访问量（按天去重 IP + 请求数），后台和图片请求不计入
+    try:
+        redis = getattr(request.app.state, "redis", None)
+        if (
+            redis is not None
+            and request.method == "GET"
+            and request.url.path.startswith("/api/")
+            and not request.url.path.startswith("/api/admin")
+        ):
+            day = time.strftime("%Y%m%d")
+            visit_key = f"stats:visit:{day}"
+            if await redis.sadd(visit_key, get_client_ip(request)):
+                await redis.incr("stats:visit:total")
+            await redis.expire(visit_key, 40 * 86400)
+
+            pv_key = f"stats:pv:{day}"
+            await redis.incr(pv_key)
+            await redis.expire(pv_key, 40 * 86400)
+    except Exception:
+        # 统计失败不能影响业务请求
+        pass
+
     response.headers.setdefault("X-Request-ID", request_id)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
@@ -115,12 +137,6 @@ async def admin_redirect():
     return RedirectResponse("/admin/login.html")
 app.mount("/admin",StaticFiles(directory=str(ADMIN_STATIC),html=True),name="admin_static")
 app.mount("/images",StaticFiles(directory=str(IMAGE_DIR)),name="image_static")
-
-
-DOWNLOAD_DIR = Path(__file__).resolve().parent / "app_downloads"
-DOWNLOAD_DIR.mkdir(exist_ok=True)
-app.mount("/downloads", StaticFiles(directory=str(DOWNLOAD_DIR)), name="app_downloads")
-
 
 
 """添加路由"""

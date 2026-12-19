@@ -61,13 +61,37 @@ create table hkz_market.users
     created_at          datetime                  default CURRENT_TIMESTAMP not null,
     updated_at          datetime                  default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP,
     last_login_at       datetime                                            null,
-    profile_picture_url varchar(255)                                        null comment '头像 用户未上传使用默认头像',
+    avatar_url          varchar(255)                                        null comment '头像地址',
+    last_device_fingerprint varchar(128)                                    null comment '最近一次信任的设备指纹',
     constraint email
         unique (email),
     constraint username
         unique (username)
 )
     comment '用户表';
+
+create table hkz_market.user_devices
+(
+    id           bigint unsigned auto_increment
+        primary key,
+    user_id      bigint unsigned                    not null,
+    fingerprint  varchar(128)                       not null comment '设备指纹哈希',
+    device_name  varchar(100)                       null comment '设备名称',
+    user_agent   varchar(255)                       null,
+    last_ip      varchar(45)                        null,
+    trusted      tinyint(1)  default 1              not null,
+    created_at   datetime    default CURRENT_TIMESTAMP not null,
+    last_seen_at datetime    default CURRENT_TIMESTAMP not null,
+    constraint uk_user_device_fingerprint
+        unique (user_id, fingerprint),
+    constraint fk_user_devices_user
+        foreign key (user_id) references hkz_market.users (id)
+            on delete cascade
+)
+    comment '用户信任设备表';
+
+create index idx_user_devices_fingerprint
+    on hkz_market.user_devices (fingerprint);
 
 create table hkz_market.campuses
 (
