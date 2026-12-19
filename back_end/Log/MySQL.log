@@ -1,0 +1,4 @@
+2026-12-19 17:28:42 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-19 17:28:42 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-19 17:28:42 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=0
+2026-12-19 17:28:42 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭

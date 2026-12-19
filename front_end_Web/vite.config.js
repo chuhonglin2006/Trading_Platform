@@ -11,11 +11,6 @@ const proxy = {
   '/images': {
     target: 'http://127.0.0.1:8000',
     changeOrigin: true
-  },
-
-  '/downloads': {
-  target: 'http://127.0.0.1:8000',
-  changeOrigin: true
   }
 }
 

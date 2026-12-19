@@ -7,6 +7,7 @@ import { useToast } from '../composables/useToast'
 import { authApi } from '../api/auth'
 import ImageCaptcha from '../components/ImageCaptcha.vue'
 import { getApiErrorMessage } from '../utils/apiError'
+import { getDeviceFingerprint, getDeviceName } from '../utils/device'
 
 const router = useRouter()
 const route = useRoute()
@@ -54,6 +55,18 @@ const captchaCode = ref('')
 
 let countdownTimer = null
 
+// 新设备登录需要邮箱验证
+const deviceVerifyVisible = ref(false)
+const deviceVerifyTicket = ref('')
+const deviceVerifyMaskedEmail = ref('')
+const deviceVerifyEmail = ref('')
+const deviceVerifyCode = ref('')
+const deviceVerifyError = ref('')
+const deviceVerifySending = ref(false)
+const deviceVerifyVerifying = ref(false)
+const deviceVerifyCountdown = ref(0)
+let deviceVerifyTimer = null
+
 
 function goAfterAuth() {
   const redirect = route.query.redirect
@@ -85,6 +98,119 @@ function resetForm() {
   })
 
   error.value = ''
+}
+
+
+// ==============================
+// 设备指纹 / 新设备邮箱验证
+// ==============================
+
+async function currentFingerprint() {
+  try {
+    return await getDeviceFingerprint()
+  } catch {
+    return ''
+  }
+}
+
+function resetDeviceVerify() {
+  if (deviceVerifyTimer) {
+    clearInterval(deviceVerifyTimer)
+    deviceVerifyTimer = null
+  }
+  deviceVerifyVisible.value = false
+  deviceVerifyTicket.value = ''
+  deviceVerifyMaskedEmail.value = ''
+  deviceVerifyEmail.value = ''
+  deviceVerifyCode.value = ''
+  deviceVerifyError.value = ''
+  deviceVerifyCountdown.value = 0
+}
+
+function startDeviceVerify(data) {
+  deviceVerifyVisible.value = true
+  deviceVerifyTicket.value = data?.verify_ticket || ''
+  deviceVerifyMaskedEmail.value = data?.masked_email || ''
+  deviceVerifyEmail.value = ''
+  deviceVerifyCode.value = ''
+  deviceVerifyError.value = ''
+  deviceVerifyCountdown.value = 0
+}
+
+async function sendDeviceVerifyCode() {
+  if (deviceVerifySending.value || deviceVerifyCountdown.value > 0) return
+
+  const email = deviceVerifyEmail.value.trim()
+  if (!email || !email.includes('@')) {
+    deviceVerifyError.value = '请输入注册邮箱'
+    return
+  }
+
+  deviceVerifySending.value = true
+  deviceVerifyError.value = ''
+
+  try {
+    const result = await authApi.sendDeviceCode({
+      verify_ticket: deviceVerifyTicket.value,
+      email,
+    })
+
+    deviceVerifyCountdown.value = 60
+    if (deviceVerifyTimer) clearInterval(deviceVerifyTimer)
+    deviceVerifyTimer = setInterval(() => {
+      deviceVerifyCountdown.value -= 1
+      if (deviceVerifyCountdown.value <= 0) {
+        deviceVerifyCountdown.value = 0
+        clearInterval(deviceVerifyTimer)
+        deviceVerifyTimer = null
+      }
+    }, 1000)
+
+    show(result.message || '验证码已发送')
+  } catch (err) {
+    deviceVerifyError.value = getApiErrorMessage(err, '验证码发送失败，请稍后重试')
+  } finally {
+    deviceVerifySending.value = false
+  }
+}
+
+async function verifyDevice() {
+  if (deviceVerifyVerifying.value) return
+
+  const code = deviceVerifyCode.value.trim()
+  if (!/^\d{6}$/.test(code)) {
+    deviceVerifyError.value = '请输入6位邮箱验证码'
+    return
+  }
+
+  deviceVerifyVerifying.value = true
+  deviceVerifyError.value = ''
+
+  try {
+    const result = await authApi.verifyDevice({
+      verify_ticket: deviceVerifyTicket.value,
+      email: deviceVerifyEmail.value.trim(),
+      code,
+    })
+
+    if (!result.access_token) {
+      throw new Error('服务器没有返回登录 Token')
+    }
+
+    await userStore.login(result)
+    await marketStore.fetchFavorites().catch((favoriteError) => {
+      console.warn('新设备验证成功，但收藏列表加载失败:', favoriteError)
+    })
+
+    show(result.message || '登录成功')
+    resetDeviceVerify()
+    resetForm()
+    await goAfterAuth()
+  } catch (err) {
+    deviceVerifyError.value = getApiErrorMessage(err, '验证失败，请稍后重试')
+  } finally {
+    deviceVerifyVerifying.value = false
+  }
 }
 
 
@@ -206,6 +332,12 @@ async function submit() {
       return
     }
 
+    const deviceFingerprint = await currentFingerprint()
+    if (!deviceFingerprint) {
+      error.value = '当前浏览器无法生成设备指纹，请更换浏览器后重试'
+      return
+    }
+
     submitting.value = true
 
     try {
@@ -215,6 +347,8 @@ async function submit() {
         email: form.email.trim(),
         password: form.password,
         code: form.code.trim(),
+        device_fingerprint: deviceFingerprint,
+        device_name: getDeviceName(),
       })
 
       console.log('注册成功:', result)
@@ -323,15 +457,29 @@ async function submit() {
     return
   }
 
+  const deviceFingerprint = await currentFingerprint()
+  if (!deviceFingerprint) {
+    error.value = '当前浏览器无法生成设备指纹，请更换浏览器后重试'
+    return
+  }
+
   submitting.value = true
 
   try {
     const result = await authApi.login({
       username,
       password: form.password,
+      device_fingerprint: deviceFingerprint,
+      device_name: getDeviceName(),
     })
 
     console.log('登录接口返回:', result)
+
+    // 新设备：后端不签发 token，要求先完成邮箱验证
+    if (result?.data?.need_device_verify) {
+      startDeviceVerify(result.data)
+      return
+    }
 
     // 你的后端返回的是 access_token
     if (!result.access_token) {
@@ -373,6 +521,10 @@ onUnmounted(() => {
     clearInterval(countdownTimer)
     countdownTimer = null
   }
+  if (deviceVerifyTimer) {
+    clearInterval(deviceVerifyTimer)
+    deviceVerifyTimer = null
+  }
 })
 </script>
 
@@ -398,6 +550,8 @@ onUnmounted(() => {
         {{ error }}
       </div>
 
+
+      <template v-if="!deviceVerifyVisible">
 
       <!-- 用户名 -->
       <div
@@ -611,6 +765,84 @@ onUnmounted(() => {
         </template>
 
       </div>
+
+      </template>
+
+      <template v-else>
+
+        <!-- 新设备登录：邮箱 + 验证码 -->
+
+        <p class="field-hint">
+          检测到新设备登录，请使用注册邮箱验证
+          <template v-if="deviceVerifyMaskedEmail">
+            （{{ deviceVerifyMaskedEmail }}）
+          </template>
+        </p>
+
+        <div class="field">
+          <label>注册邮箱</label>
+
+          <input
+            v-model="deviceVerifyEmail"
+            type="email"
+            placeholder="请输入注册邮箱"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field">
+          <label>邮箱验证码</label>
+
+          <div class="code-row">
+            <input
+              v-model="deviceVerifyCode"
+              placeholder="6位数字"
+              maxlength="6"
+              inputmode="numeric"
+            />
+
+            <button
+              class="code-btn"
+              type="button"
+              :disabled="deviceVerifyCountdown > 0 || deviceVerifySending"
+              @click="sendDeviceVerifyCode"
+            >
+              {{
+                deviceVerifyCountdown > 0
+                  ? deviceVerifyCountdown + 's后重发'
+                  : deviceVerifySending
+                    ? '发送中...'
+                    : '发送验证码'
+              }}
+            </button>
+          </div>
+        </div>
+
+        <div
+          v-if="deviceVerifyError"
+          class="form-error"
+        >
+          {{ deviceVerifyError }}
+        </div>
+
+        <button
+          class="btn btn-primary btn-block"
+          :disabled="deviceVerifyVerifying"
+          @click="verifyDevice"
+        >
+          {{ deviceVerifyVerifying ? '验证中...' : '验证并登录' }}
+        </button>
+
+        <div class="auth-switch">
+          <button
+            type="button"
+            @click="resetDeviceVerify"
+          >
+            返回重新登录
+          </button>
+        </div>
+
+      </template>
 
     </div>
   </div>

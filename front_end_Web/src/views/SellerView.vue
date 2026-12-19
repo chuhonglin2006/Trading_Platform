@@ -409,7 +409,7 @@ watch(
           ·
           信用分 {{ seller.score }}
           ·
-          IP：{{ seller.ipProvince || '未知' }}
+          IP属地：{{ seller.ipProvince || '未知' }}
         </p>
 
       </div>

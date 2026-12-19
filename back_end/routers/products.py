@@ -25,7 +25,7 @@ from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile
 from modles.user import User
 from schemas.products import ProductUpdate
 from tools.client_ip import get_client_ip
-from tools.ip_region import get_ip_province
+from tools.ip_region import get_ip_city
 from tools.limit import ip_rate_limit
 
 products = APIRouter()
@@ -89,7 +89,7 @@ async def publish_product(request:Request,product_name:str = Form(...),price:Dec
 original_price:Decimal | None = Form(None),description:str = Form(...),category_id:int = Form(...),
 campus:str = Form(...),images: list[UploadFile] = File(...),current_user=Depends(get_user_info),redis = Depends(get_redis)
 ) -> dict[str,Any]:
-    publish_province = await get_ip_province(
+    publish_province = await get_ip_city(
         redis,
         get_client_ip(request)
     )
@@ -197,7 +197,6 @@ redis = Depends(get_redis)) -> dict[str,Any]:
         product_id=product_id
     )
     return result
-
 
 
 

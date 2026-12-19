@@ -1,0 +1,17 @@
+2026-12-19 17:28:02 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:28:10 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:28:10 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-19 17:28:42 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:28:42 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-19 17:28:42 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-19 17:28:42 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=0
+2026-12-19 17:28:42 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-19 17:28:42 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-19 17:28:50 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:28:50 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-19 17:28:59 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:29:09 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:29:09 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-19 17:29:28 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-19 17:29:28 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=1
+2026-12-19 17:29:28 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭

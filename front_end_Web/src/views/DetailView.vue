@@ -1304,7 +1304,7 @@ function openSeller() {
 
               ·
 
-              IP：{{
+              IP属地：{{
                 seller.ipProvince || '未知'
               }}
             </div>

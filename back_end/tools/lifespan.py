@@ -14,6 +14,7 @@ from tools.flush_view_counts import flush_view_counts, view_count_flush_loop
 from tools.ip_region import (
     backfill_product_publish_provinces,
     ensure_product_region_schema,
+    upgrade_product_publish_regions,
 )
 from tools.logger import get_logger
 from tools.review_schema import ensure_review_schema
@@ -62,6 +63,7 @@ async def lifespan(app: FastAPI):
         await ensure_profile_schema()
         await ensure_product_region_schema()
         await ensure_review_schema()
+        await upgrade_product_publish_regions(app.state.redis)
         region_task = asyncio.create_task(
             backfill_product_publish_provinces(app.state.redis)
         )

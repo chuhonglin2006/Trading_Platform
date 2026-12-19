@@ -27,7 +27,7 @@ from tools.create_token import (
 from tools.email import send_email
 from tools.email_hash import hash_email
 from tools.image_storage import delete_avatar_file, save_avatar
-from tools.ip_region import get_ip_province
+from tools.ip_region import get_ip_city
 from tools.logger import get_logger
 from tools.password_hash import DUMMY_HASH, check_password_async, password_hash_async
 from tools.warm_up_cache import normalize_username, user_name_bloom
@@ -59,7 +59,7 @@ user_local_cache = TTLCache(maxsize=2000, ttl=10)
 
 def user_cache_key(user_id:int) -> str:
     """ 生成用户缓存key """
-    return f"user:info:v3:{user_id}"
+    return f"user:info:v4:{user_id}"
 
 def _login_fail_key(login_ip: str, user_email: str) -> str:
     email_id = hash_email((user_email or "").strip().lower())
@@ -205,7 +205,7 @@ async def load_user_from_mysql(redis,user_id:int) -> dict | None:
         ))
         if user is None:
             return None
-        ip_province = await get_ip_province(
+        ip_province = await get_ip_city(
             redis,
             user.last_login_ip or user.register_ip
         )
@@ -348,7 +348,7 @@ async def trust_device(
 
 async def _build_login_result(redis, user: User, ip: str | None) -> dict[str, Any]:
     """登录成功后的统一返回。"""
-    ip_province = await get_ip_province(
+    ip_province = await get_ip_city(
         redis, ip or user.last_login_ip or user.register_ip
     )
     token = create_token({"user_id": user.id})
@@ -595,31 +595,37 @@ async def list_user_devices(redis, user_id: int) -> dict[str, Any]:
             )
         ).scalars().all()
 
+    ip_location_cache: dict[str, str] = {}
+    device_list = []
+    for device in devices:
+        last_ip = device.last_ip
+        if last_ip not in ip_location_cache:
+            ip_location_cache[last_ip] = await get_ip_city(redis, last_ip)
+        device_list.append({
+            "id": device.id,
+            "fingerprint": (
+                device.fingerprint[:8] + "…"
+                if len(device.fingerprint) > 8
+                else device.fingerprint
+            ),
+            "device_name": device.device_name,
+            "last_ip": last_ip,
+            "ip_location": ip_location_cache[last_ip],
+            "created_at": (
+                device.created_at.isoformat()
+                if device.created_at else None
+            ),
+            "last_seen_at": (
+                device.last_seen_at.isoformat()
+                if device.last_seen_at else None
+            ),
+        })
+
     return {
         "code": 200,
         "message": "获取设备列表成功",
         "data": {
-            "devices": [
-                {
-                    "id": device.id,
-                    "fingerprint": (
-                        device.fingerprint[:8] + "…"
-                        if len(device.fingerprint) > 8
-                        else device.fingerprint
-                    ),
-                    "device_name": device.device_name,
-                    "last_ip": device.last_ip,
-                    "created_at": (
-                        device.created_at.isoformat()
-                        if device.created_at else None
-                    ),
-                    "last_seen_at": (
-                        device.last_seen_at.isoformat()
-                        if device.last_seen_at else None
-                    ),
-                }
-                for device in devices
-            ]
+            "devices": device_list
         },
     }
 
@@ -772,7 +778,7 @@ user_agent: str | None = None) -> dict[Any, Any]:
             await session.commit()
         await redis.delete(code_key, fail_key)
         user_name_bloom.add(normalize_username(username))
-        ip_province = await get_ip_province(redis, register_ip)
+        ip_province = await get_ip_city(redis, register_ip)
         app_logger.info(
             "用户注册成功 user_id=%s username=%s",
             user.id,
@@ -918,7 +924,7 @@ async def user_login(
         user.last_login_at = datetime.now()
         user.last_login_ip = login_ip
         await session.commit()
-        ip_province = await get_ip_province(redis, login_ip)
+        ip_province = await get_ip_city(redis, login_ip)
         await invalidate_user(redis,user.id)
         app_logger.info(
             "用户登录成功 user_id=%s ip=%s",
@@ -1266,7 +1272,6 @@ async def user_reset_password(redis, user_email: str, email_code: str,new_passwo
     await _clear_login_failures(redis, ip, user_email)
     await invalidate_user(redis, user_id)
     app_logger.info("用户重置密码成功 user_id=%s ip=%s", user_id, ip)
-
 
 
 

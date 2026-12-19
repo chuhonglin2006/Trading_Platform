@@ -1,0 +1,206 @@
+2026-12-19 17:26:06 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:27:48 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:28:10 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在启动
+2026-12-19 17:28:42 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:28:42 | INFO     | backend.python.tools.ip_region | 商品发布地升级为城市完成 updated=0
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 布隆过滤器初始化完成
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 订单自动处理后台任务已启动
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 磁盘空间监控后台任务已启动
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 服务器状态采样后台任务已启动
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端启动完成
+2026-12-19 17:28:42 | INFO     | backend.python.tools.disk_monitor | 磁盘空间监控已启动 threshold=5.00 GB interval=1800s
+2026-12-19 17:28:42 | INFO     | backend.python.main | HTTP请求 request_id=9340cee6be1d method=GET path=/api/auth/me status=200 duration_ms=14.9 client=unknown
+2026-12-19 17:28:42 | INFO     | backend.python.main | HTTP请求 request_id=9b19d139465c method=GET path=/api/users/me/devices status=200 duration_ms=3.2 client=unknown
+2026-12-19 17:28:42 | INFO     | backend.python.crud.users | 用户移除信任设备 user_id=101009 device_id=6
+2026-12-19 17:28:42 | INFO     | backend.python.main | HTTP请求 request_id=6df15d8eee19 method=DELETE path=/api/users/me/devices/6 status=200 duration_ms=4.4 client=unknown
+2026-12-19 17:28:42 | INFO     | backend.python.main | HTTP请求 request_id=6899e47e3268 method=GET path=/api/users/me/devices status=200 duration_ms=2.2 client=unknown
+2026-12-19 17:28:42 | INFO     | backend.python.crud.users | 新设备登录需要邮箱验证 user_id=101009 ip=unknown fingerprint=eeeeeeeeeeee
+2026-12-19 17:28:42 | INFO     | backend.python.main | HTTP请求 request_id=1442fbb0d3f6 method=POST path=/api/auth/login status=200 duration_ms=162.2 client=unknown
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端正在关闭
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 后台任务已停止
+2026-12-19 17:28:42 | INFO     | backend.python.tools.lifespan | 校园二手交易平台后端已关闭
+2026-12-19 17:28:50 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:28:50 | INFO     | backend.python.tools.ip_region | 商品发布地升级为城市完成 updated=0
+2026-12-19 17:28:59 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:28:59 | ERROR    | backend.python.tools.ip_region | 历史商品发布地升级为城市失败
+Traceback (most recent call last):
+  File "E:\PyProject\Trading_Platform\back_end\tools\ip_region.py", line 195, in upgrade_product_publish_regions
+    await session.commit()
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 999, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 203, in greenlet_spawn
+    result = context.switch(value)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2035, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1316, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1290, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 77, in save_obj
+    for table, mapper in base_mapper._sorted_tables.items():
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 1234, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4074, in _sorted_tables
+    sorted_ = sql_util.sort_tables(
+        table_to_mapper,
+        skip_fn=skip,
+        extra_dependencies=extra_dependencies,
+    )
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 1319, in sort_tables
+    for (t, fkcs) in sort_tables_and_constraints(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        tables,
+        ^^^^^^^
+    ...<2 lines>...
+        _warn_for_cycles=True,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 1389, in sort_tables_and_constraints
+    filtered = filter_fn(fkc)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 1309, in _skip_fn
+    if fixed_skip_fn(fk):
+       ~~~~~~~~~~~~~^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4057, in skip
+    dep = table_to_mapper.get(fk.column.table)
+                              ^^^^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 1122, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\schema.py", line 3198, in column
+    return self._resolve_column()
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\schema.py", line 3221, in _resolve_column
+    raise exc.NoReferencedTableError(
+    ...<5 lines>...
+    )
+sqlalchemy.exc.NoReferencedTableError: Foreign key associated with column 'products.reviewed_by' could not find table 'admins' with which to generate a foreign key to target column 'id'
+2026-12-19 17:29:09 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:29:09 | ERROR    | backend.python.tools.ip_region | 历史商品发布地升级为城市失败
+Traceback (most recent call last):
+  File "E:\PyProject\Trading_Platform\back_end\tools\ip_region.py", line 195, in upgrade_product_publish_regions
+    await session.commit()
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 999, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 203, in greenlet_spawn
+    result = context.switch(value)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2035, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1316, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1290, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 77, in save_obj
+    for table, mapper in base_mapper._sorted_tables.items():
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 1234, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4074, in _sorted_tables
+    sorted_ = sql_util.sort_tables(
+        table_to_mapper,
+        skip_fn=skip,
+        extra_dependencies=extra_dependencies,
+    )
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 1319, in sort_tables
+    for (t, fkcs) in sort_tables_and_constraints(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        tables,
+        ^^^^^^^
+    ...<2 lines>...
+        _warn_for_cycles=True,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 1389, in sort_tables_and_constraints
+    filtered = filter_fn(fkc)
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 1309, in _skip_fn
+    if fixed_skip_fn(fk):
+       ~~~~~~~~~~~~~^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\orm\mapper.py", line 4057, in skip
+    dep = table_to_mapper.get(fk.column.table)
+                              ^^^^^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 1122, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\schema.py", line 3198, in column
+    return self._resolve_column()
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\PyProject\.venv\Lib\site-packages\sqlalchemy\sql\schema.py", line 3221, in _resolve_column
+    raise exc.NoReferencedTableError(
+    ...<5 lines>...
+    )
+sqlalchemy.exc.NoReferencedTableError: Foreign key associated with column 'products.reviewed_by' could not find table 'admins' with which to generate a foreign key to target column 'id'
+2026-12-19 17:29:28 | INFO     | backend.python.tools.add_ip_data_to_memory | IP2Region数据库已加载到内存 path=E:\PyProject\Trading_Platform\back_end\ip_data\ip2region_v4.xdb size=11122714bytes
+2026-12-19 17:29:28 | INFO     | backend.python.tools.ip_region | 商品发布地升级为城市完成 updated=1

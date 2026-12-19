@@ -63,7 +63,7 @@
               '—'
             }}
             ·
-            IP：{{ currentUser?.ipProvince || '未知' }}
+            IP属地：{{ currentUser?.ipProvince || '未知' }}
           </p>
 
           <p
@@ -281,6 +281,21 @@
 
         <span class="tab-count">
           {{ marketStore.mySales.length }}
+        </span>
+      </button>
+
+
+      <!-- 登录设备 -->
+      <button
+        class="tab"
+        :class="{ active: activeTab === 'devices' }"
+        type="button"
+        @click="activeTab = 'devices'"
+      >
+        登录设备
+
+        <span class="tab-count">
+          {{ devices.length }}
         </span>
       </button>
 
@@ -959,6 +974,131 @@
 
     </section>
 
+
+    <!-- ===================================================== -->
+    <!-- 登录过的设备 -->
+    <!-- ===================================================== -->
+
+    <section
+      v-if="activeTab === 'devices'"
+      class="devices-section"
+    >
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>
+            登录过的设备
+          </h2>
+
+          <p>
+            已信任的设备再次登录无需验证；移除后该设备下次登录需要重新邮箱验证
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="device-refresh-btn"
+          :disabled="devicesLoading"
+          @click="loadDevices(true)"
+        >
+          {{ devicesLoading ? '加载中...' : '刷新' }}
+        </button>
+
+      </div>
+
+
+      <div
+        v-if="devicesError"
+        class="device-error"
+        role="alert"
+      >
+        <span>{{ devicesError }}</span>
+        <button type="button" @click="loadDevices(true)">
+          重新加载
+        </button>
+      </div>
+
+
+      <div
+        v-else-if="devicesLoading && !devices.length"
+        class="empty"
+      >
+        <h3>正在加载登录设备...</h3>
+      </div>
+
+
+      <div
+        v-else-if="!devices.length"
+        class="empty"
+      >
+        <div class="empty-icon">
+          💻
+        </div>
+
+        <h3>
+          暂无登录设备
+        </h3>
+
+        <p>
+          登录成功后当前设备会显示在这里
+        </p>
+      </div>
+
+
+      <div
+        v-else
+        class="devices-list"
+      >
+
+        <div
+          v-for="device in devices"
+          :key="device.id"
+          class="device-card"
+        >
+          <div class="device-main">
+
+            <div class="device-name">
+              {{ device.device_name || '未知设备' }}
+            </div>
+
+            <div class="device-info">
+              <span>
+                IP：{{ device.last_ip || '未知' }}
+              </span>
+
+              <span>
+                归属地：{{ device.ip_location || '未知' }}
+              </span>
+
+              <span>
+                最近登录：{{ formatDate(device.last_seen_at) }}
+              </span>
+
+              <span>
+                首次信任：{{ formatDate(device.created_at) }}
+              </span>
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="device-remove-btn"
+            :disabled="removingDeviceId === device.id"
+            @click="handleRemoveDevice(device)"
+          >
+            {{ removingDeviceId === device.id ? '移除中...' : '移除设备' }}
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </div>
 
 
@@ -1454,6 +1594,69 @@ async function handleRemoveAvatar() {
     avatarError.value = describeError(error, '移除头像失败，请稍后重试')
   } finally {
     avatarRemoving.value = false
+  }
+}
+
+
+// =========================================================
+// 登录过的设备（信任设备）
+// =========================================================
+
+const devices = ref([])
+const devicesLoading = ref(false)
+const devicesError = ref('')
+const removingDeviceId = ref(null)
+
+async function loadDevices(force = false) {
+  if (devicesLoading.value) return
+  if (!force && !devicesError.value && devices.value.length) return
+
+  devicesLoading.value = true
+  devicesError.value = ''
+
+  try {
+    const result = await usersApi.devices()
+
+    if (result?.code !== undefined && result.code !== 200) {
+      throw new Error(result?.message || '获取登录设备失败')
+    }
+
+    const list = result?.data?.devices ?? result?.devices ?? []
+    devices.value = Array.isArray(list) ? list : []
+  } catch (error) {
+    devicesError.value = describeError(error, '获取登录设备失败，请稍后重试')
+  } finally {
+    devicesLoading.value = false
+  }
+}
+
+async function handleRemoveDevice(device) {
+  if (removingDeviceId.value !== null) return
+
+  const label = device?.device_name || '该设备'
+  if (!window.confirm(
+    `确定移除「${label}」吗？移除后该设备再次登录需要重新验证注册邮箱。`
+  )) {
+    return
+  }
+
+  removingDeviceId.value = device.id
+
+  try {
+    const result = await usersApi.removeDevice(device.id)
+
+    if (result?.code !== undefined && result.code !== 200) {
+      throw new Error(result?.message || '移除设备失败')
+    }
+
+    devices.value = devices.value.filter(
+      (item) => String(item.id) !== String(device.id)
+    )
+    showToast('设备已移除，该设备再次登录需要邮箱验证')
+  } catch (error) {
+    showToast(describeError(error, '移除设备失败，请稍后重试'))
+  } finally {
+    removingDeviceId.value = null
   }
 }
 
@@ -2814,7 +3017,9 @@ onMounted(async () => {
 
     loadMyProducts(),
 
-    loadFavoriteProducts()
+    loadFavoriteProducts(),
+
+    loadDevices()
 
   ])
 
@@ -4022,6 +4227,149 @@ onUnmounted(() => {
     max-width: none; box-shadow: var(--shadow-card); border-radius: 24px;
 }
 
+}
+
+
+/* =========================================================
+   登录设备
+   ========================================================= */
+
+.devices-section {
+  min-height: 300px;
+}
+
+
+.devices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.device-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+
+.device-main {
+  min-width: 0;
+  flex: 1;
+}
+
+
+.device-name {
+  margin-bottom: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+.device-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+
+.device-remove-btn {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--danger-soft);
+  color: var(--danger-deep);
+  cursor: pointer;
+  font-size: 13px;
+  transition: .3s;
+}
+
+
+.device-remove-btn:hover {
+  opacity: 0.85;
+}
+
+
+.device-remove-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+.device-refresh-btn {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  transition: .3s;
+}
+
+
+.device-refresh-btn:hover {
+  background: var(--panel);
+}
+
+
+.device-refresh-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+.device-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--danger-soft);
+  color: var(--danger-deep);
+  font-size: 13px;
+}
+
+
+.device-error button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+
+@media (max-width: 600px) {
+  .device-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .device-remove-btn {
+    width: 100%;
+  }
+
+  .device-error {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 

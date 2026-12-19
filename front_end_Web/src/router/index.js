@@ -19,7 +19,6 @@ const routes = [
   { path: '/profile', name: 'profile', component: ProfileView, meta: { requiresAuth: true } },
   { path: '/orders/:id', name: 'order-detail', component: () => import('../views/OrderDetailView.vue'), props: true, meta: { requiresAuth: true } },
   {path: '/chat/:conversationId', name: 'chat', component: () => import('../views/ChatView.vue'), props: true,meta: {requiresAuth: true,},},
-  { path: '/download', name: 'download', component: () => import('../views/DownloadView.vue') },
 ]
 
 const router = createRouter({

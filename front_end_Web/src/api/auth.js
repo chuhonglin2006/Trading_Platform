@@ -6,6 +6,16 @@ export const authApi = {
     return request.post('/auth/login', data)
   },
 
+  // 新设备登录：向注册邮箱发送验证码
+  sendDeviceCode(data) {
+    return request.post('/auth/login/send-device-code', data)
+  },
+
+  // 新设备登录：校验邮箱验证码，成功后返回 access_token
+  verifyDevice(data) {
+    return request.post('/auth/login/verify-device', data)
+  },
+
   register(data) {
     return request.post('/auth/register', data)
   },
