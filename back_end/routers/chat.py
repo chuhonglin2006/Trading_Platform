@@ -106,8 +106,8 @@ async def chat_websocket(websocket:WebSocket,conversation_id:int) -> None:
     :param conversation_id:会话id
     :return:
     """
-    global user_id
     connected = False
+    current_user_id: int | None = None
     redis = websocket.app.state.redis
     await websocket.accept()
 
@@ -137,10 +137,12 @@ async def chat_websocket(websocket:WebSocket,conversation_id:int) -> None:
 
         try:
             current_user = await verify_websocket_user(redis, auth_data["token"])
-            user_id = current_user["id"]
+            # 必须使用本次连接的局部变量：WebSocket 是长连接，
+            # 多个并发连接共用一个全局 user_id 会互相覆盖，导致串用户。
+            current_user_id = current_user["id"]
 
             await check_chat_permission(
-                user_id=user_id,
+                user_id=current_user_id,
                 conversation_id=conversation_id
             )
 
@@ -149,11 +151,11 @@ async def chat_websocket(websocket:WebSocket,conversation_id:int) -> None:
 
             await websocket.send_json({
                 "type": "auth_success",
-                "user_id": user_id
+                "user_id": current_user_id
             })
             logger.info(
                 "WebSocket认证成功 user_id=%s conversation_id=%s",
-                user_id,
+                current_user_id,
                 conversation_id
             )
         except (HTTPException,ValueError):
@@ -208,11 +210,11 @@ async def chat_websocket(websocket:WebSocket,conversation_id:int) -> None:
                 continue
 
             # 每条消息前检查账号状态 走用户缓存 基本不增加 MySQL 压力
-            user = await get_user_cached(redis, user_id)
+            user = await get_user_cached(redis, current_user_id)
             if user is None or user["status"] == "banned":
                 logger.warning(
                     "WebSocket账户不可用 user_id=%s conversation_id=%s",
-                    user_id,
+                    current_user_id,
                     conversation_id
                 )
                 await websocket.close(code=1008, reason="账户不可用")
@@ -222,10 +224,10 @@ async def chat_websocket(websocket:WebSocket,conversation_id:int) -> None:
                 # 限流 抛出的 HTTPException 会被下面接住 以错误消息形式发给客户端
                 await check_rate_limit(
                     redis,
-                    f"ratelimit:chat:{user_id}", 30, 60, "发送消息过于频繁"
+                    f"ratelimit:chat:{current_user_id}", 30, 60, "发送消息过于频繁"
                 )
                 result = await send_message(
-                    user_id=user_id,
+                    user_id=current_user_id,
                     content=content,
                     conversation_id=conversation_id
                 )
@@ -259,6 +261,6 @@ async def chat_websocket(websocket:WebSocket,conversation_id:int) -> None:
             manager.disconnect(conversation_id, websocket)
             logger.info(
                 "WebSocket会话结束 user_id=%s conversation_id=%s",
-                user_id,
+                current_user_id,
                 conversation_id
             )

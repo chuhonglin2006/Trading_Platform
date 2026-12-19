@@ -15,6 +15,7 @@ from fastapi import Depends, Header, HTTPException, status, BackgroundTasks
 from fastapi.encoders import jsonable_encoder
 from modles.user import User
 from modles.user_device import UserDevice
+from modles.student_verifications import StudentVerification
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from tools.check_student_id import check_student_id
@@ -134,6 +135,19 @@ async def invalidate_user(redis, user_id: int) -> None:
         logger.exception("用户缓存删除失败 user_id=%s", user_id)
 
 
+async def has_approved_verification(session, user_id: int) -> bool:
+    """是否已通过本校学生认证（以 student_verifications 中 approved 记录为准）。"""
+    approved_id = await session.scalar(
+        select(StudentVerification.id)
+        .where(
+            StudentVerification.user_id == user_id,
+            StudentVerification.status == "approved",
+        )
+        .limit(1)
+    )
+    return approved_id is not None
+
+
 async def mark_user_online(redis, user_id: int) -> None:
     """记录登录用户的在线心跳，后台概览按 5 分钟窗口统计在线人数。"""
     try:
@@ -218,6 +232,7 @@ async def load_user_from_mysql(redis,user_id:int) -> dict | None:
             "score": user.credit_score,
             "ip_province": ip_province,
             "status": user.status,
+            "is_verified": await has_approved_verification(session, user.id),
         }
 
 async def get_user_cached(redis,user_id:int) -> dict | None:
@@ -234,7 +249,8 @@ async def get_user_cached(redis,user_id:int) -> dict | None:
             if cached in ("null",b"null"):
                 return None
             data = json.loads(cached)
-            if "ip_province" not in data:
+            # 旧版缓存的用户信息没有认证字段，按过期处理，回源 MySQL 重新组装
+            if "ip_province" not in data or "is_verified" not in data:
                 data = None
                 await redis.delete(user_cache_key(user_id))
             if data is not None:
@@ -351,6 +367,8 @@ async def _build_login_result(redis, user: User, ip: str | None) -> dict[str, An
     ip_province = await get_ip_city(
         redis, ip or user.last_login_ip or user.register_ip
     )
+    async with async_session_maker() as session:
+        is_verified = await has_approved_verification(session, user.id)
     token = create_token({"user_id": user.id})
     refresh_token = await create_refresh_token(redis, user.id)
     return {
@@ -364,6 +382,7 @@ async def _build_login_result(redis, user: User, ip: str | None) -> dict[str, An
             "avatar_url": user.avatar_url,
             "score": user.credit_score,
             "ipProvince": ip_province,
+            "isVerified": is_verified,
         },
     }
 
@@ -798,7 +817,8 @@ user_agent: str | None = None) -> dict[Any, Any]:
                 "campus": user.campus,
                 "avatar_url": user.avatar_url,
                 "score": user.credit_score,
-                "ipProvince": ip_province
+                "ipProvince": ip_province,
+                "isVerified": False
             }
         }
 
@@ -925,6 +945,7 @@ async def user_login(
         user.last_login_ip = login_ip
         await session.commit()
         ip_province = await get_ip_city(redis, login_ip)
+        is_verified = await has_approved_verification(session, user.id)
         await invalidate_user(redis,user.id)
         app_logger.info(
             "用户登录成功 user_id=%s ip=%s",
@@ -945,7 +966,8 @@ async def user_login(
                 "campus": user.campus,
                 "avatar_url": user.avatar_url,
                 "score": user.credit_score,
-                "ipProvince": ip_province
+                "ipProvince": ip_province,
+                "isVerified": is_verified
             }
         }
 
@@ -1037,6 +1059,7 @@ async def get_user_info(redis = Depends(get_redis),authorization: str | None = H
         "avatar_url": user.get("avatar_url") or "",
         "score": user["score"],
         "ipProvince": user.get("ip_province", "未知"),
+        "isVerified": bool(user.get("is_verified", False)),
     }
 
 async def get_optional_user_info(redis = Depends(get_redis),authorization:str | None = Header(default=None)) -> dict[str, Any] | None:
@@ -1074,6 +1097,7 @@ async def get_optional_user_info(redis = Depends(get_redis),authorization:str | 
         "avatar_url": user.get("avatar_url") or "",
         "score": user["score"],
         "ipProvince": user.get("ip_province", "未知"),
+        "isVerified": bool(user.get("is_verified", False)),
     }
 
 async def verify_websocket_user(redis, token: str) -> dict[str, Any]:
@@ -1193,6 +1217,7 @@ async def get_seller_public_info(redis,seller_id:int) -> dict[str,Any]:
             "avatar_url": user.get("avatar_url") or "",
             "score": user["score"],
             "ip_province": user.get("ip_province", "未知"),
+            "is_verified": bool(user.get("is_verified", False)),
         }
     }
 
@@ -1272,7 +1297,6 @@ async def user_reset_password(redis, user_email: str, email_code: str,new_passwo
     await _clear_login_failures(redis, ip, user_email)
     await invalidate_user(redis, user_id)
     app_logger.info("用户重置密码成功 user_id=%s ip=%s", user_id, ip)
-
 
 
 

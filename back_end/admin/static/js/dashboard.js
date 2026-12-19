@@ -12,6 +12,8 @@
         products: '/api/admin/products',
         orders: '/api/admin/orders',
         reports: '/api/admin/reports',
+        feedbacks: '/api/admin/feedbacks',
+        studentVerifications: '/api/admin/student-verifications',
         announcements: '/api/admin/announcements',
         campuses: '/api/admin/campuses'
     };
@@ -20,8 +22,10 @@
         overview: { title: '数据概览', icon: '▦' },
         users: { title: '用户管理', icon: '♙' },
         products: { title: '商品审核', icon: '▣' },
+        verifications: { title: '学生认证', icon: '✓' },
         orders: { title: '订单管理', icon: '▤' },
         reports: { title: '举报管理', icon: '⚑' },
+        feedbacks: { title: '反馈', icon: '✉' },
         announcements: { title: '公告管理', icon: '◈' },
         campuses: { title: '校区管理', icon: '⌂' },
         system: { title: '服务器状态', icon: '◉' },
@@ -234,6 +238,55 @@
         method: 'DELETE'
     });
 
+    // 通过管理员鉴权接口读取私有图片，返回图片 Blob（调用方用 URL.createObjectURL 生成临时地址）
+    async function fetchAdminImage(url) {
+        const token = getToken();
+
+        if (!token) {
+            logout();
+            throw new Error('请先登录');
+        }
+
+        let response;
+
+        try {
+            response = await fetch(url, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                },
+                cache: 'no-store'
+            });
+        } catch {
+            throw new Error('网络连接失败，请检查服务器');
+        }
+
+        if (response.status === 401) {
+            logout();
+            throw new Error('登录已过期');
+        }
+
+        if (!response.ok) {
+            let message = `图片加载失败：HTTP ${response.status}`;
+
+            try {
+                const result = await response.json();
+                const detail = result?.detail;
+
+                if (typeof detail === 'string' && detail) {
+                    message = detail;
+                } else if (typeof result?.message === 'string' && result.message) {
+                    message = result.message;
+                }
+            } catch {
+                // 非 JSON 错误响应，保留默认提示
+            }
+
+            throw new Error(message);
+        }
+
+        return response.blob();
+    }
+
     /* ==================== 图片处理 ==================== */
 
     /**
@@ -353,7 +406,20 @@
 
     /* ==================== 弹窗 ==================== */
 
+    let modalCleanup = null;
+
     function closeModal() {
+        const cleanup = modalCleanup;
+        modalCleanup = null;
+
+        if (typeof cleanup === 'function') {
+            try {
+                cleanup();
+            } catch {
+                // 清理失败不影响弹窗关闭
+            }
+        }
+
         $('#admin-modal-mask')?.remove();
     }
 
@@ -362,9 +428,11 @@
         content,
         confirmText = '',
         onConfirm = null,
-        width = '680px'
+        width = '680px',
+        onClose = null
     }) {
         closeModal();
+        modalCleanup = typeof onClose === 'function' ? onClose : null;
 
         const mask = document.createElement('div');
 
@@ -1980,6 +2048,14 @@
             { title: '学号', key: 'student_id' },
             { title: '校区', key: 'campus' },
             {
+                title: '省份',
+                render: row => escapeHTML(row.ip_province || '未知')
+            },
+            {
+                title: '城市',
+                render: row => escapeHTML(row.ip_city || '未知')
+            },
+            {
                 title: '信用分',
                 render: row => escapeHTML(row.credit_score)
             },
@@ -2029,7 +2105,10 @@
                     邮箱: user.email,
                     学号: user.student_id,
                     校区: user.campus,
+                    省份: user.ip_province || '未知',
+                    城市: user.ip_city || '未知',
                     信用分: user.credit_score,
+                    学生认证: user.is_verified ? '已认证' : '未认证',
                     状态: user.status,
                     封禁截止: user.status === 'banned'
                         ? (user.banned_until
@@ -2664,6 +2743,578 @@
         });
     }
 
+    /* ==================== 用户反馈 ==================== */
+
+    async function loadFeedbacks() {
+        const result = await get(API.feedbacks);
+
+        const data = normalizeList(result.data, 'feedbacks');
+
+        const keyword = state.keyword.trim().toLowerCase();
+
+        const rows = data.rows.filter(row => {
+            const text = [
+                row.id,
+                row.user_id,
+                row.username,
+                row.email,
+                row.content
+            ]
+                .filter(value => value !== null && value !== undefined)
+                .join(' ')
+                .toLowerCase();
+
+            return !keyword || text.includes(keyword);
+        });
+
+        state.total = rows.length;
+
+        // 搜索后页码可能越界，兜底回到最后一页
+        const totalPages = Math.max(
+            1,
+            Math.ceil(state.total / state.pageSize)
+        );
+
+        if (state.page > totalPages) {
+            state.page = totalPages;
+        }
+
+        const startIndex = (state.page - 1) * state.pageSize;
+        const pageRows = rows.slice(
+            startIndex,
+            startIndex + state.pageSize
+        );
+
+        state.rows = pageRows;
+
+        setTable(renderTable([
+            {
+                title: '反馈ID',
+                render: row => `#${escapeHTML(row.id)}`
+            },
+            {
+                title: '反馈人',
+                render: row => `
+                    <div class="feedback-user">
+                        <strong class="feedback-username">
+                            ${escapeHTML(row.username ?? '未知用户')}
+                        </strong>
+                        ${row.email
+                            ? `
+                                <div class="feedback-user-meta">
+                                    ${escapeHTML(row.email)}
+                                </div>
+                            `
+                            : ''
+                        }
+                        <div class="feedback-user-meta">
+                            用户ID：${escapeHTML(row.user_id ?? '—')}
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: '反馈内容',
+                render: row => `
+                    <div class="feedback-content">${escapeHTML(row.content ?? '—')}</div>
+                `
+            },
+            {
+                title: '提交时间',
+                render: row => formatDate(row.created_at)
+            }
+        ], pageRows));
+    }
+
+    /* ==================== 学生认证 ==================== */
+
+    let verificationPreviewUrls = [];
+
+    function revokeVerificationPreviewUrls() {
+        verificationPreviewUrls.forEach(url => {
+            try {
+                URL.revokeObjectURL(url);
+            } catch {
+                // 忽略无效地址，避免阻止弹窗关闭
+            }
+        });
+
+        verificationPreviewUrls = [];
+    }
+
+    function isVerificationStaleError(message) {
+        return /已处理|认证申请不存在|申请用户不存在/.test(
+            String(message ?? '')
+        );
+    }
+
+    function mountVerificationPhoto(container, url, alt) {
+        if (!container) return;
+
+        const card = container.closest('.verification-photo-card');
+        const stateLabel = card?.querySelector('.verification-photo-state');
+
+        container.innerHTML = `
+            <div class="verification-photo-loading">
+                正在加载图片...
+            </div>
+        `;
+
+        if (stateLabel) stateLabel.textContent = '加载中...';
+
+        fetchAdminImage(url)
+            .then(blob => {
+                // fetchAdminImage 返回的是 Blob，必须先转成临时 object URL 再赋给 img.src
+                const objectUrl = URL.createObjectURL(blob);
+
+                if (!container.isConnected) {
+                    URL.revokeObjectURL(objectUrl);
+                    return;
+                }
+
+                verificationPreviewUrls.push(objectUrl);
+
+                const image = document.createElement('img');
+                image.className = 'verification-photo-img';
+                image.alt = alt;
+                image.src = objectUrl;
+                image.addEventListener('click', () => {
+                    const index = verificationPreviewUrls.indexOf(objectUrl);
+                    if (index !== -1) {
+                        showImagePreview(verificationPreviewUrls, index);
+                    }
+                });
+
+                container.replaceChildren(image);
+
+                if (stateLabel) {
+                    stateLabel.textContent = '点击图片查看大图';
+                }
+            })
+            .catch(error => {
+                if (!container.isConnected) return;
+
+                if (stateLabel) stateLabel.textContent = '加载失败';
+
+                const errorBox = document.createElement('div');
+                errorBox.className = 'verification-photo-error';
+
+                const message = document.createElement('p');
+                message.textContent = error?.message || '图片加载失败，请稍后重试';
+
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'dash-btn small secondary';
+                retry.textContent = '重新加载';
+                retry.addEventListener('click', () => {
+                    mountVerificationPhoto(container, url, alt);
+                });
+
+                errorBox.append(message, retry);
+                container.replaceChildren(errorBox);
+            });
+    }
+
+    function showStudentVerificationDetail(row) {
+        revokeVerificationPreviewUrls();
+
+        const coverUrl = `${API.studentVerifications}/${encodeURIComponent(row.id)}/images/cover`;
+        const firstPageUrl = `${API.studentVerifications}/${encodeURIComponent(row.id)}/images/first_page`;
+
+        const mask = openModal({
+            title: `学生认证申请 #${row.id}`,
+            width: '920px',
+            onClose: revokeVerificationPreviewUrls,
+            content: `
+                <div class="verification-detail">
+                    <section class="verification-section">
+                        <h4>申请概览</h4>
+                        <dl class="admin-detail-list">
+                            <dt>申请状态</dt>
+                            <dd>${statusBadge(row.status)}</dd>
+
+                            <dt>申请人</dt>
+                            <dd>
+                                <strong>${escapeHTML(row.username ?? '未知用户')}</strong>
+                                ${row.email
+                                    ? `<span class="verification-dd-muted">（${escapeHTML(row.email)}）</span>`
+                                    : ''
+                                }
+                                <div class="verification-dd-muted">
+                                    用户ID：${escapeHTML(row.user_id ?? '—')}
+                                </div>
+                            </dd>
+
+                            <dt>提交时间</dt>
+                            <dd>${formatDate(row.created_at)}</dd>
+
+                            <dt>审核时间</dt>
+                            <dd>${row.reviewed_at ? formatDate(row.reviewed_at) : '尚未审核'}</dd>
+
+                            <dt>审核管理员</dt>
+                            <dd>${row.reviewer_name ? escapeHTML(row.reviewer_name) : '—'}</dd>
+
+                            ${row.status === 'rejected'
+                                ? `
+                                    <dt>驳回原因</dt>
+                                    <dd class="verification-reject-reason">
+                                        ${escapeHTML(row.reject_reason ?? '—')}
+                                    </dd>
+                                `
+                                : ''
+                            }
+                        </dl>
+                    </section>
+
+                    <section class="verification-section">
+                        <h4>申请信息</h4>
+                        <dl class="admin-detail-list">
+                            <dt>姓名</dt>
+                            <dd>${escapeHTML(row.name ?? '—')}</dd>
+
+                            <dt>学号</dt>
+                            <dd>${escapeHTML(row.student_id ?? '—')}</dd>
+
+                            <dt>入学时间</dt>
+                            <dd>${escapeHTML(row.enrollment_month ?? '—')}</dd>
+                        </dl>
+                    </section>
+
+                    <section class="verification-section">
+                        <h4>学生证照片</h4>
+                        <p class="verification-section-tip">
+                            照片仅通过管理员鉴权接口读取，点击图片可查看大图。
+                        </p>
+
+                        <div class="verification-photo-grid">
+                            <div class="verification-photo-card">
+                                <div class="verification-photo-head">
+                                    <strong>学生证封面</strong>
+                                    <span class="verification-photo-state">加载中...</span>
+                                </div>
+                                <div
+                                    class="verification-photo-body"
+                                    data-verification-photo="cover"
+                                ></div>
+                            </div>
+
+                            <div class="verification-photo-card">
+                                <div class="verification-photo-head">
+                                    <strong>学生证第一页内容</strong>
+                                    <span class="verification-photo-state">加载中...</span>
+                                </div>
+                                <div
+                                    class="verification-photo-body"
+                                    data-verification-photo="first_page"
+                                ></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `
+        });
+
+        mountVerificationPhoto(
+            mask.querySelector('[data-verification-photo="cover"]'),
+            coverUrl,
+            '学生证封面'
+        );
+
+        mountVerificationPhoto(
+            mask.querySelector('[data-verification-photo="first_page"]'),
+            firstPageUrl,
+            '学生证第一页内容'
+        );
+    }
+
+    function approveStudentVerification(row) {
+        openModal({
+            title: '确认通过学生认证',
+            width: '540px',
+            confirmText: '确认通过',
+            content: `
+                <div class="verification-confirm">
+                    <p>
+                        确定通过
+                        <strong>${escapeHTML(row.username ?? '未知用户')}</strong>
+                        （姓名：${escapeHTML(row.name ?? '—')}）
+                        的本校学生认证申请吗？
+                    </p>
+
+                    <dl class="admin-detail-list">
+                        <dt>申请编号</dt>
+                        <dd>#${escapeHTML(row.id)}</dd>
+                        <dt>学号</dt>
+                        <dd>${escapeHTML(row.student_id ?? '—')}</dd>
+                        <dt>入学时间</dt>
+                        <dd>${escapeHTML(row.enrollment_month ?? '—')}</dd>
+                    </dl>
+
+                    <p class="verification-confirm-tip">
+                        通过后，该用户将获得“已认证”标识，发布上限从 10 件提升至 100 件，
+                        系统会向申请人邮箱发送审核通过通知。
+                    </p>
+                </div>
+            `,
+            onConfirm: async () => {
+                try {
+                    await post(
+                        `${API.studentVerifications}/${encodeURIComponent(row.id)}/approve`,
+                        {}
+                    );
+
+                    showMessage('已通过该学生的认证申请');
+                    await loadModule();
+                    return true;
+                } catch (error) {
+                    const message = error?.message || '操作失败，请稍后重试';
+                    showMessage(message, 'error');
+
+                    if (isVerificationStaleError(message)) {
+                        closeModal();
+                        await loadModule();
+                    }
+
+                    return false;
+                }
+            }
+        });
+    }
+
+    function rejectStudentVerification(row) {
+        const mask = openModal({
+            title: '驳回学生认证申请',
+            width: '580px',
+            confirmText: '确认驳回',
+            content: `
+                <div class="verification-reject-form">
+                    <p>
+                        申请人：
+                        <strong>${escapeHTML(row.username ?? '未知用户')}</strong>
+                        （姓名：${escapeHTML(row.name ?? '—')}，学号：${escapeHTML(row.student_id ?? '—')}）
+                    </p>
+
+                    <label class="dash-form-label" for="verification-reject-reason">
+                        驳回原因 <span class="verification-required">*</span>
+                    </label>
+
+                    <textarea
+                        id="verification-reject-reason"
+                        class="dash-textarea"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="请填写具体驳回原因，申请人会收到该原因并据此修改后重新提交"
+                    ></textarea>
+
+                    <div class="verification-reason-meta">
+                        <span>驳回原因必填，最多 500 个字符</span>
+                        <span id="verification-reject-count">0 / 500</span>
+                    </div>
+
+                    <div
+                        id="verification-reject-error"
+                        class="verification-form-error"
+                        role="alert"
+                        hidden
+                    ></div>
+                </div>
+            `,
+            onConfirm: async modal => {
+                const textarea = modal.querySelector('#verification-reject-reason');
+                const errorBox = modal.querySelector('#verification-reject-error');
+                const reason = textarea.value.trim();
+
+                const setError = message => {
+                    errorBox.textContent = message;
+                    errorBox.hidden = !message;
+                };
+
+                if (!reason) {
+                    setError('请填写驳回原因');
+                    textarea.focus();
+                    return false;
+                }
+
+                if (reason.length > 500) {
+                    setError('驳回原因不能超过500个字符');
+                    textarea.focus();
+                    return false;
+                }
+
+                try {
+                    await post(
+                        `${API.studentVerifications}/${encodeURIComponent(row.id)}/reject`,
+                        { reason }
+                    );
+
+                    showMessage('已驳回该学生的认证申请');
+                    await loadModule();
+                    return true;
+                } catch (error) {
+                    const message = error?.message || '操作失败，请稍后重试';
+                    showMessage(message, 'error');
+
+                    if (isVerificationStaleError(message)) {
+                        closeModal();
+                        await loadModule();
+                    } else {
+                        setError(message);
+                    }
+
+                    return false;
+                }
+            }
+        });
+
+        const textarea = mask.querySelector('#verification-reject-reason');
+        const counter = mask.querySelector('#verification-reject-count');
+        const errorBox = mask.querySelector('#verification-reject-error');
+
+        textarea?.addEventListener('input', () => {
+            if (counter) counter.textContent = `${textarea.value.length} / 500`;
+            if (errorBox) errorBox.hidden = true;
+        });
+
+        textarea?.focus();
+    }
+
+    async function loadStudentVerifications() {
+        const statusFilter = ['pending', 'approved', 'rejected'].includes(state.status)
+            ? state.status
+            : 'pending';
+
+        const result = await get(
+            API.studentVerifications + buildQuery({ status: statusFilter })
+        );
+
+        const data = normalizeList(result.data, 'verifications');
+        const keyword = state.keyword.trim().toLowerCase();
+
+        const rows = data.rows.filter(row => {
+            const text = [
+                row.id,
+                row.user_id,
+                row.username,
+                row.email,
+                row.name,
+                row.student_id,
+                row.enrollment_month,
+                row.status,
+                row.reject_reason,
+                row.reviewer_name
+            ]
+                .filter(value => value !== null && value !== undefined)
+                .join(' ')
+                .toLowerCase();
+
+            return !keyword || text.includes(keyword);
+        });
+
+        state.total = rows.length;
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(state.total / state.pageSize)
+        );
+
+        if (state.page > totalPages) {
+            state.page = totalPages;
+        }
+
+        const startIndex = (state.page - 1) * state.pageSize;
+        const pageRows = rows.slice(
+            startIndex,
+            startIndex + state.pageSize
+        );
+
+        state.rows = pageRows;
+
+        setTable(renderTable([
+            {
+                title: '申请人',
+                render: row => `
+                    <div class="verification-applicant">
+                        <strong>${escapeHTML(row.username ?? '未知用户')}</strong>
+                        ${row.email
+                            ? `<span class="verification-applicant-meta">${escapeHTML(row.email)}</span>`
+                            : ''
+                        }
+                        <span class="verification-applicant-meta">
+                            用户ID：${escapeHTML(row.user_id ?? '—')}
+                        </span>
+                    </div>
+                `
+            },
+            {
+                title: '申请信息',
+                render: row => `
+                    <div class="verification-info">
+                        <strong>${escapeHTML(row.name ?? '—')}</strong>
+                        <span>学号：${escapeHTML(row.student_id ?? '—')}</span>
+                        <span>入学：${escapeHTML(row.enrollment_month ?? '—')}</span>
+                    </div>
+                `
+            },
+            {
+                title: '学生证照片',
+                render: () => `
+                    <div class="verification-photos-cell">
+                        <strong>封面 + 第一页</strong>
+                        <span>2 张照片，点击“查看资料”查看</span>
+                    </div>
+                `
+            },
+            {
+                title: '审核状态',
+                render: row => statusBadge(row.status)
+            },
+            {
+                title: '提交时间',
+                render: row => formatDate(row.created_at)
+            },
+            {
+                title: '审核信息',
+                render: row => {
+                    if (row.status === 'pending') {
+                        return '<span class="verification-muted">尚未审核</span>';
+                    }
+
+                    const parts = [];
+
+                    if (row.reviewed_at) {
+                        parts.push(`<span>${formatDate(row.reviewed_at)}</span>`);
+                    }
+
+                    if (row.reviewer_name) {
+                        parts.push(`<span>审核人：${escapeHTML(row.reviewer_name)}</span>`);
+                    }
+
+                    if (row.status === 'rejected' && row.reject_reason) {
+                        parts.push(`
+                            <span class="verification-reject-reason">
+                                驳回原因：${escapeHTML(row.reject_reason)}
+                            </span>
+                        `);
+                    }
+
+                    return `
+                        <div class="verification-meta">
+                            ${parts.length ? parts.join('') : '<span>—</span>'}
+                        </div>
+                    `;
+                }
+            }
+        ], pageRows, row => (
+            row.status === 'pending'
+                ? `
+                    ${actionButton('查看资料', 'verification-detail', row.id)}
+                    ${actionButton('通过', 'verification-approve', row.id, 'success')}
+                    ${actionButton('驳回', 'verification-reject', row.id, 'danger')}
+                `
+                : actionButton('查看资料', 'verification-detail', row.id)
+        )));
+    }
+
     /* ==================== 公告管理 ==================== */
 
     async function loadAnnouncements() {
@@ -3185,6 +3836,18 @@
                     showReportHandleModal(row);
                     break;
 
+                case 'verification-detail':
+                    showStudentVerificationDetail(row);
+                    break;
+
+                case 'verification-approve':
+                    approveStudentVerification(row);
+                    break;
+
+                case 'verification-reject':
+                    rejectStudentVerification(row);
+                    break;
+
                 case 'announcement-detail':
                     openModal({
                         title: row.title ?? '公告详情',
@@ -3276,6 +3939,14 @@
                     await loadReports();
                     break;
 
+                case 'feedbacks':
+                    await loadFeedbacks();
+                    break;
+
+                case 'verifications':
+                    await loadStudentVerifications();
+                    break;
+
                 case 'announcements':
                     await loadAnnouncements();
                     break;
@@ -3312,6 +3983,7 @@
     /* ==================== 日志查看 ==================== */
 
     function formatFileSize(bytes) {
+        if (bytes === null || bytes === undefined || bytes === '') return '—';
         const size = Number(bytes);
 
         if (!Number.isFinite(size) || size < 0) return '—';
@@ -3429,13 +4101,22 @@
                 width: '1100px',
                 content: `
                     <div class="log-viewer-meta">
-                        <span>来源：${data.source === 'server' ? 'Ubuntu 服务器' : '应用日志'}</span>
+                        <span>来源：${data.source === 'server'
+                            ? (data.via === 'journalctl'
+                                ? 'Linux 服务器 · journalctl'
+                                : 'Linux 服务器')
+                            : '应用日志'}</span>
+                        ${data.path
+                            ? `<span>文件：${escapeHTML(data.path)}</span>`
+                            : ''}
                         <span>文件大小：${escapeHTML(formatFileSize(data.size))}</span>
                         <span>总行数：${escapeHTML(data.total_lines ?? 0)}</span>
                         <span>当前显示：${escapeHTML(data.show_lines ?? 0)} 行</span>
                         <span>最后修改：${escapeHTML(formatDate(data.modified_at))}</span>
                     </div>
-                    <pre class="log-content-viewer">${escapeHTML(data.content ?? '')}</pre>
+                    ${String(data.content ?? '').trim()
+                        ? `<pre class="log-content-viewer">${escapeHTML(data.content ?? '')}</pre>`
+                        : '<div class="dash-empty">该日志暂无内容（文件为空，或 journal 中没有匹配记录）</div>'}
                 `
             });
         } catch (error) {
@@ -3465,9 +4146,9 @@
             <div class="dash-panel notion-log-panel">
                 <div class="dash-panel-header">
                     <div>
-                        <h3>服务器日志（Ubuntu）</h3>
+                        <h3>服务器日志（Linux）</h3>
                         <p class="log-file-description">
-                            系统、认证、内核与 Nginx 日志。这里只展示白名单内的文件。
+                            系统日志读取 /var/log/syslog（Alibaba Cloud Linux / RHEL 系读取 /var/log/messages），认证日志读取 /var/log/auth.log 或 /var/log/secure；文件为空或不存在时自动改用 journalctl 兜底。
                         </p>
                     </div>
                 </div>
@@ -3527,7 +4208,7 @@
             if (serverList) {
                 serverList.innerHTML = renderFiles(
                     files.filter(file => file.source === 'server'),
-                    '未找到可访问的服务器日志（需 Ubuntu 上存在 /var/log/syslog 等文件并具备读取权限）'
+                            '未找到可访问的服务器日志（需存在 /var/log/syslog、/var/log/messages 等文件，或后端用户有 journalctl 读取权限）'
                 );
             }
 
@@ -3568,6 +4249,11 @@
         state.keyword = '';
         state.status = '';
         state.rows = [];
+
+        // 学生认证默认查看待审核队列
+        if (view === 'verifications') {
+            state.status = 'pending';
+        }
 
         // 使旧请求失效
         state.requestId++;
@@ -3694,6 +4380,21 @@
                     { value: '', label: '全部状态' },
                     { value: 'pending', label: '待处理' },
                     { value: 'resolved', label: '已处理' },
+                    { value: 'rejected', label: '已驳回' }
+                ]
+            },
+
+            feedbacks: {
+                title: '用户反馈',
+                placeholder: '搜索反馈ID、用户ID、用户名、邮箱或反馈内容'
+            },
+
+            verifications: {
+                title: '学生认证',
+                placeholder: '搜索姓名、学号、用户名、邮箱或申请ID',
+                filters: [
+                    { value: 'pending', label: '待审核' },
+                    { value: 'approved', label: '已通过' },
                     { value: 'rejected', label: '已驳回' }
                 ]
             },
@@ -4436,6 +5137,35 @@
                 color: #eb5757;
             }
 
+            .feedback-user {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 120px;
+            }
+
+            .feedback-username {
+                color: #37352f;
+                font-weight: 600;
+                word-break: break-word;
+            }
+
+            .feedback-user-meta {
+                color: #8f8a82;
+                font-size: 12px;
+                word-break: break-word;
+            }
+
+            .feedback-content {
+                min-width: 240px;
+                max-width: 640px;
+                white-space: pre-wrap;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+                line-height: 1.6;
+                color: #37352f;
+            }
+
             .notion-section {
                 margin-bottom: 32px;
             }
@@ -4616,6 +5346,255 @@
 
             .sys-grid {
                 stroke: #e9e7e4;
+            }
+
+            /* ==================== 学生认证 ==================== */
+
+            .verification-applicant,
+            .verification-info,
+            .verification-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                min-width: 128px;
+            }
+
+            .verification-applicant strong,
+            .verification-info strong {
+                color: #37352f;
+                font-weight: 600;
+                word-break: break-word;
+            }
+
+            .verification-applicant-meta,
+            .verification-info span,
+            .verification-meta span {
+                color: #7a756d;
+                font-size: 12px;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+
+            .verification-photos-cell {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                min-width: 150px;
+            }
+
+            .verification-photos-cell strong {
+                color: #37352f;
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+            .verification-photos-cell span {
+                color: #8f8a82;
+                font-size: 12px;
+            }
+
+            .verification-meta {
+                min-width: 150px;
+                max-width: 230px;
+            }
+
+            .verification-muted {
+                color: #8f8a82;
+                font-size: 12px;
+            }
+
+            .verification-reject-reason {
+                color: #b42318 !important;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+
+            .verification-detail {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .verification-section h4 {
+                margin: 0 0 12px;
+                color: #37352f;
+                font-size: 15px;
+                font-weight: 600;
+            }
+
+            .verification-section + .verification-section {
+                padding-top: 18px;
+                border-top: 1px solid #eeece9;
+            }
+
+            .verification-section-tip {
+                margin: -4px 0 12px;
+                color: #8f8a82;
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            .verification-dd-muted {
+                color: #7a756d;
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            .verification-photo-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .verification-photo-card {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                min-width: 0;
+                padding: 12px;
+                background: #faf9f7;
+                border: 1px solid #e9e7e4;
+                border-radius: 10px;
+            }
+
+            .verification-photo-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                font-size: 13px;
+            }
+
+            .verification-photo-head strong {
+                color: #37352f;
+                font-weight: 600;
+            }
+
+            .verification-photo-state {
+                color: #8f8a82;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .verification-photo-body {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 250px;
+                overflow: hidden;
+                background: #fff;
+                border: 1px dashed #e0ddd7;
+                border-radius: 8px;
+            }
+
+            .verification-photo-loading {
+                padding: 24px;
+                color: #8f8a82;
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .verification-photo-img {
+                display: block;
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: 400px;
+                object-fit: contain;
+                cursor: zoom-in;
+                background: #fff;
+            }
+
+            .verification-photo-error {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: 20px;
+                color: #b42318;
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .verification-photo-error p {
+                margin: 0;
+                line-height: 1.6;
+                overflow-wrap: anywhere;
+            }
+
+            .verification-confirm p {
+                margin: 0 0 12px;
+                color: #37352f;
+                line-height: 1.7;
+            }
+
+            .verification-confirm .admin-detail-list {
+                margin: 14px 0;
+                padding: 14px;
+                background: #faf9f7;
+                border-radius: 8px;
+            }
+
+            .verification-confirm .verification-confirm-tip {
+                margin: 0;
+                padding: 10px 12px;
+                color: #9a3412;
+                font-size: 13px;
+                line-height: 1.7;
+                background: #fff7ed;
+                border-radius: 8px;
+            }
+
+            .verification-reject-form {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .verification-reject-form > p {
+                margin: 0 0 8px;
+                color: #37352f;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+
+            .verification-required {
+                color: #dc2626;
+            }
+
+            .verification-reason-meta {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                margin-top: 2px;
+                color: #8f8a82;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .verification-form-error {
+                margin-top: 4px;
+                padding: 9px 12px;
+                color: #b42318;
+                font-size: 13px;
+                line-height: 1.6;
+                overflow-wrap: anywhere;
+                background: #fef2f2;
+                border-radius: 8px;
+            }
+
+            @media (max-width: 720px) {
+                .verification-photo-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .verification-photo-body {
+                    min-height: 180px;
+                }
+
+                .verification-reason-meta {
+                    flex-wrap: wrap;
+                }
             }
         `;
 

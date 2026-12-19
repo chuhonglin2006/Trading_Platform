@@ -17,12 +17,14 @@ async def get_all_user_list(page: int = Query(1, ge=1),
                         page_size: int = Query(20, ge=1, le=100),
                         keyword: str = "",
                         user_status: str | None = None,
-                        current_admin: dict = Depends(get_admin_info)) -> dict[str,Any]:
+                        current_admin: dict = Depends(get_admin_info),
+                        redis = Depends(get_redis)) -> dict[str,Any]:
     result = await get_all_user(
         page=page,
         page_size=page_size,
         keyword=keyword,
-        user_status=user_status
+        user_status=user_status,
+        redis=redis
     )
     return result
 

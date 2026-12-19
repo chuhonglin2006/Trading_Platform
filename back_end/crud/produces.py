@@ -19,6 +19,8 @@ from modles.favorite import Favorite
 from modles.order import Order
 from modles.product_image import ProductImage
 from modles.products import Product
+from modles.student_verifications import StudentVerification
+from modles.user import User
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload, selectinload
@@ -386,6 +388,9 @@ async def release_publish_lock(redis, lock_key: str, token: str | None, keep: in
 PUBLISH_LIMIT = 20
 MAX_PUBLISH_IMAGES = 9
 PUBLISH_WINDOW = 3600
+# 发布数量上限（按当前认证状态）：未认证 10 件，已认证 100 件
+UNVERIFIED_PUBLISH_LIMIT = 10
+VERIFIED_PUBLISH_LIMIT = 100
 
 async def publish_produce(redis,user_id: int,produce_name: str,price: Decimal,original_price: Decimal | None,
 description: str,category_id: int,campus: str,publish_province: str,images: list[UploadFile]) -> dict[str, Any]:
@@ -450,6 +455,50 @@ description: str,category_id: int,campus: str,publish_province: str,images: list
 
     async with async_session_maker() as session:
         try:
+            # 发布数量上限校验放在 Redis 发布锁内，并直接查 MySQL：
+            # 1. 不读用户缓存，认证状态变化后不会用到旧值；
+            # 2. 同时锁用户行，即使 Redis 锁异常放行，同用户的并发发布也会在数据库层串行。
+            locked_user_id = await session.scalar(
+                select(User.id)
+                .where(User.id == user_id)
+                .with_for_update()
+            )
+            if locked_user_id is None:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail="用户不存在"
+                )
+            approved_verification = await session.scalar(
+                select(StudentVerification.id)
+                .where(
+                    StudentVerification.user_id == user_id,
+                    StudentVerification.status == "approved",
+                )
+                .limit(1)
+            )
+            is_verified = approved_verification is not None
+            publish_limit = (
+                VERIFIED_PUBLISH_LIMIT if is_verified else UNVERIFIED_PUBLISH_LIMIT
+            )
+            # 商品删除为物理删除，products 中现有行数即“未被删除的商品总数”
+            # （包含待审核、下架、已售出的商品）
+            published_count = await session.scalar(
+                select(func.count(Product.id))
+                .where(Product.seller_id == user_id)
+            ) or 0
+            if published_count >= publish_limit:
+                if is_verified:
+                    detail = f"已认证用户最多发布 {VERIFIED_PUBLISH_LIMIT} 件商品"
+                else:
+                    detail = (
+                        f"未认证用户最多发布 {UNVERIFIED_PUBLISH_LIMIT} 件商品，"
+                        f"通过本校学生认证后可发布 {VERIFIED_PUBLISH_LIMIT} 件"
+                    )
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=detail
+                )
+
             review_passed,review_reason = await validate_product(
                 produce_name=produce_name,price=price,
                 original_price=original_price,description=description,
@@ -1865,7 +1914,6 @@ async def mark_as_sold(redis,user_id: int,product_id: int) -> dict[str, Any]:
     )
 
     return response
-
 
 
 

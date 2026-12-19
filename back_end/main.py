@@ -8,10 +8,12 @@ import uvicorn
 from admin.routerd_a.admins import admin
 from admin.routerd_a.announcements import admin_announcement
 from admin.routerd_a.campuses import admin_campuses
+from admin.routerd_a.feedbacks import admin_feedbacks
 from admin.routerd_a.orders import admin_order
 from admin.routerd_a.overview import admin_overview
 from admin.routerd_a.products import admin_product
 from admin.routerd_a.reports import admin_reports
+from admin.routerd_a.student_verifications import admin_student_verifications
 from admin.routerd_a.system import admin_system
 from admin.routerd_a.users import admin_user
 from fastapi import FastAPI
@@ -20,10 +22,12 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from routers.announcements import announcements
 from routers.chat import chat
+from routers.feedbacks import feedbacks
 from routers.orders import order
 from routers.products import products
 from routers.reports import report
 from routers.reviews import review
+from routers.student_verifications import student_verifications
 from routers.user import user
 from tools.client_ip import get_client_ip
 from tools.image_storage import IMAGE_DIR
@@ -69,7 +73,7 @@ async def add_security_headers(request, call_next):
         get_client_ip(request)
     )
 
-    # 统计前台访问量（按天去重 IP + 请求数），后台和图片请求不计入
+    # 统计前台访问量 按天去重 IP + 请求数 后台和图片请求不计入
     try:
         redis = getattr(request.app.state, "redis", None)
         if (
@@ -118,11 +122,11 @@ allowed_origins = [
     if origin.strip()
 ]
 app.add_middleware(
-    CORSMiddleware,# type: ignore[arg-type]
-    allow_origins=allowed_origins,
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    CORSMiddleware, # type: ignore[arg-type]
+    allow_origins=allowed_origins, # type: ignore[arg-type]
+    allow_credentials=False, # type: ignore[arg-type]
+    allow_methods=["*"], # type: ignore[arg-type]
+    allow_headers=["*"], # type: ignore[arg-type]
 )
 
 """挂载管理员后台界面"""
@@ -145,6 +149,8 @@ app.include_router(products)
 app.include_router(announcements)
 app.include_router(order)
 app.include_router(report)
+app.include_router(feedbacks)
+app.include_router(student_verifications)
 app.include_router(review)
 app.include_router(chat)
 app.include_router(admin)
@@ -153,6 +159,8 @@ app.include_router(admin_product)
 app.include_router(admin_order)
 app.include_router(admin_overview)
 app.include_router(admin_reports)
+app.include_router(admin_feedbacks)
+app.include_router(admin_student_verifications)
 app.include_router(admin_announcement)
 app.include_router(admin_campuses)
 app.include_router(admin_system)

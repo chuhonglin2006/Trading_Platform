@@ -1,6 +1,7 @@
-"""客户端 IP 城市级归属地解析、缓存和商品发布地回填。"""
+"""客户端 IP 省/市级归属地解析、缓存和商品发布地回填。"""
 
 import ipaddress
+import json
 
 from database.mysql_config import async_engine, async_session_maker
 from sqlalchemy import or_, select, text
@@ -13,6 +14,7 @@ logger = get_logger(__name__, "python")
 
 UNKNOWN_REGION = "未知"
 REGION_CACHE_PREFIX = "ip:region:v3:"
+FULL_REGION_CACHE_PREFIX = "ip:region:full:v1:"
 REGION_CACHE_TTL = 7 * 24 * 3600
 UNKNOWN_CACHE_TTL = 10 * 60
 PRODUCT_REGION_CITY_MIGRATION_KEY = "migration:product_publish_city:v1"
@@ -28,51 +30,76 @@ def _valid_public_ip(value: str | None) -> str | None:
     return str(ip)
 
 
+def _region_parts(result: str) -> dict[str, str]:
+    """XDB 格式为 国家|省份|城市|运营商|国家代码，拆出国家/省份/城市。"""
+    parts = [part.strip() for part in (result or "").split("|")]
+
+    def _pick(index: int) -> str:
+        if len(parts) <= index:
+            return ""
+        value = parts[index]
+        return value if value and value != "0" else ""
+
+    return {
+        "country": _pick(0),
+        "province": _pick(1),
+        "city": _pick(2),
+    }
+
+
+def _display_from_parts(parts: dict[str, str]) -> str:
+    """展示用的城市级归属地：城市 > 省份 > 国家 > 未知。"""
+    for key in ("city", "province", "country"):
+        value = parts.get(key) or ""
+        if value:
+            return value
+    return UNKNOWN_REGION
+
+
 def _region_from_result(result: str) -> str:
     """XDB 格式为 国家|省份|城市|运营商|国家代码，优先返回城市。"""
-    parts = [part.strip() for part in (result or "").split("|")]
-    if not parts:
-        return UNKNOWN_REGION
+    return _display_from_parts(_region_parts(result))
 
-    def _valid(value: str | None) -> bool:
-        return bool(value) and value != "0"
 
-    country = parts[0] if len(parts) > 0 else ""
-    province = parts[1] if len(parts) > 1 else ""
-    city = parts[2] if len(parts) > 2 else ""
+async def get_ip_region(redis, ip: str | None) -> dict[str, str]:
+    """返回 IP 的国家/省份/城市；失败时各项为空字符串，不抛异常。"""
+    public_ip = _valid_public_ip(ip)
+    if public_ip is None:
+        return {"country": "", "province": "", "city": ""}
 
-    if _valid(city):
-        return city
-    if _valid(province):
-        return province
-    if _valid(country):
-        return country
-    return UNKNOWN_REGION
+    cache_key = f"{FULL_REGION_CACHE_PREFIX}{public_ip}"
+    try:
+        cached = await redis.get(cache_key)
+        if cached:
+            data = json.loads(cached)
+            if isinstance(data, dict):
+                return {
+                    "country": str(data.get("country") or ""),
+                    "province": str(data.get("province") or ""),
+                    "city": str(data.get("city") or ""),
+                }
+    except Exception:
+        logger.exception("IP 省市级缓存读取失败 ip=%s", public_ip)
+
+    parts = _region_parts(search_ip_region(public_ip))
+
+    try:
+        ttl = REGION_CACHE_TTL if any(parts.values()) else UNKNOWN_CACHE_TTL
+        await redis.set(
+            cache_key,
+            json.dumps(parts, ensure_ascii=False),
+            ex=ttl,
+        )
+    except Exception:
+        logger.exception("IP 省市级缓存写入失败 ip=%s", public_ip)
+
+    return parts
 
 
 async def get_ip_city(redis, ip: str | None) -> str:
     """返回 IP 所属城市（无城市数据时回退到省份/国家）；失败时返回“未知”。"""
-    public_ip = _valid_public_ip(ip)
-    if public_ip is None:
-        return UNKNOWN_REGION
-
-    cache_key = f"{REGION_CACHE_PREFIX}{public_ip}"
-    try:
-        cached = await redis.get(cache_key)
-        if cached:
-            return str(cached)
-    except Exception:
-        logger.exception("IP 归属地缓存读取失败 ip=%s", public_ip)
-
-    region = _region_from_result(search_ip_region(public_ip))
-
-    try:
-        ttl = REGION_CACHE_TTL if region != UNKNOWN_REGION else UNKNOWN_CACHE_TTL
-        await redis.set(cache_key, region, ex=ttl)
-    except Exception:
-        logger.exception("IP 归属地缓存写入失败 ip=%s", public_ip)
-
-    return region
+    parts = await get_ip_region(redis, ip)
+    return _display_from_parts(parts)
 
 
 # 兼容旧调用方：字段名仍叫 ipProvince / publish_province，但值已精确到城市

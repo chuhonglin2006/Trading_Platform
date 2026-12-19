@@ -4,14 +4,22 @@ from typing import Any
 from crud.users import invalidate_user
 from database.mysql_config import async_session_maker
 from fastapi import HTTPException, status
+from modles.student_verifications import StudentVerification
 from modles.user import User
 from sqlalchemy import func, or_, select
+from tools.ip_region import UNKNOWN_REGION, get_ip_region
 from tools.logger import get_logger
 
 logger = get_logger(__name__, "python")
 
 
-async def get_all_user(page:int = 1,page_size:int = 20,keyword:str = "",user_status:str | None = None) -> dict[str,Any]:
+async def get_all_user(
+    page: int = 1,
+    page_size: int = 20,
+    keyword: str = "",
+    user_status: str | None = None,
+    redis=None,
+) -> dict[str,Any]:
     """
     获取所有用户及状态
     :param page:页数
@@ -53,6 +61,58 @@ async def get_all_user(page:int = 1,page_size:int = 20,keyword:str = "",user_sta
         ).limit(page_size)
         result = await session.execute(stmt)
         users = result.scalars().all()
+        verified_user_ids: set[int] = set()
+        if users:
+            verified_result = await session.execute(
+                select(StudentVerification.user_id)
+                .where(
+                    StudentVerification.user_id.in_(
+                        [user.id for user in users]
+                    ),
+                    StudentVerification.status == "approved"
+                )
+                .distinct()
+            )
+            verified_user_ids = set(verified_result.scalars().all())
+        region_cache: dict[str | None, dict[str, str]] = {}
+        user_rows = []
+        for user in users:
+            # 优先用最近登录 IP，没有则退回注册 IP
+            ip = user.last_login_ip or user.register_ip
+            if ip not in region_cache:
+                region_cache[ip] = await get_ip_region(redis, ip)
+            region = region_cache[ip]
+            province = (
+                region.get("province")
+                or region.get("country")
+                or UNKNOWN_REGION
+            )
+            city = region.get("city") or province
+            user_rows.append({
+                "id": user.id,
+                "username": user.username,
+                "email": user.email,
+                "student_id": user.student_id,
+                "campus": user.campus,
+                "avatar_url": user.avatar_url,
+                "ip_province": province,
+                "ip_city": city,
+                "status": user.status,
+                "banned_until": (
+                    user.banned_until.isoformat()
+                    if user.banned_until else None
+                ),
+                "credit_score": user.credit_score,
+                "is_verified": user.id in verified_user_ids,
+                "created_at": (
+                    user.created_at.isoformat()
+                    if user.created_at else None
+                ),
+                "last_login_at": (
+                    user.last_login_at.isoformat()
+                    if user.last_login_at else None
+                )
+            })
         return {
             "code": 200,
             "message": "获取用户列表成功",
@@ -60,31 +120,7 @@ async def get_all_user(page:int = 1,page_size:int = 20,keyword:str = "",user_sta
                 "total": total,
                 "page": page,
                 "page_size": page_size,
-                "users": [
-                    {
-                        "id": user.id,
-                        "username": user.username,
-                        "email": user.email,
-                        "student_id": user.student_id,
-                        "campus": user.campus,
-                        "avatar_url": user.avatar_url,
-                        "status": user.status,
-                        "banned_until": (
-                            user.banned_until.isoformat()
-                            if user.banned_until else None
-                        ),
-                        "credit_score": user.credit_score,
-                        "created_at": (
-                            user.created_at.isoformat()
-                            if user.created_at else None
-                        ),
-                        "last_login_at": (
-                            user.last_login_at.isoformat()
-                            if user.last_login_at else None
-                        )
-                    }
-                    for user in users
-                ]
+                "users": user_rows
             }
         }
 

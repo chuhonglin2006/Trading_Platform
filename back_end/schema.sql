@@ -319,6 +319,24 @@ create index idx_status
 create index idx_target
     on hkz_market.reports (target_type, target_id);
 
+create table hkz_market.feedbacks
+(
+    id         bigint unsigned auto_increment
+        primary key,
+    user_id    bigint unsigned                        not null comment '反馈人用户ID',
+    content    varchar(1000)                          not null comment '反馈内容',
+    created_at datetime default CURRENT_TIMESTAMP not null comment '反馈提交时间',
+    constraint fk_feedbacks_user
+        foreign key (user_id) references hkz_market.users (id)
+)
+    comment '用户反馈表';
+
+create index idx_feedbacks_user_id
+    on hkz_market.feedbacks (user_id);
+
+create index idx_feedbacks_created_at
+    on hkz_market.feedbacks (created_at);
+
 create index idx_campus
     on hkz_market.users (campus);
 
@@ -351,3 +369,31 @@ create table hkz_market.reviews
 
 create index ix_reviews_seller_created
     on hkz_market.reviews (seller_id, created_at);
+
+create table hkz_market.student_verifications
+(
+    id               bigint unsigned auto_increment
+        primary key,
+    user_id          bigint unsigned                           not null comment '申请用户ID',
+    name             varchar(50)                               not null comment '学生证上的姓名',
+    student_id       varchar(30)                               not null comment '申请时填写的学号',
+    enrollment_month char(7)                                   not null comment '入学年月，格式 YYYY-MM',
+    cover_image      varchar(255)                              not null comment '学生证封面图片的随机文件名',
+    first_page_image varchar(255)                              not null comment '学生证第一页整页图片的随机文件名',
+    status           enum ('pending', 'approved', 'rejected') default 'pending' not null comment '审核状态',
+    reject_reason    varchar(500)                              null comment '驳回原因',
+    created_at       datetime default CURRENT_TIMESTAMP        not null comment '提交时间',
+    reviewed_at      datetime                                  null comment '审核时间',
+    reviewed_by      bigint unsigned                           null comment '审核管理员ID',
+    constraint fk_student_verifications_user
+        foreign key (user_id) references hkz_market.users (id),
+    constraint fk_student_verifications_reviewer
+        foreign key (reviewed_by) references hkz_market.admins (id)
+)
+    comment '本校学生认证申请表';
+
+create index idx_student_verifications_user_created
+    on hkz_market.student_verifications (user_id, created_at);
+
+create index idx_student_verifications_status_created
+    on hkz_market.student_verifications (status, created_at);

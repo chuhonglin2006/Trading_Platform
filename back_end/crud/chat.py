@@ -10,9 +10,30 @@ from modles.user import User
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
+from tools.chat_moderation import moderate_chat_content, moderation_fields
 from tools.logger import get_logger
 
 logger = get_logger(__name__, "python")
+
+
+def _message_data(message: ChatMessage, sender: User | None) -> dict[str, Any]:
+    """聊天消息的统一序列化，历史消息与实时广播字段保持一致。"""
+    data = {
+        "id": message.id,
+        "conversation_id": message.conversation_id,
+        "sender_id": message.sender_id,
+        "sender_name": sender.username if sender else "",
+        "sender_username": sender.username if sender else "",
+        "sender_avatar": sender.avatar_url if sender else None,
+        "content": message.content,
+        "message_type": message.message_type,
+        "is_read": message.is_read,
+        "created_at": message.created_at
+    }
+    # is_masked / mask_category：供前端显示安全提示，同时兼容旧数据（默认 false / null）
+    data.update(moderation_fields(message.message_type))
+    return data
+
 
 async def get_or_create_chat(user_id:int,order_id:int) -> dict[str,Any]:
     """
@@ -109,18 +130,7 @@ async def get_message(user_id:int, conversation_id:int,before_id: int | None = N
         message_list = []
         for message in messages:
             sender = message.sender
-            message_list.append({
-                "id": message.id,
-                "conversation_id": message.conversation_id,
-                "sender_id": message.sender_id,
-                "sender_name": sender.username if sender else "",
-                "sender_username": sender.username if sender else "",
-                "sender_avatar": sender.avatar_url if sender else None,
-                "content": message.content,
-                "message_type": message.message_type,
-                "is_read": message.is_read,
-                "created_at": message.created_at
-            })
+            message_list.append(_message_data(message, sender))
         return {
             "code": 200,
             "message": "获取聊天消息成功",
@@ -163,11 +173,14 @@ async def send_message(user_id:int,content:str,conversation_id:int) -> dict[str,
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="字数超出限制"
             )
+        # 命中个人联系方式或站外引流时，整条内容替换为等长 * 号；
+        # 原始内容不写入数据库、不写入日志，历史消息通过 message_type 恢复提示。
+        moderation = moderate_chat_content(content)
         message = ChatMessage(
             conversation_id=conversation_id,
             sender_id=user_id,
-            content=content,
-            message_type="text",
+            content=moderation.content,
+            message_type=moderation.message_type,
             is_read=False
         )
         session.add(message)
@@ -177,25 +190,17 @@ async def send_message(user_id:int,content:str,conversation_id:int) -> dict[str,
         sender = await session.get(User, user_id)
         message_id = message.id
         logger.info(
-            "聊天消息发送成功 message_id=%s conversation_id=%s sender_id=%s",
+            "聊天消息发送成功 message_id=%s conversation_id=%s sender_id=%s "
+            "is_masked=%s mask_category=%s",
             message_id,
             conversation_id,
-            user_id
+            user_id,
+            moderation.is_masked,
+            moderation.category
         )
         return {"code": 200,
             "message": "发送成功",
-            "data": {
-                "id": message.id,
-                "conversation_id": message.conversation_id,
-                "sender_id": message.sender_id,
-                "sender_name": sender.username if sender else "",
-                "sender_username": sender.username if sender else "",
-                "sender_avatar": sender.avatar_url if sender else None,
-                "content": message.content,
-                "message_type": message.message_type,
-                "is_read": message.is_read,
-                "created_at": message.created_at
-            }
+            "data": _message_data(message, sender)
         }
 
 async def get_my_message_list(user_id:int) -> dict[str,Any]:
@@ -324,7 +329,6 @@ async def check_chat_permission(user_id:int,conversation_id:int) -> bool:
                 detail="无权访问该聊天"
             )
         return True
-
 
 
 
