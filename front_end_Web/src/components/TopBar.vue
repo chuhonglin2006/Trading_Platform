@@ -1,15 +1,19 @@
 <script setup>
-import { useRouter } from 'vue-router'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
 import { useMarketStore } from '../stores/market'
 import { useTheme } from '../composables/useTheme'
 import { ICON_SEARCH, ICON_SUN, ICON_MOON } from '../utils/icons'
+import FeedbackDialog from './FeedbackDialog.vue'
 import UserAvatar from './UserAvatar.vue'
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
 const marketStore = useMarketStore()
 const { isNight, toggle } = useTheme()
+const feedbackDialog = ref(null)
 
 function goPublish() {
   if (!userStore.currentUser) {
@@ -32,6 +36,22 @@ function goProfile() {
   }
   router.push({ name: 'profile' })
 }
+
+function openFeedback() {
+  if (!userStore.currentUser) {
+    router.push({
+      name: 'auth',
+      query: { redirect: route.fullPath || '/' }
+    })
+    return
+  }
+  feedbackDialog.value?.open()
+}
+
+// 页面切换时收起反馈窗口，避免弹窗停留在新页面上
+watch(() => route.fullPath, () => {
+  feedbackDialog.value?.close()
+})
 </script>
 
 
@@ -55,6 +75,7 @@ function goProfile() {
 
       <div class="nav-actions">
         <button type="button" class="btn btn-ghost" @click="goPublish">发布闲置</button>
+        <button type="button" class="btn btn-ghost" @click="openFeedback">反馈</button>
 
         <button
           type="button"
@@ -80,6 +101,7 @@ function goProfile() {
       </div>
     </div>
   </div>
+  <FeedbackDialog ref="feedbackDialog" />
 </template>
 
 <style scoped>

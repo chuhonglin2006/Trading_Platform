@@ -6117,10 +6117,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="pulse-dot"></div>
         <h1>校园二手交易平台 · 整体架构</h1>
       </div>
-      <p class="subtitle">FastAPI + Vue 3 · MySQL + Redis · 设备信任登录 · 城市级 IP 归属地</p>
+      <p class="subtitle">FastAPI + Vue 3 · MySQL + Redis · 本校学生认证 · 内容安全审核</p>
     </div>
 
-    <script id="archify-explanations-data" type="application/json">{"users":"买家与卖家：通过 Vue 3 单页应用登录，发布商品、下单、在线聊天、评价与举报；个人中心可查看 IP 属地并管理已信任的登录设备。","admins":"运营管理员与超级管理员：通过 /admin 静态后台审核商品、处理举报、管理用户与订单、查看数据概览与日志。","nginx":"统一入口：TLS 1.2/1.3、HTTP/2 与 QUIC，托管 Vue 构建产物，并反向代理 /api、/images、/admin 及 WebSocket 升级连接；配置见 front_end_Web/nginx.config。","web_spa":"Vue 3 + Vite 单页应用：Pinia 管状态、Vue Router history 路由、Axios 拦截器处理 Bearer Token 与 401 自动刷新；device.js 采集 Canvas/WebGL/Audio 等特征生成 SHA-256 设备指纹；个人中心「登录设备」页展示设备名、IP、归属地并可移除设备。","admin_console":"由 FastAPI 静态挂载的 /admin 页面（原生 HTML/JS/CSS），调用 /api/admin/*：数据概览、用户/商品/订单/举报/公告/校区管理、系统监控与日志查看。","backend":"单个 FastAPI 进程（Uvicorn）。HTTP 中间件写入安全响应头、请求日志与 Redis 访问统计；业务与管理共 17 个 router；lifespan 管理启动预热、商品发布地城市迁移与后台任务。","crud":"业务逻辑层：SQLAlchemy 异步会话访问 MySQL，组合 Redis 缓存与分布式锁；含用户与设备信任、商品、订单、聊天、评价、举报等模块，并解析 / 回填用户与商品的城市级归属地。","chat_ws":"基于 WebSocket 的订单会话聊天：首帧 token 鉴权，ConnectionManager 按会话广播消息与已读回执，发送频率与账号状态逐条校验。","workers":"lifespan 启动的后台异步任务：订单自动收货/自动完成、浏览量批量落库、磁盘与服务器状态采样、缓存预热、商品发布城市回填。","security":"认证与防护：JWT 访问令牌 + 可撤销刷新令牌；设备指纹信任校验（未信任设备需先完成邮箱验证码）；按 IP / 按用户限流与图形验证码。","ip_region":"tools/ip_region.py：解析公网 IPv4 的归属地（XDB 格式 国家|省份|城市|运营商|国家代码），优先返回城市，缺失时回退省份 / 国家，再否则「未知」；XDB 位于 back_end/ip_data/ip2region_v4.xdb 并启动时载入内存；结果缓存到 Redis ip:region:v3:*（已知 7 天，未知 10 分钟）。","mysql":"MySQL 主数据：14 张表（用户、信任设备、管理员、校区、分类、商品/图片、收藏、订单、聊天会话/消息、评价、举报、公告）；products.publish_province 为城市级发布地，users 以 register_ip / last_login_ip 供归属地计算。","redis":"Redis：商品缓存、分布式锁、接口限流、图形验证码、布隆过滤器；记录访问统计（stats:visit/pv:YYYYMMDD）与在线用户（stats:online:users，5 分钟窗口）；缓存 IP 归属地 ip:region:v3:* 与商品发布城市迁移标记。","images":"本地磁盘图片存储：商品图片与用户头像，写入 back_end/image_data/images，并通过 /images 静态挂载对外提供访问。","smtp":"外部 SMTP（SSL:465）：发送注册/重置密码/新设备登录验证码，以及订单取消、新订单通知。"}</script>
+    <script id="archify-explanations-data" type="application/json">{"users":"买家与卖家：通过 Vue 3 单页应用登录，发布商品、下单、在线聊天、评价与举报；可提交本校学生认证、在个人中心管理登录设备，并通过顶部「反馈」提交意见。","admins":"运营管理员与超级管理员：通过 /admin 静态后台审核商品与本校学生认证、查看意见反馈、处理举报、管理用户与订单，并查看数据概览与日志。","nginx":"统一入口：TLS 1.2/1.3、HTTP/2 与 QUIC，托管 Vue 构建产物，并反向代理 /api、/images、/admin 及 WebSocket 升级连接；配置见 front_end_Web/nginx.config。","web_spa":"Vue 3 + Vite 单页应用：Pinia 状态、Vue Router history 路由、Axios 拦截器处理 Bearer Token 与 401 自动刷新；device.js 以 localStorage 随机设备 ID 的 SHA-256 哈希识别设备（环境指纹仅兜底）；含学生认证弹窗（姓名/学号/入学年月 + 学生证封面与第一页图片）、意见反馈弹窗与个人中心「登录设备」页；聊天中命中审核的消息显示掩码提示。","admin_console":"由 FastAPI 静态挂载的 /admin 页面（原生 HTML/JS/CSS），调用 /api/admin/*：数据概览、用户/商品/订单/举报/公告/校区管理、学生认证审核、意见反馈、系统监控与日志查看。","backend":"单个 FastAPI 进程（Uvicorn）。HTTP 中间件写入安全响应头、请求日志与 Redis 访问统计；9 个业务 + 12 个管理路由模块共 92 个接口（含 WebSocket）；lifespan 管理启动预热、建表/迁移与后台任务。","crud":"业务逻辑层：SQLAlchemy 异步会话访问 MySQL，组合 Redis 缓存与分布式锁；含用户与设备信任、商品、订单、聊天、评价、举报、学生认证与反馈模块。认证审核（行锁 + 邮件 + 缓存失效）、认证后发布上限 100（未认证 10）、聊天内容审核（整条掩码）均在此层。","chat_ws":"基于 WebSocket 的订单会话聊天：首帧 token 鉴权，ConnectionManager 按会话广播消息与已读回执，发送频率与账号状态逐条校验。发送前调用 chat_moderation：命中联系方式/站外引导时整条内容替换为等长 *，并记录 message_type（masked_contact / masked_off_platform / masked_mixed）；原始内容不落库、不写日志。","workers":"lifespan 启动的后台异步任务：订单自动收货/自动完成、浏览量批量落库、磁盘与服务器状态采样、缓存预热、商品发布城市回填。","security":"认证与防护：JWT 访问令牌 + 可撤销刷新令牌；设备 ID 为 localStorage 随机 32 位十六进制（cm_device_id_v1），前端仅上传其哈希；localStorage 不可用时退回 Canvas/WebGL/Audio 等环境指纹。未信任设备需先完成邮箱验证码；按 IP / 按用户限流与图形验证码。","ip_region":"tools/ip_region.py：解析公网 IPv4 的归属地（XDB 格式 国家|省份|城市|运营商|国家代码）。get_ip_region 返回 {country, province, city}，缓存 ip:region:full:v1:*（已知 7 天，未知 10 分钟）；get_ip_city 优先城市→省份→国家→「未知」。管理端用户列表据此返回 ip_province / ip_city。","mysql":"MySQL 主数据：16 张表（用户、信任设备、管理员、校区、分类、商品/图片、收藏、订单、聊天会话/消息、评价、举报、公告、学生认证、反馈）；products.publish_province 为城市级发布地，users 以 register_ip / last_login_ip 供归属地计算；chat_messages.message_type 记录审核掩码类型，student_verifications 保存认证申请与审核状态。","redis":"Redis：商品缓存、分布式锁、接口限流、图形验证码、布隆过滤器；记录访问统计（stats:visit/pv:YYYYMMDD）与在线用户（stats:online:users，5 分钟窗口）；缓存 IP 归属地（ip:region:full:v1:* 全量国家/省/市）与商品发布城市迁移标记。","images":"本地磁盘图片存储：商品图片与用户头像，写入 back_end/image_data/images，并通过 /images 静态挂载对外提供访问。学生认证材料不在此处，另存私有目录。","smtp":"外部 SMTP（SSL:465）：发送注册/重置密码/新设备登录验证码、订单通知，以及本校学生认证审核通过/驳回结果邮件。","private_store":"本校学生认证的学生证封面与第一页图片保存在 back_end/private_data/student_verifications（不在 /images 静态目录），仅管理员通过鉴权接口读取（FileResponse，Cache-Control: private, no-store）；单张 ≤5MB，按文件头魔数识别 JPG/PNG/WebP，随机文件名。"}</script>
 
 
     <script id="archify-i18n-data" type="application/json">{"locale":"zh-CN","messages":{"viewer.kind.frontend":"前端","viewer.kind.backend":"后端","viewer.kind.database":"数据库","viewer.kind.cloud":"云服务","viewer.kind.security":"安全","viewer.kind.messagebus":"消息总线","viewer.kind.external":"外部系统","viewer.kind.neutral":"中性","viewer.kind.node":"节点","viewer.kind.start":"开始","viewer.kind.active":"活动","viewer.kind.waiting":"等待","viewer.kind.decision":"决策","viewer.kind.success":"成功","viewer.kind.failure":"失败","viewer.toolbar.actions":"图表操作","viewer.diagnosis.button":"架构诊断","viewer.diagnosis.title":"架构诊断","viewer.diagnosis.local":"Archify 自带，在本机运行","viewer.diagnosis.starMapTitle":"环形星图","viewer.diagnosis.starMap":"用环形星图查看文件和函数之间的依赖关系。","viewer.diagnosis.modelTitle":"可旋转 3D 模型","viewer.diagnosis.model":"旋转 3D 模型，查看各模块是怎么连在一起的。","viewer.diagnosis.countsTitle":"组件问题数","viewer.diagnosis.counts":"在这张图上查看各组件的问题数，找出依赖最密集的区域、循环依赖，以及图中没画出的依赖。","viewer.diagnosis.findingsTitle":"源码与 AI 修复","viewer.diagnosis.findings":"每条发现都能点开查看对应的源码，也能交给 AI 作为修复任务。","viewer.diagnosis.ask":"对你的 AI 助手说：","viewer.diagnosis.prompt":"用 Archify 为当前项目生成架构图，并启动架构诊断","viewer.diagnosis.copy":"复制提示词","viewer.theme.toggle.title":"切换主题（T）","viewer.theme.toggle":"切换颜色主题","viewer.theme.dark":"深色","viewer.theme.light":"浅色","viewer.preset.choose.title":"选择视觉风格（S 循环切换）","viewer.preset.choose":"选择视觉风格","viewer.preset.style":"风格","viewer.preset.menu":"视觉风格","viewer.preset.identity":"视觉表达","viewer.preset.cycles":"循环切换","viewer.preset.classic":"经典","viewer.preset.classic.short":"经典","viewer.preset.classic.hint":"稳定的技术默认风格","viewer.preset.flow":"信号流","viewer.preset.flow.short":"流动","viewer.preset.flow.hint":"突出动态流向","viewer.preset.blueprint":"蓝图","viewer.preset.blueprint.hint":"工程评审","viewer.preset.editorial":"编辑风格","viewer.preset.editorial.hint":"适合发布与上线说明","viewer.preset.badge.signalFlow":"信号流","viewer.preset.badge.blueprint":"蓝图 / 修订 01","viewer.preset.badge.editorial":"编辑风格 / 现场笔记","viewer.preset.badge.editorialPlate":"ARCHIFY / 图版 04","viewer.preset.current":"当前视觉风格：{style}。选择视觉风格","viewer.motion.live":"动态","viewer.motion.still":"静态","viewer.motion.pause":"暂停动效","viewer.motion.resume":"恢复动效","viewer.motion.reduced":"已根据减少动态效果偏好暂停动效","viewer.motion.hidden":"页面不可见时已暂停动效","viewer.motion.yielding":"暂停动效；当前让位于{owner}","viewer.motion.yielding.title":"动态预览已启用 · 正在让位于{owner}","viewer.owner.route":"路径探测","viewer.owner.lens":"语义透镜","viewer.owner.relationship":"关系预览","viewer.owner.intent":"意图追踪","viewer.owner.focus":"语义聚焦","viewer.owner.legend":"图例预览","viewer.owner.reader":"读者交互","viewer.present.enter":"进入演示模式","viewer.present.enter.title":"演示模式（F）","viewer.present.exit":"退出演示模式","viewer.present.exit.title":"退出演示模式（F 或 Escape）","viewer.present.present":"演示","viewer.present.exit.label":"退出","viewer.export.button":"导出","viewer.export.button.title":"导出图表（E）","viewer.export.diagram":"导出图表","viewer.export.menu":"导出","viewer.export.subtitle":"便携、整洁的输出","viewer.export.share":"分享","viewer.export.shareCard":"分享卡片","viewer.export.routeShareCard":"路径分享卡片","viewer.export.reachShareCard":"可达范围分享卡片","viewer.export.copyDiagram":"复制图表","viewer.export.clipboardPng":"复制 PNG 到剪贴板","viewer.export.raster":"位图","viewer.export.image":"图像","viewer.export.lossless":"无损图像","viewer.export.compact":"紧凑图像","viewer.export.modern":"现代图像格式","viewer.export.vectorMotion":"矢量与动效","viewer.export.vectorMotion.heading":"矢量与动效","viewer.export.editable":"可编辑矢量图","viewer.export.svg.auto":"SVG · 自动","viewer.export.svg.auto.hint":"匹配宿主主题","viewer.export.svg.light":"SVG · 浅色","viewer.export.svg.light.hint":"始终浅色","viewer.export.svg.dark":"SVG · 深色","viewer.export.svg.dark.hint":"始终深色","viewer.export.motion6s":"6 秒动效","viewer.export.unsupported":"当前浏览器不支持","viewer.export.clipboardUnsupported":"当前浏览器不支持写入图片剪贴板","viewer.export.clipboardUnsupported.short":"此浏览器不支持写入图片剪贴板。","viewer.export.motionUnavailable":"当前浏览器无法录制动效","viewer.export.webmUnavailable":"当前浏览器不支持 WebM","viewer.export.failed":"导出失败：{message}","viewer.export.unknownVariant":"未知的分享卡片类型：{variant}","viewer.export.routeRequired":"请先追踪路径，再导出路径分享卡片","viewer.export.reachRequired":"请先追踪编写可达范围，再导出可达范围分享卡片","viewer.export.unknown":"未知错误","viewer.export.routeFailed":"路径分享卡片导出失败：{message}","viewer.export.reachFailed":"可达范围分享卡片导出失败：{message}","viewer.export.copyFailed":"复制失败：{message}","viewer.export.copiedPng":"已将 PNG 复制到剪贴板","viewer.export.downloadedRoute":"已下载路径分享卡片","viewer.export.downloadedReach":"已下载可达范围分享卡片","viewer.export.downloadedWebm":"已下载 WebM","viewer.export.recording":"正在录制 6 秒动效…","viewer.export.card.routeSummary.one":"路径：{source} → {target} · {count} 步","viewer.export.card.routeSummary.other":"路径：{source} → {target} · {count} 步","viewer.export.card.reachSummary":"从{origin}开始的编写{direction} · {nodes} · {links} · 最深 {hops}","viewer.export.card.node.one":"{count} 个节点","viewer.export.card.node.other":"{count} 个节点","viewer.export.card.link.one":"{count} 条连接","viewer.export.card.link.other":"{count} 条连接","viewer.export.card.hop.one":"{count} 跳","viewer.export.card.hop.other":"{count} 跳","viewer.export.card.routeBadge":"ARCHIFY · 路径 · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction}可达范围","viewer.export.direction.upstream":"上游","viewer.export.direction.downstream":"下游","viewer.export.error.canvasUnavailable":"无法为{label}使用画布","viewer.export.error.contextUnavailable":"无法为{label}创建二维画布上下文","viewer.export.error.toBlobUnavailable":"{label}无法使用 canvas.toBlob","viewer.export.error.toBlobNull":"{label}的 canvas.toBlob 未返回数据","viewer.export.error.variantsCombined":"无法同时组合多种分享卡片类型","viewer.export.error.viewerState":"分享卡片导出无法移除临时 Viewer 状态","viewer.export.error.routeState":"路径卡片导出无法安全保留已解析路径","viewer.export.error.reachState":"可达范围卡片导出无法安全保留编写的可达范围","viewer.export.error.webmRequirements":"WebM 动效导出需要追踪动画及浏览器 MediaRecorder 支持","viewer.export.error.mediaRecorder":"MediaRecorder 录制失败","viewer.export.error.emptyWebm":"MediaRecorder 生成了空的 WebM","viewer.export.error.webmBackground":"无法为 WebM 导出加载 SVG 背景","viewer.guide.title":"探索此系统","viewer.focus.selectedNodes":"已选择 {count} 个节点","viewer.guide.eyebrow":"图表指南","viewer.guide.close":"关闭图表指南","viewer.guide.inspecting":"正在检查已编译语义","viewer.guide.actions":"图表探索操作","viewer.guide.find":"查找任意节点","viewer.guide.find.hint":"搜索标签、职责、类型和稳定 ID。","viewer.guide.route":"追踪路径","viewer.guide.route.aria":"追踪有向路径","viewer.guide.route.hint":"查看两个语义节点如何按编写方向连接。","viewer.guide.map":"查看完整系统","viewer.guide.map.hint":"打开带实时视口和稳定节点的语义雷达。","viewer.guide.lens":"比较语义类型","viewer.guide.lens.hint":"统计角色、显示流量并比较直接编写的连接。","viewer.guide.present":"进入演示模式","viewer.guide.present.hint":"让实时图表占满视口，同时不改变导出。","viewer.guide.shortcuts":"其他键盘快捷键","viewer.guide.shortcut.export":"导出","viewer.guide.shortcut.theme":"主题","viewer.guide.shortcut.style":"风格","viewer.guide.shortcut.reset":"重置","viewer.guide.shortcut.zoomIn":"放大","viewer.guide.shortcut.zoomOut":"缩小","viewer.guide.shortcut.close":"关闭","viewer.guide.credit":"觉得好用？在 GitHub 给 Archify 点个 Star","viewer.guide.star":"Star","viewer.feedback.label":"反馈与支持","viewer.feedback.tagline":"把你想理解、规划或分享的事，变成可以互动的可视化作品。","viewer.feedback.trigger":"反馈","viewer.feedback.issue":"提交 Issue","viewer.feedback.issueHint":"反馈问题或功能建议","viewer.feedback.email":"发邮件反馈","viewer.feedback.copyEmail":"复制邮箱地址","viewer.feedback.starPrompt":"如果 Archify 帮到了你","viewer.feedback.star":"点个 Star","viewer.feedback.starLabel":"在 GitHub 给 Archify 点 Star","viewer.feedback.starTitle":"在 GitHub 支持 Archify","viewer.feedback.starBody":"你的每一颗 Star，都是我们持续开源打磨的最大动力。","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} 个语义节点","viewer.guide.fact.node.other":"{count} 个语义节点","viewer.guide.fact.relationship.one":"{count} 条关系","viewer.guide.fact.relationship.other":"{count} 条关系","viewer.guide.open":"打开图表指南","viewer.finder.title":"查找节点","viewer.finder.close":"关闭节点查找器","viewer.finder.placeholder":"搜索标签或 ID","viewer.finder.search":"搜索图表节点","viewer.finder.results":"图表节点","viewer.finder.empty":"没有匹配的节点","viewer.finder.result.focus":"聚焦{label}","viewer.finder.result.routeStart":"选择{label}作为路径起点","viewer.finder.result.routeTarget":"选择{label}作为路径终点，{links}","viewer.finder.status.empty":"没有匹配的节点","viewer.finder.status.count.one":"{count} 个匹配节点","viewer.finder.status.count.other":"{count} 个匹配节点","viewer.finder.noun.nodes":"个节点","viewer.finder.link.one":"{count} 条连接","viewer.finder.link.other":"{count} 条连接","viewer.finder.result.focus.one":"聚焦{label}，{count} 条相关连接","viewer.finder.result.focus.other":"聚焦{label}，{count} 条相关连接","viewer.finder.status.filtered":"{visible}/{available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"语义护照","viewer.passport.metadata":"节点元数据","viewer.passport.evidence":"已验证的源代码证据","viewer.passport.verified":"已验证来源","viewer.passport.verificationScope":"已按固定修订版本验证本地 Git 证据，未检查远程访问权限。","viewer.passport.payload":"载荷","viewer.passport.payload.role.request":"请求","viewer.passport.payload.role.response":"响应","viewer.passport.payload.role.flow":"数据流","viewer.passport.payload.diff":"新增 {added} · 删除 {removed} · 修改 {modified} · 未变 {unchanged}","viewer.passport.payload.unchanged":"{count} 个未变字段","viewer.passport.payload.sample":"示例载荷（只读）","viewer.passport.payload.after":"变更后的载荷（只读）","viewer.passport.payload.before":"变更前的载荷（只读）","viewer.passport.payload.field.added":"新增 {path}：{after}","viewer.passport.payload.field.removed":"删除 {path}：{before}","viewer.passport.payload.field.modified":"修改 {path}：{before} → {after}","viewer.passport.payload.field.unchanged":"{path}：{after}","viewer.passport.reach":"编写可达范围","viewer.passport.reach.trace":"追踪编写的可达性","viewer.passport.upstream":"上游","viewer.passport.downstream":"下游","viewer.passport.upstream.trace":"追踪上游编写可达性","viewer.passport.downstream.trace":"追踪下游编写可达性","viewer.passport.close":"关闭语义护照","viewer.passport.move":"移动语义护照。可拖动、使用方向键移动，或按 Home 恢复自动位置。","viewer.passport.copy":"复制链接","viewer.passport.copy.focus":"复制聚焦节点的链接","viewer.passport.relations":"关系","viewer.passport.relations.show":"显示关联关系","viewer.passport.relations.hide":"隐藏关联关系","viewer.passport.relations.list":"关联关系","viewer.passport.copyRelation":"复制关系","viewer.passport.copyNode":"复制节点","viewer.passport.copyPinned":"复制固定关系的链接","viewer.passport.copySource":"复制来源节点的链接","viewer.passport.copy.focused.success":"已复制聚焦节点链接","viewer.passport.copy.pinned.success":"已复制固定关系链接","viewer.passport.copy.focused.failed":"无法复制聚焦节点链接","viewer.passport.copy.pinned.failed":"无法复制固定关系链接","viewer.passport.relationship.none":"没有关联关系","viewer.passport.relationship.count.one":"{count} 条关系","viewer.passport.relationship.count.other":"{count} 条关系","viewer.passport.relationship.show.one":"显示 {count} 条关联关系","viewer.passport.relationship.show.other":"显示 {count} 条关联关系","viewer.passport.relationship.summary":"{out} 条出向 · {in} 条入向{loops}","viewer.passport.relationship.loops":" · {count} 条自环","viewer.passport.relationship.explorer":"直接关系浏览器","viewer.passport.relationship.help":"使用方向键浏览关系。按 Enter 或空格键固定详情；按 Escape 清除。","viewer.passport.relationship.loopsBack":"回环","viewer.passport.relationship.connectsTo":"连接到","viewer.passport.relationship.connectsFrom":"连接自","viewer.passport.relationship.pinned":"已固定关系 · {from} → {to} · {label}","viewer.passport.relationship.inspect":"检查第 {index}/{total} 条关系：{from} 到 {to}，{label}。按 Enter 查看详情。","viewer.passport.relationship.group.out":"出向","viewer.passport.relationship.group.in":"入向","viewer.passport.relationship.group.loop":"自环","viewer.passport.relationship.row":"{group}：{relationship}，{neighbor}","viewer.passport.relationship.direction.out":"出 →","viewer.passport.relationship.direction.in":"← 入","viewer.passport.relationship.direction.loop":"自环","viewer.passport.sourceCount.one":"{count} 个已验证来源引用","viewer.passport.sourceCount.other":"{count} 个已验证来源引用","viewer.passport.repository.open":"打开已验证的仓库修订版本 {revision}","viewer.passport.source.open":"打开修订版本 {revision} 中已验证的来源 {path}","viewer.passport.source.openLink":"打开 ↗","viewer.passport.reach.upstream.one":"追踪 {count} 个上游编写节点","viewer.passport.reach.upstream.other":"追踪 {count} 个上游编写节点","viewer.passport.reach.downstream.one":"追踪 {count} 个下游编写节点","viewer.passport.reach.downstream.other":"追踪 {count} 个下游编写节点","viewer.passport.reach.noUpstream":"没有上游编写节点","viewer.passport.reach.noDownstream":"没有下游编写节点","viewer.passport.reach.status":"{direction} · {nodes} 个节点 · {links} 条连接 · 最深 {hops} 跳","viewer.route.eyebrow":"路径","viewer.route.start":"点击路径的起点","viewer.route.start.find":"查找起点","viewer.route.start.find.aria":"查找路径起点","viewer.route.copy":"复制链接","viewer.route.copy.aria":"复制已追踪路径的链接","viewer.route.clear":"清除","viewer.route.clear.aria":"清除路径探测","viewer.route.traced":"路径","viewer.route.pickTwo":"在图上点两个节点","viewer.route.pickOne":"在图上点一个节点","viewer.route.controls":"路径旅程控制","viewer.route.previous":"上一个路径位置","viewer.route.play":"播放路径旅程","viewer.route.pause":"暂停路径旅程","viewer.route.replay":"重播路径旅程","viewer.route.next":"下一个路径位置","viewer.route.journey":"旅程","viewer.route.pause.label":"暂停","viewer.route.replay.label":"重播","viewer.route.overview":"总览","viewer.route.overview.aria":"显示完整路径总览","viewer.route.instructions":"先点起点，再点终点，沿箭头方向找路。","viewer.route.destination":"从{label}出发，走到哪里？","viewer.route.destination.find":"查找目标","viewer.route.destination.find.aria":"查找可达的路径目标","viewer.route.differentDestination":"选择其他目标","viewer.route.distinct":"请选两个不同的节点。","viewer.route.unreachable":"走不到{label}","viewer.route.unreachable.detail":"沿箭头方向，从{source}走不到{target}。请选一个高亮节点。","viewer.route.start.instructions":"接着选终点，能走到的节点会亮起。","viewer.route.copy.success":"已复制路径链接","viewer.route.copy.failed":"无法复制路径链接","viewer.route.position":"路径位置 {index}/{total}：{label}","viewer.route.step":"第 {index}/{total} 步 · {phase} · {label}","viewer.route.motionRequired":"自动旅程需要动态模式","viewer.route.trigger.clear":"清除已追踪路径","viewer.route.overview.status":"{nodes} · {hops} · 最短路径","viewer.route.overview.node.one":"{count} 个节点","viewer.route.overview.node.other":"{count} 个节点","viewer.route.overview.hop.one":"{count} 步","viewer.route.overview.hop.other":"{count} 步","viewer.route.phase.playing":"播放中","viewer.route.phase.complete":"已完成","viewer.route.phase.inspecting":"检查中","viewer.route.destination.count.one":"有 {count} 个能走到的节点已高亮，点一下。","viewer.route.destination.count.other":"有 {count} 个能走到的节点已高亮，点一个。","viewer.route.noOutgoing":"这个节点没有向外的箭头。清除后换一个起点。","viewer.route.result.title":"{source} 到 {target}","viewer.route.finder.source.title":"选择路径起点","viewer.route.finder.source.placeholder":"搜索路径来源","viewer.route.finder.source.empty":"没有匹配的路径来源","viewer.route.finder.source.results":"可作为路径起点的节点","viewer.route.finder.source.noun":"个路径来源","viewer.route.finder.source.badge":"起点","viewer.route.finder.target.title":"从{label}出发的目标","viewer.route.finder.target.placeholder":"搜索可达目标","viewer.route.finder.target.empty":"没有匹配的可达目标","viewer.route.finder.target.results":"可达路径目标","viewer.route.finder.target.noun":"个可达目标","viewer.route.hop.one":"{count} 跳","viewer.route.hop.other":"{count} 跳","viewer.lens.eyebrow":"语义透镜","viewer.lens.title":"比较系统角色","viewer.lens.close":"关闭语义透镜","viewer.lens.instruction":"最多选择两种语义类型。选择一种可显示其真实流量；选择两种只比较直接编写的关系。","viewer.lens.kinds":"语义类型","viewer.lens.choose":"选择一种类型以检查其节点和相连关系。","viewer.lens.copy":"复制语义透镜链接","viewer.lens.clear":"清除语义透镜","viewer.lens.open":"打开语义透镜","viewer.lens.openActive":"打开当前语义透镜","viewer.lens.legend":"语义图例","viewer.lens.legend.inspect.one":"检查{label}，{count} 个节点","viewer.lens.legend.inspect.other":"检查{label}，{count} 个节点","viewer.lens.kind.count.one":"{label}，{count} 个节点","viewer.lens.kind.count.other":"{label}，{count} 个节点","viewer.lens.compare.one":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.compare.other":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.single":"{nodes} · {relationships} · 已连接节点保持可见","viewer.lens.node.one":"{count} 个{label}节点","viewer.lens.node.other":"{count} 个{label}节点","viewer.lens.relationship.one":"{count} 条相连关系","viewer.lens.relationship.other":"{count} 条相连关系","viewer.radar.title":"语义雷达","viewer.radar.building":"正在构建总览","viewer.radar.openFull":"打开完整语义雷达","viewer.radar.open":"打开雷达","viewer.radar.close":"关闭语义雷达","viewer.radar.surface":"图表总览。点击节点进行聚焦，或使用方向键平移。","viewer.radar.click":"点击节点","viewer.radar.drag":"拖动平移","viewer.radar.space":"语义雷达需要更多地图可见空间。","viewer.radar.nodes":"语义图表雷达节点","viewer.radar.focus":"从语义雷达聚焦{label}","viewer.radar.status":"{count} 个节点 · {viewport}","viewer.radar.fullMap":"{count} 个节点 · 完整地图","viewer.radar.compacted":"已收紧雷达，避免遮挡语义护照或地图控件。","viewer.radar.cancelWaiting":"取消等待更多地图空间的语义雷达","viewer.radar.needsSpace":"语义雷达需要更多可见地图空间","viewer.radar.viewport.full":"完整地图","viewer.radar.viewport.width":"宽度 {percent}%","viewer.radar.viewport.scale":"视口 {percent}%","viewer.nav.controls":"图表视图控制","viewer.nav.route":"追踪有向路径","viewer.nav.route.title":"追踪路径（R）","viewer.nav.route.short":"路径","viewer.nav.radar":"打开语义雷达","viewer.nav.radar.title":"语义雷达（M）","viewer.nav.radar.short":"地图","viewer.nav.lens":"打开语义透镜","viewer.nav.lens.title":"语义透镜（L）","viewer.nav.lens.short":"透镜","viewer.nav.find":"查找节点","viewer.nav.find.title":"查找节点（/）","viewer.outline.title":"节点索引","viewer.rail.show":"要点与索引","viewer.rail.controls":"侧栏","viewer.rail.collapse":"收起侧栏","viewer.rail.bottom":"移到图下方","viewer.rail.right":"移到图右侧","viewer.nav.guide":"打开图表指南","viewer.nav.guide.title":"图表指南（?）","viewer.nav.zoomOut":"缩小","viewer.nav.zoomOut.title":"缩小（-）","viewer.nav.reset":"重置图表视图","viewer.nav.reset.title":"重置视图（0）","viewer.nav.read":"阅读","viewer.nav.zoomIn":"放大","viewer.nav.zoomIn.title":"放大（+）","viewer.nav.camera":"{hint}。重置图表视图","viewer.nav.camera.title":"{semantic}{hint} · 重置视图（0）","viewer.nav.camera.semantic":"语义相机已启用 · ","viewer.nav.level.map":"概览","viewer.nav.level.read":"阅读","viewer.nav.level.full":"完整","viewer.nav.level.auto":"自动","viewer.nav.detail.map":"放大以显示关系标签和节点上下文","viewer.nav.detail.read":"再次放大以显示标签和注释","viewer.nav.detail.full":"完整图表详情","viewer.intent.summary":"{label}。{out} 条出向，{in} 条入向{loops}。共 {total} 条连接。按 Enter 查看详情。","viewer.intent.loops":"，{count} 条自环","viewer.common.copied":"已复制","viewer.common.copyFailed":"复制失败","viewer.common.copyLink":"复制链接","viewer.common.clear":"清除","viewer.common.close":"关闭","viewer.passport.explain":"解释","viewer.passport.explain.show":"显示此节点的解释","viewer.passport.explanation":"解释","viewer.passport.explanation.back":"{label} 的解释。激活以返回语义护照","viewer.passport.explanation.backLink":"返回语义护照","viewer.passport.drilldowns":"子图","viewer.passport.drilldowns.list":"打开子图","viewer.passport.drilldowns.hint":"Ctrl+单击或双击打开列表第一项","viewer.passport.drilldowns.open":"打开{label}","viewer.passport.back":"返回上一级","viewer.passport.back.aria":"返回父级图","viewer.nav.back":"返回","viewer.nav.back.title":"返回父级图"}}</script>
@@ -6129,7 +6129,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          data-preset-badge-editorial-plate="ARCHIFY / 图版 04">
       <svg viewBox="0 0 1290 1134" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
         <title id="archify-diagram-title">校园二手交易平台 · 整体架构</title>
-        <desc id="archify-diagram-description">FastAPI + Vue 3 · MySQL + Redis · 设备信任登录 · 城市级 IP 归属地</desc>
+        <desc id="archify-diagram-description">FastAPI + Vue 3 · MySQL + Redis · 本校学生认证 · 内容安全审核</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6206,12 +6206,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="nginx" data-edge-to="backend" data-edge-label="反向代理 /api" data-edge-key="6" data-edge-id="nginx-proxy" data-composition-points="680,232;333.5,232;333.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 680 232 L 341.5 232 Q 333.5 232 333.5 240 L 333.5 474" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 375.5 546 L 375.5 599 Q 375.5 607 383.5 607 L 852.5 607 Q 860.5 607 860.5 599 L 860.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud" data-composition-points="375.5,546;375.5,607;860.5,607;860.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 375.5 546 L 375.5 599 Q 375.5 607 383.5 607 L 852.5 607 Q 860.5 607 860.5 599 L 860.5 540" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 416 546 L 416 594 Q 416 602 424 602 L 832 602 Q 840 602 840 594 L 840 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud" data-composition-points="416,546;416,602;840,602;840,540" data-composition-crossover="halo" data-composition-independent="true" d="M 416 546 L 416 594 Q 416 602 424 602 L 832 602 Q 840 602 840 594 L 840 540" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 430 546 L 430 566.5 Q 430 574.5 438 574.5 L 571 574.5 Q 579 574.5 579 566.5 L 579 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws" data-composition-points="430,546;430,574.5;579,574.5;579,540" data-composition-crossover="halo" data-composition-independent="true" d="M 430 546 L 430 566.5 Q 430 574.5 438 574.5 L 571 574.5 Q 579 574.5 579 566.5 L 579 540" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 430 546 L 430 564 Q 430 572 438 572 L 571 572 Q 579 572 579 564 L 579 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws" data-composition-points="430,546;430,572;579,572;579,540" data-composition-crossover="halo" data-composition-independent="true" d="M 430 546 L 430 564 Q 430 572 438 572 L 571 572 Q 579 572 579 564 L 579 540" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
           <path data-graph-role="automatic-crossover-underlay" d="M 319.5 474 L 319.5 458 Q 319.5 450 311.5 450 L 130.5 450 Q 122.5 450 122.5 458 L 122.5 480" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -6226,8 +6226,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="backend" data-edge-to="ip_region" data-edge-label="商品发布城市" data-edge-key="11" data-edge-id="backend-ip" data-composition-points="430,474;430,458;1041,458;1041,480" data-composition-crossover="halo" data-composition-independent="true" d="M 430 474 L 430 466 Q 430 458 438 458 L 1033 458 Q 1041 458 1041 466 L 1041 480" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 979 540 L 979 556 Q 979 564 987 564 L 1033 564 Q 1041 564 1041 556 L 1041 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip" data-composition-points="979,540;979,564;1041,564;1041,540" data-composition-crossover="halo" data-composition-independent="true" d="M 979 540 L 979 556 Q 979 564 987 564 L 1033 564 Q 1041 564 1041 556 L 1041 540" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 979 540 L 979 552 Q 979 560 987 560 L 1033 560 Q 1041 560 1041 552 L 1041 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip" data-composition-points="979,540;979,560;1041,560;1041,540" data-composition-crossover="halo" data-composition-independent="true" d="M 979 540 L 979 552 Q 979 560 987 560 L 1033 560 Q 1041 560 1041 552 L 1041 540" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
           <path data-graph-role="automatic-crossover-underlay" d="M 1197 510 L 1213 510 Q 1221 510 1221 518 L 1221 1058 Q 1221 1066 1213 1066 L 320 1066 Q 312 1066 312 1058 L 312 1042" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -6238,32 +6238,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="chat_ws" data-edge-to="crud" data-edge-label="读写会话/消息" data-edge-key="14" data-edge-id="ws-crud" data-composition-points="712,510;824,510" data-composition-crossover="halo" data-composition-independent="true" d="M 712 510 L 824 510" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 930.5 540 L 930.5 998 Q 930.5 1006 938.5 1006 L 1061 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql" data-composition-points="930.5,540;930.5,1006;1061,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 930.5 540 L 930.5 998 Q 930.5 1006 938.5 1006 L 1061 1006" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 937.5 540 L 937.5 998 Q 937.5 1006 945.5 1006 L 1061 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql" data-composition-points="937.5,540;937.5,1006;1061,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 937.5 540 L 937.5 998 Q 937.5 1006 945.5 1006 L 1061 1006" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
-          <path data-graph-role="automatic-crossover-underlay" d="M 888.5 540 L 888.5 747 Q 888.5 755 880.5 755 L 327 755 Q 319 755 319 763 L 319 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis" data-composition-points="888.5,540;888.5,755;319,755;319,970" data-composition-crossover="halo" data-composition-independent="true" d="M 888.5 540 L 888.5 747 Q 888.5 755 880.5 755 L 327 755 Q 319 755 319 763 L 319 970" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 881.5 540 L 881.5 905 Q 881.5 913 873.5 913 L 327 913 Q 319 913 319 921 L 319 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis" data-composition-points="881.5,540;881.5,913;319,913;319,970" data-composition-crossover="halo" data-composition-independent="true" d="M 881.5 540 L 881.5 905 Q 881.5 913 873.5 913 L 327 913 Q 319 913 319 921 L 319 970" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:17">
           <path data-graph-role="automatic-crossover-underlay" d="M 291 546 L 291 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis" data-composition-points="291,546;291,970" data-composition-crossover="halo" data-composition-independent="true" d="M 291 546 L 291 970" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:18">
-          <path data-graph-role="automatic-crossover-underlay" d="M 902.5 540 L 902.5 944 Q 902.5 952 894.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images" data-composition-points="902.5,540;902.5,952;545.5,952;545.5,976" data-composition-crossover="halo" data-composition-independent="true" d="M 902.5 540 L 902.5 944 Q 902.5 952 894.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 895.5 540 L 895.5 944 Q 895.5 952 887.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images" data-composition-points="895.5,540;895.5,952;545.5,952;545.5,976" data-composition-crossover="halo" data-composition-independent="true" d="M 895.5 540 L 895.5 944 Q 895.5 952 887.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:19">
-          <path data-graph-role="automatic-crossover-underlay" d="M 916.5 540 L 916.5 998 Q 916.5 1006 908.5 1006 L 827 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp" data-composition-points="916.5,540;916.5,1006;827,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 916.5 540 L 916.5 998 Q 916.5 1006 908.5 1006 L 827 1006" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 909.5 540 L 909.5 998 Q 909.5 1006 901.5 1006 L 827 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp" data-composition-points="909.5,540;909.5,1006;827,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 909.5 540 L 909.5 998 Q 909.5 1006 901.5 1006 L 827 1006" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:20">
-          <path data-graph-role="automatic-crossover-underlay" d="M 723 666 L 866.5 666 Q 874.5 666 874.5 658 L 874.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud" data-composition-points="723,666;874.5,666;874.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 723 666 L 866.5 666 Q 874.5 666 874.5 658 L 874.5 540" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 723 666 L 859.5 666 Q 867.5 666 867.5 658 L 867.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud" data-composition-points="723,666;867.5,666;867.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 723 666 L 859.5 666 Q 867.5 666 867.5 658 L 867.5 540" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:21">
           <path data-graph-role="automatic-crossover-underlay" d="M 551 680 L 313 680 Q 305 680 305 688 L 305 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis" data-composition-points="551,680;305,680;305,970" data-composition-crossover="halo" data-composition-independent="true" d="M 551 680 L 313 680 Q 305 680 305 688 L 305 970" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:22">
+          <path data-graph-role="automatic-crossover-underlay" d="M 951.5 540 L 951.5 688 Q 951.5 696 959.5 696 L 1025 696" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private" data-composition-points="951.5,540;951.5,696;1025,696" data-composition-crossover="halo" data-composition-independent="true" d="M 951.5 540 L 951.5 688 Q 951.5 696 959.5 696 L 1025 696" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
@@ -6450,6 +6454,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="763" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">SMTP · QQ 邮箱 :465</text>
         </g>
 
+        <g id="node-private_store" data-node-id="private_store" data-node-label="认证材料私有存储" tabindex="0" role="button" aria-label="聚焦认证材料私有存储，private_data · 管理员鉴权, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="private_data · 管理员鉴权" data-node-tag="非公开" data-node-context="架构组件">
+          <title>认证材料私有存储 · private_data · 管理员鉴权 · 架构组件 · 非公开</title>
+          <rect x="1025" y="680" width="166" height="72" rx="8" class="c-mask"/>
+          <rect x="1025" y="680" width="166" height="72" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1031 686) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1108" y="714" class="t-primary" font-size="12.2" font-weight="600" text-anchor="middle">认证材料私有存储</text>
+        <text data-detail="context" x="1108" y="730" class="t-muted" font-size="10.5" text-anchor="middle">private_data · 管理员鉴权</text>
+        <text data-detail="fine" x="1108" y="744" class="t-database" font-size="7" text-anchor="middle">非公开</text>
+        </g>
+
         <!-- Connection labels -->
         <g data-detail="context" data-edge-from="users" data-edge-to="nginx" data-edge-label="HTTPS 请求" data-edge-key="0" data-edge-id="users-nginx">
           <rect x="690.95" y="135" width="58" height="14" rx="3" class="c-mask"/>
@@ -6480,12 +6497,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="506.75" y="222" class="t-edge-default" font-size="9.2" font-weight="500" text-anchor="middle">反向代理 /api</text>
         </g>
         <g data-detail="context" data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud">
-          <rect x="584.2" y="587" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="618" y="597" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">调用业务逻辑</text>
+          <rect x="594.2" y="582" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="628" y="592" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">调用业务逻辑</text>
         </g>
         <g data-detail="context" data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws">
-          <rect x="465.9" y="554.5" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="504.5" y="564.5" class="t-edge-default" font-size="8.9" font-weight="500" text-anchor="middle">挂载 WebSocket</text>
+          <rect x="465.9" y="552" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="504.5" y="562" class="t-edge-default" font-size="8.9" font-weight="500" text-anchor="middle">挂载 WebSocket</text>
         </g>
         <g data-detail="context" data-edge-from="backend" data-edge-to="security" data-edge-label="JWT · 设备校验" data-edge-key="9" data-edge-id="backend-security">
           <rect x="182.4" y="430" width="77.2" height="14" rx="3" class="c-mask"/>
@@ -6500,8 +6517,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="735.5" y="448" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">商品发布城市</text>
         </g>
         <g data-detail="context" data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip">
-          <rect x="969" y="564.9767441860452" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="1010" y="574.9767441860452" class="t-edge-default" font-size="9.3" font-weight="500" text-anchor="middle">用户/设备归属地</text>
+          <rect x="1022" y="578" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="1063" y="588" class="t-edge-default" font-size="9.3" font-weight="500" text-anchor="middle">用户/设备归属地</text>
         </g>
         <g data-detail="context" data-edge-from="ip_region" data-edge-to="redis" data-edge-label="缓存归属地" data-edge-key="13" data-edge-id="ip-redis">
           <rect x="1192" y="768" width="58" height="14" rx="3" class="c-mask"/>
@@ -6512,32 +6529,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text x="768" y="500" class="t-edge-default" font-size="9.5" font-weight="500" text-anchor="middle">读写会话/消息</text>
         </g>
         <g data-detail="context" data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql">
-          <rect x="971.55" y="986" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="995.75" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">SQL 读写</text>
+          <rect x="975.05" y="986" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="999.25" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">SQL 读写</text>
         </g>
         <g data-detail="context" data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis">
-          <rect x="577.15" y="735" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="603.75" y="745" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">缓存 · 锁</text>
+          <rect x="573.65" y="893" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="600.25" y="903" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">缓存 · 锁</text>
         </g>
         <g data-detail="context" data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis">
           <rect x="217.39999999999998" y="751" width="67.6" height="14" rx="3" class="c-mask"/>
           <text x="251.2" y="761" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">限流 · UV/PV</text>
         </g>
         <g data-detail="context" data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images">
-          <rect x="699.8" y="932" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="724" y="942" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">写入图片</text>
+          <rect x="696.3" y="932" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="720.5" y="942" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">写入图片</text>
         </g>
         <g data-detail="context" data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp">
-          <rect x="840.35" y="986" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="871.75" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">验证码/通知</text>
+          <rect x="836.85" y="986" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="868.25" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">验证码/通知</text>
         </g>
         <g data-detail="context" data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud">
-          <rect x="774.55" y="646" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="798.75" y="656" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">定时处理</text>
+          <rect x="771.05" y="646" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="795.25" y="656" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">定时处理</text>
         </g>
         <g data-detail="context" data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis">
           <rect x="401.4" y="690" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
           <text x="428" y="700" class="t-edge-default" font-size="9.8" font-weight="500" text-anchor="middle">清理/计数</text>
+        </g>
+        <g data-detail="context" data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private">
+          <rect x="964.05" y="676" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="988.25" y="686" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">认证材料</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
@@ -6793,7 +6814,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>routers 路由 → crud 业务层 → modles(SQLAlchemy) 模型，schemas(Pydantic) 校验入参/出参</li>
           <li>独立 admin 子应用（routerd_a / curd_a / modles_a / shemas_a）+ /admin 静态后台</li>
-          <li>业务 + 管理共 17 个 router；lifespan 负责建表、缓存预热、城市迁移与后台任务</li>
+          <li>业务 9 个 + 管理 12 个路由模块，共 92 个接口（含 WebSocket）；lifespan 负责建表/迁移、缓存预热与后台任务</li>
         </ul>
       </div>
 
@@ -6804,9 +6825,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>JWT 访问令牌 + 刷新令牌；刷新令牌可在 Redis 撤销，401 自动静默刷新</li>
-          <li>前端采集 Canvas/WebGL/Audio 等特征生成 SHA-256 设备指纹，仅上传哈希与设备名</li>
+          <li>设备标识改为 localStorage 随机设备 ID（cm_device_id_v1）的哈希，环境指纹（Canvas/WebGL/Audio 等）仅在 localStorage 不可用时兜底；只上传哈希与设备名</li>
           <li>未信任设备登录返回 code 202 + verify_ticket → 邮箱验证码（5 分钟有效，60 秒冷却）→ 写入 user_devices 后签发令牌</li>
           <li>个人中心「登录设备」页：设备名、最近 IP、归属地、最近登录 / 首次信任，可一键移除（GET/DELETE /api/users/me/devices）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot orange"></div>
+          <h3>本次更新 · 学生认证与内容安全</h3>
+        </div>
+        <ul>
+          <li>学生认证：POST /api/student-verifications 提交姓名、学号、入学年月 + 学生证封面/第一页两张图片（单张 ≤5MB，JPG/PNG/WebP 按魔数校验）；GET /api/student-verifications/me 查询</li>
+          <li>管理员在 /admin「学生认证」按 pending 列表审核：通过 / 驳回（驳回须填原因）；事务行锁防重复处理，审核后失效用户缓存并发邮件通知</li>
+          <li>通过后 user.isVerified=true 显示「已认证」，发布上限 10 → 100；未通过可重新提交，待审核期间禁止重复提交</li>
+          <li>学生证图片存 private_data/student_verifications（非公开），仅管理员鉴权接口可读；意见反馈 ≤1000 字，管理员后台可查看</li>
+          <li>聊天审核：命中联系方式或站外引导词 / 手机号 / 邮箱 / 链接时整条消息替换为等长 *，message_type=masked_*，原文不落库</li>
         </ul>
       </div>
 
@@ -6816,7 +6851,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>数据 · 缓存 · 访问统计</h3>
         </div>
         <ul>
-          <li>MySQL 14 张表；Redis 承担热点缓存、分布式锁、限流、验证码、布隆过滤器与 IP 归属地缓存</li>
+          <li>MySQL 16 张表（新增 student_verifications、feedbacks；chat_messages.message_type 记录掩码类型）；Redis 承担热点缓存、分布式锁、限流、验证码、布隆过滤器与 IP 归属地缓存</li>
           <li>访问统计中间件：GET /api/*（不含 /api/admin）按日去重 IP 记 UV、累计 PV，保留 40 天</li>
           <li>登录用户在线心跳写入 stats:online:users，按 5 分钟滑动窗口统计当前在线人数</li>
           <li>管理端数据概览：新增/活跃用户、7 日增长、成交额、今日 UV/PV 与在线人数</li>
@@ -6825,25 +6860,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot orange"></div>
-          <h3>IP 归属地 · 城市级（本次更新）</h3>
+          <div class="card-dot amber"></div>
+          <h3>IP 归属地 · 城市级</h3>
         </div>
         <ul>
-          <li>ip2region_v4.xdb 启动时载入内存；XDB 结果 国家|省份|城市|运营商 → 优先城市，回退省份 / 国家</li>
-          <li>Redis 缓存 ip:region:v3:*：已知城市 7 天、未知 10 分钟；仅解析公网 IPv4，内网 / 非法 IP 返回「未知」</li>
-          <li>商品 publish_province 与用户资料 ipProvince 字段名不变、值为城市级；登录设备列表新增 ip_location</li>
+          <li>ip2region_v4.xdb 启动时载入内存；get_ip_region 返回国家/省份/城市三字段，优先城市，回退省份 / 国家</li>
+          <li>Redis 缓存 ip:region:full:v1:*：已知归属地 7 天、未知 10 分钟；仅解析公网 IPv4，内网 / 非法 IP 返回「未知」</li>
+          <li>商品 publish_province 与用户 ipProvince 仍为城市级；登录设备 ip_location；管理端用户列表新增 ip_province / ip_city</li>
           <li>启动时一次性把已有商品的省份级发布地升级为城市级（migration:product_publish_city:v1）并回填缺失值、清理缓存</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot amber"></div>
+          <div class="card-dot slate"></div>
           <h3>后台任务与运维</h3>
         </div>
         <ul>
           <li>定时任务：订单自动收货/自动完成、浏览量异步落库、磁盘与服务器监控、缓存预热</li>
-          <li>超级管理员可查看应用日志与白名单服务器日志（syslog、auth、kern、nginx、dpkg）</li>
+          <li>日志查看（仅超管）：应用日志 + 系统/认证/内核/nginx/dpkg 白名单；文件缺失时系统类日志回退 journalctl，读取上限 5000 行</li>
           <li>按 IP / 按用户限流、图形验证码、上传文件头与大小校验、统一安全响应头</li>
         </ul>
       </div>

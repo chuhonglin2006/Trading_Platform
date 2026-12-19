@@ -786,6 +786,11 @@ export const useMarketStore = defineStore('market', () => {
         data?.ipProvince ||
         '未知',
 
+      isVerified: Boolean(
+        data?.is_verified ??
+        data?.isVerified
+      ),
+
       avatar:
         pickAvatar(data) ||
         '',

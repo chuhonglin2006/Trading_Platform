@@ -64,6 +64,14 @@
             }}
             ·
             IP属地：{{ currentUser?.ipProvince || '未知' }}
+            ·
+            认证：
+            <span
+              class="verification-state"
+              :class="{ 'is-verified': isVerificationVerified }"
+            >
+              {{ isVerificationVerified ? '已认证' : '未认证' }}
+            </span>
           </p>
 
           <p
@@ -121,14 +129,37 @@
 
       </div>
 
-      <!-- ==================== 退出登录 ==================== -->
-      <button
-        class="logout-btn"
-        type="button"
-        @click="handleLogout"
-      >
-        退出登录
-      </button>
+      <!-- ==================== 本校学生认证 / 退出登录 ==================== -->
+      <div class="profile-actions">
+        <button
+          class="verification-btn"
+          :class="{
+            'is-verified': isVerificationVerified,
+            'is-pending': verification.status === 'pending'
+          }"
+          type="button"
+          :disabled="verificationButtonDisabled"
+          @click="openVerificationDialog"
+        >
+          {{ verificationButtonText }}
+        </button>
+
+        <p
+          v-if="verification.status === 'rejected' && verification.reject_reason"
+          class="verification-reject"
+          role="alert"
+        >
+          驳回原因：{{ verification.reject_reason }}
+        </p>
+
+        <button
+          class="logout-btn"
+          type="button"
+          @click="handleLogout"
+        >
+          退出登录
+        </button>
+      </div>
 
     </section>
 
@@ -1301,6 +1332,11 @@
 
   <TradeSafetyDialog ref="safetyDialog" />
 
+  <StudentVerificationDialog
+    ref="verificationDialog"
+    @submitted="handleVerificationSubmitted"
+  />
+
 </template>
 
 
@@ -1329,6 +1365,10 @@ import {
 import {
   chatApi
 } from '../api/chat'
+
+import {
+  studentVerificationsApi
+} from '../api/studentVerifications'
 
 import {
   useMarketStore
@@ -1364,6 +1404,8 @@ import {
 
 import UserAvatar from '../components/UserAvatar.vue'
 
+import StudentVerificationDialog from '../components/StudentVerificationDialog.vue'
+
 
 // =========================================================
 // Router / Store
@@ -1396,6 +1438,110 @@ const userName = computed(() => {
     '用户'
   )
 })
+
+
+// =========================================================
+// 本校学生认证
+// =========================================================
+
+const verificationDialog = ref(null)
+const verificationLoading = ref(false)
+
+const verification = ref({
+  status: 'none',
+  is_verified: false,
+  reject_reason: '',
+  application: null,
+})
+
+const isVerificationVerified = computed(() => {
+  return Boolean(
+    verification.value.is_verified ||
+    currentUser.value?.isVerified ||
+    currentUser.value?.is_verified
+  )
+})
+
+const verificationButtonText = computed(() => {
+  if (
+    isVerificationVerified.value ||
+    verification.value.status === 'approved'
+  ) {
+    return '已认证'
+  }
+  if (verification.value.status === 'pending') {
+    return '审核中'
+  }
+  if (verification.value.status === 'rejected') {
+    return '重新提交认证'
+  }
+  return '本校学生认证'
+})
+
+const verificationButtonDisabled = computed(() => {
+  return (
+    verificationLoading.value ||
+    isVerificationVerified.value ||
+    verification.value.status === 'pending' ||
+    verification.value.status === 'approved'
+  )
+})
+
+function applyVerificationState(data) {
+  const verified = Boolean(data?.is_verified)
+  const status = data?.status || (verified ? 'approved' : 'none')
+
+  verification.value = {
+    status,
+    is_verified: verified,
+    reject_reason: data?.reject_reason || '',
+    application: data?.application || null,
+  }
+
+  // 同步用户缓存，保证头像/我的页面以及后续读取的状态一致
+  if (userStore.currentUser) {
+    userStore.updateProfile({
+      isVerified: verified,
+    })
+  }
+}
+
+async function loadVerificationStatus() {
+  verificationLoading.value = true
+  try {
+    const result = await studentVerificationsApi.getMine()
+    if (result && result.code === 200 && result.data) {
+      applyVerificationState(result.data)
+    }
+  } catch (error) {
+    console.error('加载学生认证状态失败：', error)
+  } finally {
+    verificationLoading.value = false
+  }
+}
+
+function openVerificationDialog() {
+  if (verificationButtonDisabled.value) {
+    return
+  }
+
+  const application =
+    verification.value.status === 'rejected'
+      ? verification.value.application
+      : null
+
+  verificationDialog.value?.open(application)
+}
+
+function handleVerificationSubmitted(data) {
+  applyVerificationState({
+    status: 'pending',
+    is_verified: false,
+    reject_reason: null,
+    application: data || verification.value.application || null,
+  })
+  loadVerificationStatus()
+}
 
 // =========================================================
 // 头像：选择 → 校验 → 512 方形裁剪 → 预览 → 上传 / 移除
@@ -3019,7 +3165,9 @@ onMounted(async () => {
 
     loadFavoriteProducts(),
 
-    loadDevices()
+    loadDevices(),
+
+    loadVerificationStatus()
 
   ])
 
@@ -3168,6 +3316,17 @@ onUnmounted(() => {
 }
 
 
+.verification-state {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+
+.verification-state.is-verified {
+  color: var(--primary);
+}
+
+
 .user-stats {
   display: flex;
   gap: 35px;
@@ -3193,8 +3352,84 @@ onUnmounted(() => {
 
 
 /* =========================================================
-   退出登录
+   本校学生认证 / 退出登录
    ========================================================= */
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+
+.verification-btn {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+  transition: transform .3s ease-in-out, box-shadow .3s ease-in-out, background .3s ease-in-out, color .3s ease-in-out;
+}
+
+
+.verification-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--primary-soft-hover);
+  color: var(--primary);
+  box-shadow: var(--shadow-card);
+}
+
+
+.verification-btn:active:not(:disabled) {
+  transform: translateY(0) scale(.96);
+}
+
+
+.verification-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--primary-ring);
+}
+
+
+.verification-btn:disabled {
+  cursor: not-allowed;
+  opacity: .72;
+  box-shadow: none;
+  transform: none;
+}
+
+
+.verification-btn.is-verified:disabled {
+  opacity: 1;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+
+.verification-btn.is-pending:disabled {
+  opacity: .9;
+}
+
+
+.verification-reject {
+  max-width: 260px;
+  margin: 0;
+  color: var(--danger-deep);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
 
 .logout-btn {
   flex-shrink: 0;
@@ -4129,7 +4364,7 @@ onUnmounted(() => {
   }
 
 
-  .logout-btn {
+  .profile-actions {
     margin-left: auto;
   }
 
@@ -4151,8 +4386,14 @@ onUnmounted(() => {
   }
 
 
-  .logout-btn {
+  .profile-actions {
     margin-left: 0;
+  }
+
+
+  .verification-reject {
+    max-width: none;
+    text-align: left;
   }
 
 }
@@ -4177,6 +4418,12 @@ onUnmounted(() => {
   }
 
 
+  .profile-actions {
+    width: 100%;
+  }
+
+
+  .verification-btn,
   .logout-btn {
     width: 100%;
   }

@@ -548,6 +548,14 @@ const seller = computed(() => {
       sellerProfile.value?.ipProvince ||
       '未知',
 
+    isVerified: Boolean(
+      sellerProfile.value?.isVerified ??
+      (isOwnProduct.value
+        ? (userStore.currentUser?.isVerified ??
+          userStore.currentUser?.is_verified)
+        : false)
+    ),
+
     avatar:
       sellerProfile.value?.avatar ||
       product.value.sellerAvatar ||
@@ -1306,6 +1314,12 @@ function openSeller() {
 
               IP属地：{{
                 seller.ipProvince || '未知'
+              }}
+
+              ·
+
+              认证：{{
+                seller.isVerified ? '已认证' : '未认证'
               }}
             </div>
           </div>

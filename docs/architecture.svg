@@ -525,13 +525,13 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 @keyframes archify-relay-comet-8 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.596% { opacity: var(--flow-peak, 0.9); }
-  9.782% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  11.91%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  9.545% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  11.672%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-8 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  9.782% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  21.75%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  9.545% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  21.513%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-9 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
@@ -657,13 +657,13 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 @keyframes archify-relay-comet-20 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   1.596% { opacity: var(--flow-peak, 0.9); }
-  13.036% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  15.164%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  12.704% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  14.831%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-20 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  13.036% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  25.004%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  12.704% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  24.672%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-21 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
@@ -675,6 +675,17 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-22 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  1.596% { opacity: var(--flow-peak, 0.9); }
+  10.756% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  12.884%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-22 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  10.756% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  22.724%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-node-0 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
@@ -714,15 +725,15 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-node-6 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  44.888% { filter: var(--ambient-node-base-filter, none); }
-  46.484%, 50.474% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  60.846% { filter: var(--ambient-node-base-filter, none); }
+  44.651% { filter: var(--ambient-node-base-filter, none); }
+  46.247%, 50.236% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  60.608% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-7 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  37.974% { filter: var(--ambient-node-base-filter, none); }
-  39.569%, 43.559% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  53.931% { filter: var(--ambient-node-base-filter, none); }
+  37.736% { filter: var(--ambient-node-base-filter, none); }
+  39.332%, 43.321% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  53.694% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-8 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
@@ -750,21 +761,27 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-node-12 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  66.165% { filter: var(--ambient-node-base-filter, none); }
-  67.761%, 71.75% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  82.123% { filter: var(--ambient-node-base-filter, none); }
+  65.928% { filter: var(--ambient-node-base-filter, none); }
+  67.523%, 71.513% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  81.885% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-13 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  66.165% { filter: var(--ambient-node-base-filter, none); }
-  67.761%, 71.75% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  82.123% { filter: var(--ambient-node-base-filter, none); }
+  65.928% { filter: var(--ambient-node-base-filter, none); }
+  67.523%, 71.513% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  81.885% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-14 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  66.165% { filter: var(--ambient-node-base-filter, none); }
-  67.761%, 71.75% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  82.123% { filter: var(--ambient-node-base-filter, none); }
+  65.928% { filter: var(--ambient-node-base-filter, none); }
+  67.523%, 71.513% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  81.885% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-15 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  56.737% { filter: var(--ambient-node-base-filter, none); }
+  58.333%, 62.322% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  72.695% { filter: var(--ambient-node-base-filter, none); }
 }
 svg[data-node-ui] [data-node-id] &gt; rect:not(.c-mask) { stroke-width: 1.25px; }
 :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
@@ -1153,7 +1170,7 @@ License. It is embedded in the analysis page and runs only when Atlas 3D is
 opened. The complete license is preserved in
 `modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill.</metadata>
         <title id="archify-diagram-title">校园二手交易平台 · 整体架构</title>
-        <desc id="archify-diagram-description">FastAPI + Vue 3 · MySQL + Redis · 设备信任登录 · 城市级 IP 归属地</desc>
+        <desc id="archify-diagram-description">FastAPI + Vue 3 · MySQL + Redis · 本校学生认证 · 内容安全审核</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -1230,12 +1247,12 @@ opened. The complete license is preserved in
           <path data-edge-from="nginx" data-edge-to="backend" data-edge-label="反向代理 /api" data-edge-key="6" data-edge-id="nginx-proxy" data-composition-points="680,232;333.5,232;333.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 680 232 L 341.5 232 Q 333.5 232 333.5 240 L 333.5 474" class="a-default" data-animate="edge" style="--step: 6;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 375.5 546 L 375.5 599 Q 375.5 607 383.5 607 L 852.5 607 Q 860.5 607 860.5 599 L 860.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud" data-composition-points="375.5,546;375.5,607;860.5,607;860.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 375.5 546 L 375.5 599 Q 375.5 607 383.5 607 L 852.5 607 Q 860.5 607 860.5 599 L 860.5 540" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 416 546 L 416 594 Q 416 602 424 602 L 832 602 Q 840 602 840 594 L 840 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud" data-composition-points="416,546;416,602;840,602;840,540" data-composition-crossover="halo" data-composition-independent="true" d="M 416 546 L 416 594 Q 416 602 424 602 L 832 602 Q 840 602 840 594 L 840 540" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 430 546 L 430 566.5 Q 430 574.5 438 574.5 L 571 574.5 Q 579 574.5 579 566.5 L 579 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws" data-composition-points="430,546;430,574.5;579,574.5;579,540" data-composition-crossover="halo" data-composition-independent="true" d="M 430 546 L 430 566.5 Q 430 574.5 438 574.5 L 571 574.5 Q 579 574.5 579 566.5 L 579 540" class="a-default" data-animate="edge" style="--step: 8;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 430 546 L 430 564 Q 430 572 438 572 L 571 572 Q 579 572 579 564 L 579 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws" data-composition-points="430,546;430,572;579,572;579,540" data-composition-crossover="halo" data-composition-independent="true" d="M 430 546 L 430 564 Q 430 572 438 572 L 571 572 Q 579 572 579 564 L 579 540" class="a-default" data-animate="edge" style="--step: 8;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
           <path data-graph-role="automatic-crossover-underlay" d="M 319.5 474 L 319.5 458 Q 319.5 450 311.5 450 L 130.5 450 Q 122.5 450 122.5 458 L 122.5 480" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -1250,8 +1267,8 @@ opened. The complete license is preserved in
           <path data-edge-from="backend" data-edge-to="ip_region" data-edge-label="商品发布城市" data-edge-key="11" data-edge-id="backend-ip" data-composition-points="430,474;430,458;1041,458;1041,480" data-composition-crossover="halo" data-composition-independent="true" d="M 430 474 L 430 466 Q 430 458 438 458 L 1033 458 Q 1041 458 1041 466 L 1041 480" class="a-default" data-animate="edge" style="--step: 11;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 979 540 L 979 556 Q 979 564 987 564 L 1033 564 Q 1041 564 1041 556 L 1041 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip" data-composition-points="979,540;979,564;1041,564;1041,540" data-composition-crossover="halo" data-composition-independent="true" d="M 979 540 L 979 556 Q 979 564 987 564 L 1033 564 Q 1041 564 1041 556 L 1041 540" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 979 540 L 979 552 Q 979 560 987 560 L 1033 560 Q 1041 560 1041 552 L 1041 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip" data-composition-points="979,540;979,560;1041,560;1041,540" data-composition-crossover="halo" data-composition-independent="true" d="M 979 540 L 979 552 Q 979 560 987 560 L 1033 560 Q 1041 560 1041 552 L 1041 540" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
           <path data-graph-role="automatic-crossover-underlay" d="M 1197 510 L 1213 510 Q 1221 510 1221 518 L 1221 1058 Q 1221 1066 1213 1066 L 320 1066 Q 312 1066 312 1058 L 312 1042" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -1262,32 +1279,36 @@ opened. The complete license is preserved in
           <path data-edge-from="chat_ws" data-edge-to="crud" data-edge-label="读写会话/消息" data-edge-key="14" data-edge-id="ws-crud" data-composition-points="712,510;824,510" data-composition-crossover="halo" data-composition-independent="true" d="M 712 510 L 824 510" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 930.5 540 L 930.5 998 Q 930.5 1006 938.5 1006 L 1061 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql" data-composition-points="930.5,540;930.5,1006;1061,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 930.5 540 L 930.5 998 Q 930.5 1006 938.5 1006 L 1061 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 937.5 540 L 937.5 998 Q 937.5 1006 945.5 1006 L 1061 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql" data-composition-points="937.5,540;937.5,1006;1061,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 937.5 540 L 937.5 998 Q 937.5 1006 945.5 1006 L 1061 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
-          <path data-graph-role="automatic-crossover-underlay" d="M 888.5 540 L 888.5 747 Q 888.5 755 880.5 755 L 327 755 Q 319 755 319 763 L 319 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis" data-composition-points="888.5,540;888.5,755;319,755;319,970" data-composition-crossover="halo" data-composition-independent="true" d="M 888.5 540 L 888.5 747 Q 888.5 755 880.5 755 L 327 755 Q 319 755 319 763 L 319 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 881.5 540 L 881.5 905 Q 881.5 913 873.5 913 L 327 913 Q 319 913 319 921 L 319 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis" data-composition-points="881.5,540;881.5,913;319,913;319,970" data-composition-crossover="halo" data-composition-independent="true" d="M 881.5 540 L 881.5 905 Q 881.5 913 873.5 913 L 327 913 Q 319 913 319 921 L 319 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:17">
           <path data-graph-role="automatic-crossover-underlay" d="M 291 546 L 291 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis" data-composition-points="291,546;291,970" data-composition-crossover="halo" data-composition-independent="true" d="M 291 546 L 291 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:18">
-          <path data-graph-role="automatic-crossover-underlay" d="M 902.5 540 L 902.5 944 Q 902.5 952 894.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images" data-composition-points="902.5,540;902.5,952;545.5,952;545.5,976" data-composition-crossover="halo" data-composition-independent="true" d="M 902.5 540 L 902.5 944 Q 902.5 952 894.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 895.5 540 L 895.5 944 Q 895.5 952 887.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images" data-composition-points="895.5,540;895.5,952;545.5,952;545.5,976" data-composition-crossover="halo" data-composition-independent="true" d="M 895.5 540 L 895.5 944 Q 895.5 952 887.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:19">
-          <path data-graph-role="automatic-crossover-underlay" d="M 916.5 540 L 916.5 998 Q 916.5 1006 908.5 1006 L 827 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp" data-composition-points="916.5,540;916.5,1006;827,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 916.5 540 L 916.5 998 Q 916.5 1006 908.5 1006 L 827 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 909.5 540 L 909.5 998 Q 909.5 1006 901.5 1006 L 827 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp" data-composition-points="909.5,540;909.5,1006;827,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 909.5 540 L 909.5 998 Q 909.5 1006 901.5 1006 L 827 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:20">
-          <path data-graph-role="automatic-crossover-underlay" d="M 723 666 L 866.5 666 Q 874.5 666 874.5 658 L 874.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud" data-composition-points="723,666;874.5,666;874.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 723 666 L 866.5 666 Q 874.5 666 874.5 658 L 874.5 540" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 723 666 L 859.5 666 Q 867.5 666 867.5 658 L 867.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud" data-composition-points="723,666;867.5,666;867.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 723 666 L 859.5 666 Q 867.5 666 867.5 658 L 867.5 540" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:21">
           <path data-graph-role="automatic-crossover-underlay" d="M 551 680 L 313 680 Q 305 680 305 688 L 305 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis" data-composition-points="551,680;305,680;305,970" data-composition-crossover="halo" data-composition-independent="true" d="M 551 680 L 313 680 Q 305 680 305 688 L 305 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:22">
+          <path data-graph-role="automatic-crossover-underlay" d="M 951.5 540 L 951.5 688 Q 951.5 696 959.5 696 L 1025 696" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private" data-composition-points="951.5,540;951.5,696;1025,696" data-composition-crossover="halo" data-composition-independent="true" d="M 951.5 540 L 951.5 688 Q 951.5 696 959.5 696 L 1025 696" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
@@ -1474,6 +1495,19 @@ opened. The complete license is preserved in
         <text x="763" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">SMTP · QQ 邮箱 :465</text>
         </g>
 
+        <g id="node-private_store" data-node-id="private_store" data-node-label="认证材料私有存储" tabindex="0" role="button" aria-label="聚焦认证材料私有存储，private_data · 管理员鉴权, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="private_data · 管理员鉴权" data-node-tag="非公开" data-node-context="架构组件">
+          <title>认证材料私有存储 · private_data · 管理员鉴权 · 架构组件 · 非公开</title>
+          <rect x="1025" y="680" width="166" height="72" rx="8" class="c-mask"/>
+          <rect x="1025" y="680" width="166" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-15;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1031 686) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" x="1108" y="714" class="t-primary" font-size="12.2" font-weight="600" text-anchor="middle">认证材料私有存储</text>
+        <text x="1108" y="730" class="t-muted" font-size="10.5" text-anchor="middle">private_data · 管理员鉴权</text>
+        <text x="1108" y="744" class="t-database" font-size="7" text-anchor="middle">非公开</text>
+        </g>
+
         <!-- Connection labels -->
         <g data-edge-from="users" data-edge-to="nginx" data-edge-label="HTTPS 请求" data-edge-key="0" data-edge-id="users-nginx">
           <rect x="690.95" y="135" width="58" height="14" rx="3" class="c-mask"/>
@@ -1504,12 +1538,12 @@ opened. The complete license is preserved in
           <text x="506.75" y="222" class="t-edge-default" font-size="9.2" font-weight="500" text-anchor="middle">反向代理 /api</text>
         </g>
         <g data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud">
-          <rect x="584.2" y="587" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="618" y="597" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">调用业务逻辑</text>
+          <rect x="594.2" y="582" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="628" y="592" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">调用业务逻辑</text>
         </g>
         <g data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws">
-          <rect x="465.9" y="554.5" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="504.5" y="564.5" class="t-edge-default" font-size="8.9" font-weight="500" text-anchor="middle">挂载 WebSocket</text>
+          <rect x="465.9" y="552" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="504.5" y="562" class="t-edge-default" font-size="8.9" font-weight="500" text-anchor="middle">挂载 WebSocket</text>
         </g>
         <g data-edge-from="backend" data-edge-to="security" data-edge-label="JWT · 设备校验" data-edge-key="9" data-edge-id="backend-security">
           <rect x="182.4" y="430" width="77.2" height="14" rx="3" class="c-mask"/>
@@ -1524,8 +1558,8 @@ opened. The complete license is preserved in
           <text x="735.5" y="448" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">商品发布城市</text>
         </g>
         <g data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip">
-          <rect x="969" y="564.9767441860452" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="1010" y="574.9767441860452" class="t-edge-default" font-size="9.3" font-weight="500" text-anchor="middle">用户/设备归属地</text>
+          <rect x="1022" y="578" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="1063" y="588" class="t-edge-default" font-size="9.3" font-weight="500" text-anchor="middle">用户/设备归属地</text>
         </g>
         <g data-edge-from="ip_region" data-edge-to="redis" data-edge-label="缓存归属地" data-edge-key="13" data-edge-id="ip-redis">
           <rect x="1192" y="768" width="58" height="14" rx="3" class="c-mask"/>
@@ -1536,32 +1570,36 @@ opened. The complete license is preserved in
           <text x="768" y="500" class="t-edge-default" font-size="9.5" font-weight="500" text-anchor="middle">读写会话/消息</text>
         </g>
         <g data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql">
-          <rect x="971.55" y="986" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="995.75" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">SQL 读写</text>
+          <rect x="975.05" y="986" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="999.25" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">SQL 读写</text>
         </g>
         <g data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis">
-          <rect x="577.15" y="735" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="603.75" y="745" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">缓存 · 锁</text>
+          <rect x="573.65" y="893" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="600.25" y="903" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">缓存 · 锁</text>
         </g>
         <g data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis">
           <rect x="217.39999999999998" y="751" width="67.6" height="14" rx="3" class="c-mask"/>
           <text x="251.2" y="761" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">限流 · UV/PV</text>
         </g>
         <g data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images">
-          <rect x="699.8" y="932" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="724" y="942" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">写入图片</text>
+          <rect x="696.3" y="932" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="720.5" y="942" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">写入图片</text>
         </g>
         <g data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp">
-          <rect x="840.35" y="986" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="871.75" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">验证码/通知</text>
+          <rect x="836.85" y="986" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="868.25" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">验证码/通知</text>
         </g>
         <g data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud">
-          <rect x="774.55" y="646" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="798.75" y="656" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">定时处理</text>
+          <rect x="771.05" y="646" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="795.25" y="656" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">定时处理</text>
         </g>
         <g data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis">
           <rect x="401.4" y="690" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
           <text x="428" y="700" class="t-edge-default" font-size="9.8" font-weight="500" text-anchor="middle">清理/计数</text>
+        </g>
+        <g data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private">
+          <rect x="964.05" y="676" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="988.25" y="686" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">认证材料</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->

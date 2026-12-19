@@ -35,6 +35,7 @@ const seller = ref({
   campus: '—',
   score: 100,
   ipProvince: '未知',
+  isVerified: false,
   avatar: '',
 })
 
@@ -155,6 +156,11 @@ async function loadSeller() {
           userStore.currentUser.ipProvince ||
           userStore.currentUser.ip_province ||
           '未知',
+
+        isVerified: Boolean(
+          userStore.currentUser.isVerified ??
+          userStore.currentUser.is_verified
+        ),
       }
     }
 
@@ -410,6 +416,8 @@ watch(
           信用分 {{ seller.score }}
           ·
           IP属地：{{ seller.ipProvince || '未知' }}
+          ·
+          认证：{{ seller.isVerified ? '已认证' : '未认证' }}
         </p>
 
       </div>

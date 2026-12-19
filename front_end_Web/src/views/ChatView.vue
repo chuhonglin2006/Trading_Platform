@@ -96,6 +96,22 @@
               {{ message.content }}
             </div>
 
+            <!-- 消息含个人联系方式或站外引流内容时，后端已替换为 * 号，这里给出明确提示 -->
+            <div
+              v-if="message.is_masked"
+              class="moderation-notice"
+              role="note"
+            >
+              <span
+                class="moderation-notice-icon"
+                aria-hidden="true"
+              >!</span>
+              <span class="moderation-notice-text">
+                <strong>{{ isMyMessage(message) ? '发送提示' : '安全提示' }}：</strong>
+                {{ getMaskNotice(message) }}
+              </span>
+            </div>
+
             <!-- 自己消息的已读状态 -->
             <div
               v-if="isMyMessage(message)"
@@ -326,6 +342,49 @@ function isMyMessage(message) {
   }
 
   return Number(message.sender_id) === currentUserId.value
+}
+
+/*
+|--------------------------------------------------------------------------
+| 敏感内容屏蔽提示
+|--------------------------------------------------------------------------
+|
+| 后端返回 is_masked / mask_category：
+|   contact      个人联系方式（QQ、微信、手机号、邮箱、二维码等）
+|   off_platform 诱导脱离平台（私下转账、站外链接、加群等）
+|   mixed        同时命中
+|
+*/
+
+function getMaskNotice(message) {
+  if (!message || !message.is_masked) {
+    return ''
+  }
+
+  const category = message.mask_category
+  const mine = isMyMessage(message)
+
+  if (mine) {
+    if (category === 'contact') {
+      return '你的消息包含个人联系方式，已自动屏蔽为 * 号，请通过平台沟通和交易。'
+    }
+
+    if (category === 'off_platform') {
+      return '你的消息疑似诱导离开平台，已自动屏蔽为 * 号，请通过平台沟通和交易。'
+    }
+
+    return '你的消息包含个人联系方式或诱导离开平台的内容，已自动屏蔽为 * 号。'
+  }
+
+  if (category === 'contact') {
+    return '对方消息包含个人联系方式，已自动屏蔽为 * 号。请通过平台沟通和交易，谨防诈骗。'
+  }
+
+  if (category === 'off_platform') {
+    return '对方消息疑似诱导离开平台，已自动屏蔽为 * 号。请勿在平台外转账或交易。'
+  }
+
+  return '对方消息包含个人联系方式或诱导离开平台的内容，已自动屏蔽为 * 号。请通过平台沟通和交易，谨防诈骗。'
 }
 
 /*
@@ -617,11 +676,13 @@ function handleSocketMessage(data) {
     /*
      * 如果是自己发送的消息，
      * 清除发送中的状态
+     *
+     * 注意不能再用 content 比较：命中了敏感内容检测的消息，
+     * 服务器会把 content 替换成 * 号，原内容不会再广播回来。
      */
     if (
       pendingSend.value &&
-      Number(message.sender_id) === currentUserId.value &&
-      message.content === pendingSend.value.content
+      Number(message.sender_id) === currentUserId.value
     ) {
       resetPendingSend()
     }
@@ -1797,6 +1858,71 @@ onUnmounted(() => {
 
 /*
 |--------------------------------------------------------------------------
+| Moderation notice
+|--------------------------------------------------------------------------
+*/
+
+.moderation-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+
+  border-radius: 10px;
+  background: var(--warn-soft);
+  color: var(--warn);
+
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.message-wrapper.mine .moderation-notice {
+  margin-left: auto;
+  background: var(--danger-soft);
+  color: var(--danger-deep);
+}
+
+.moderation-notice-icon {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+
+  border-radius: 50%;
+  background: var(--warn);
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.message-wrapper.mine .moderation-notice-icon {
+  background: var(--danger);
+}
+
+.moderation-notice-text {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.moderation-notice-text strong {
+  font-weight: 600;
+}
+
+/*
+|--------------------------------------------------------------------------
 | Read status
 |--------------------------------------------------------------------------
 */
@@ -2001,6 +2127,11 @@ onUnmounted(() => {
   .message-bubble {
     padding: 9px 11px;
     font-size: 14px;
+  }
+
+  .moderation-notice {
+    padding: 7px 8px;
+    font-size: 11px;
   }
 
   .input-area {

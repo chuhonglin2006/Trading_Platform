@@ -1,4 +1,54 @@
-// 浏览器设备指纹：采集环境特征后做 SHA-256，只上传哈希，不上传原始信息
+// 浏览器设备标识：
+// 1. 优先用 localStorage 里的随机设备 ID 生成哈希。同一个浏览器配置下它不会
+//    因为浏览器升级、GPU/音频环境变化、页面缩放等改变，避免同一台设备反复被
+//    当成“新设备”；
+// 2. 如果 localStorage 不可用（部分隐私模式），再退回采集环境特征做哈希。
+// 只上传哈希，不上传原始设备 ID 或原始环境信息。
+
+const DEVICE_ID_STORAGE_KEY = 'cm_device_id_v1'
+const DEVICE_ID_PATTERN = /^[0-9a-f]{32}$/
+const DEVICE_ID_HASH_PREFIX = 'device-id-v1:'
+
+function readStoredDeviceId() {
+  try {
+    const value = window.localStorage.getItem(DEVICE_ID_STORAGE_KEY) || ''
+    return DEVICE_ID_PATTERN.test(value) ? value : ''
+  } catch {
+    return ''
+  }
+}
+
+function createDeviceId() {
+  try {
+    if (window.crypto?.getRandomValues) {
+      const bytes = new Uint8Array(16)
+      window.crypto.getRandomValues(bytes)
+      return Array.from(bytes)
+        .map((byte) => byte.toString(16).padStart(2, '0'))
+        .join('')
+    }
+  } catch {
+    // 继续走下面的兜底随机串
+  }
+  return `${Date.now().toString(16).padStart(12, '0')}${Math.random()
+    .toString(16)
+    .slice(2)
+    .padEnd(20, '0')}`.slice(0, 32)
+}
+
+function getOrCreateDeviceId() {
+  const existing = readStoredDeviceId()
+  if (existing) return existing
+  const generated = createDeviceId()
+  try {
+    window.localStorage.setItem(DEVICE_ID_STORAGE_KEY, generated)
+    // 两个标签页同时首次打开时可能各自生成一次，以存储里的最终值为准。
+    return readStoredDeviceId() || generated
+  } catch {
+    // localStorage 完全不可用时返回空串，改走环境指纹。
+    return ''
+  }
+}
 
 function canvasFingerprint() {
   try {
@@ -88,6 +138,12 @@ let fingerprintPromise = null
 export function getDeviceFingerprint() {
   if (!fingerprintPromise) {
     fingerprintPromise = (async () => {
+      const deviceId = getOrCreateDeviceId()
+      if (deviceId) {
+        return hashText(DEVICE_ID_HASH_PREFIX + deviceId)
+      }
+
+      // 兜底：与旧版完全相同的环境指纹，localStorage 不可用时尽量保持兼容。
       const nav = navigator
       const parts = [
         nav.userAgent || '',
