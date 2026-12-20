@@ -11,6 +11,7 @@ from sqlalchemy.orm import aliased
 
 from admin.modles_a.admins import Admin
 from crud.users import invalidate_user
+from crud.produces import refresh_seller_rank_and_invalidate
 from database.mysql_config import async_session_maker
 from modles.student_verifications import StudentVerification
 from modles.user import User
@@ -244,6 +245,8 @@ async def review_student_verification(
 
     # 事务提交成功后再做缓存失效，避免审核失败却提前清了缓存
     await invalidate_user(redis, user_id)
+    if approved:
+        await refresh_seller_rank_and_invalidate(redis, user_id)
     logger.info(
         "管理员审核本校学生认证 verification_id=%s admin_id=%s status=%s",
         verification_id,

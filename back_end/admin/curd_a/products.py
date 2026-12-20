@@ -13,6 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
 from tools.logger import get_logger
+from tools.product_rank import apply_product_rank_score
 from tools.product_state import status_after_approval
 from tools.uload_image_to_server import normalize_image_url
 
@@ -242,6 +243,9 @@ reason: str | None = None) -> dict[str, Any]:
                 product.status = status_after_approval(
                     product.status, (active_orders or 0) > 0
                 )
+
+            if review_status == "approved":
+                await apply_product_rank_score(session, product)
 
             await session.commit()
             await invalidate_product(redis, product_id, product.seller_id)

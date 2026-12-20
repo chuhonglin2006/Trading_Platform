@@ -8,11 +8,8 @@ Redis 不可用时拒绝登录
 """
 
 import hashlib
-
 from fastapi import HTTPException, status
-
 from tools.logger import get_logger
-
 logger = get_logger(__name__, "redis")
 
 WINDOW_SECONDS = 15 * 60

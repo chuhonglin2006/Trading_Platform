@@ -123,6 +123,7 @@ create table hkz_market.products
     description      text                                                           null,
     status           enum ('on_sale', 'off_sale', 'sold') default 'on_sale'         not null,
     view_count       int unsigned                         default '0'               not null,
+    rank_score       decimal(10, 4)                        default 0.0000            not null comment '综合排序分：认证加成 + 信用分加成 + 新鲜度分',
     campus           varchar(50)                                                    null,
     publish_province varchar(50)                                                    null,
     created_at       datetime                             default CURRENT_TIMESTAMP not null,
@@ -287,6 +288,9 @@ create index idx_status
 
 create index ix_products_list
     on hkz_market.products (status, review_status, created_at, id);
+
+create index ix_products_ranked_list
+    on hkz_market.products (status, review_status, rank_score, id);
 
 create index ix_products_seller_created
     on hkz_market.products (seller_id, created_at);

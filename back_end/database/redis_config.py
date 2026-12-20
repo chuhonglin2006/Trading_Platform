@@ -14,7 +14,6 @@ key_env_path = Path(__file__).resolve().parent.parent / "keys.env"
 load_dotenv(key_env_path)
 REDIS_HOST = os.getenv("REDIS_HOST", "127.0.0.1")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
-# Redis 6+ 的 ACL 如果不用默认用户，需要在 keys.env 里额外配置 REDIS_USERNAME
 REDIS_USERNAME = os.getenv("REDIS_USERNAME") or None
 REDIS_PASSWORD = os.getenv("REDIS_PASSWORD") or None
 REDIS_MAX_CONNECTIONS = int(os.getenv("REDIS_MAX_CONNECTIONS", 50))

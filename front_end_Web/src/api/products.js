@@ -13,6 +13,14 @@ export const productsApi = {
     })
   },
 
+  recommendations() {
+    return request.get('/products/recommendations')
+  },
+
+  clearSearchHistory() {
+    return request.delete('/search/history')
+  },
+
   detail(productId) {
     return request.get(
       `/products/${encodeURIComponent(productId)}`

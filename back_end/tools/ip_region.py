@@ -2,7 +2,6 @@
 
 import ipaddress
 import json
-
 from database.mysql_config import async_engine, async_session_maker
 from sqlalchemy import or_, select, text
 from sqlalchemy.orm import joinedload

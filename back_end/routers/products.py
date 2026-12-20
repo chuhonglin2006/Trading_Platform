@@ -3,6 +3,7 @@ from decimal import Decimal
 from typing import Any
 
 from crud.produces import (
+    SEARCH_KEYWORD_MAX_LEN,
     change_my_product,
     delete_my_product,
     favorite_produce,
@@ -18,15 +19,20 @@ from crud.produces import (
     search_product_from_cache,
     unfavorite_produce,
 )
+from crud.recommendations import get_recommendations
 from crud.campuses import get_public_campuses
 from crud.users import get_optional_user_info, get_user_info
 from database.redis_config import get_redis
-from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from modles.user import User
 from schemas.products import ProductUpdate
 from tools.client_ip import get_client_ip
 from tools.ip_region import get_ip_city
 from tools.limit import ip_rate_limit
+from tools.search_history import (
+    clear_search_history as clear_user_search_history,
+    record_search_keyword,
+)
 
 products = APIRouter()
 
@@ -40,9 +46,22 @@ page_size: int = Query(20, ge=1, le=100),redis=Depends(get_redis)) -> Any | None
 
 """搜索商品接口"""
 @products.get("/api/products/search")
-async def search_products(request:Request,product_name:str = Query(...),
+async def search_products(request:Request,background_tasks: BackgroundTasks,product_name:str = Query(...),
 viewer:User | None = Depends(get_optional_user_info),
 redis = Depends(get_redis)) -> dict[str, int | str | list[Any]] | None | Any:
+    # 记录逻辑必须放在搜索缓存命中判断之前；写 Redis 失败不影响搜索本身
+    stripped_keyword = product_name.strip()
+    if (
+        viewer is not None
+        and stripped_keyword
+        and len(stripped_keyword) <= SEARCH_KEYWORD_MAX_LEN
+    ):
+        background_tasks.add_task(
+            record_search_keyword,
+            redis,
+            viewer["id"],
+            product_name,
+        )
     ip = get_client_ip(request)
     who = f"u:{viewer["id"]}" if viewer else f"ip{ip}"
     result = await search_product_from_cache(redis,product_name,who)
@@ -58,6 +77,25 @@ async def produces_categories(redis=Depends(get_redis)) -> dict[str, Any]:
 @products.get("/api/products/campuses",dependencies=[Depends(ip_rate_limit("products_campuses", 120, 60))])
 async def get_campuses(redis=Depends(get_redis)) -> dict[str, Any]:
     return await get_public_campuses(redis)
+
+"""猜你喜欢推荐接口（必须放在 /api/products/{product_id} 之前）"""
+@products.get("/api/products/recommendations",dependencies=[Depends(ip_rate_limit("products_recommend", 120, 60))])
+async def get_product_recommendations(
+viewer:User | None = Depends(get_optional_user_info),
+redis = Depends(get_redis)) -> dict[str, Any]:
+    if viewer is None:
+        return {"code": 200, "message": "获取推荐成功", "data": []}
+    return await get_recommendations(redis, viewer["id"])
+
+"""清除当前用户的搜索记录（同时使推荐缓存失效）"""
+@products.delete("/api/search/history")
+async def clear_search_history_api(
+current_user: User = Depends(get_user_info),
+redis = Depends(get_redis)) -> dict[str, Any]:
+    cleared = await clear_user_search_history(redis, current_user["id"])
+    if not cleared:
+        raise HTTPException(status_code=500, detail="清除搜索记录失败，请稍后重试")
+    return {"code": 200, "message": "搜索记录已清除"}
 
 """获取商品详细信息接口"""
 @products.get("/api/products/{product_id}",dependencies=[Depends(ip_rate_limit("products_detail", 120, 60))])
@@ -197,7 +235,6 @@ redis = Depends(get_redis)) -> dict[str,Any]:
         product_id=product_id
     )
     return result
-
 
 
 

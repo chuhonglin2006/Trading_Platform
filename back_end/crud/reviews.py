@@ -3,6 +3,7 @@ from decimal import Decimal
 from typing import Any
 
 from crud.users import invalidate_user
+from crud.produces import refresh_seller_rank_and_invalidate
 from database.mysql_config import async_session_maker
 from fastapi import HTTPException, status
 from modles.order import Order
@@ -145,6 +146,7 @@ async def create_review(
 
     # 事务提交之后再清用户缓存（信用分变了）
     await invalidate_user(redis, seller_id)
+    await refresh_seller_rank_and_invalidate(redis, seller_id)
     logger.info(
         "买家评价卖家 order_id=%s buyer_id=%s seller_id=%s rating=%s credit_change=%s",
         order_id, user_id, seller_id, rating, data["credit_change"]

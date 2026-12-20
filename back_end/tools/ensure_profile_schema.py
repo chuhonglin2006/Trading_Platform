@@ -1,4 +1,4 @@
-"""启动时补齐个人资料与校区功能所需的表结构（只做加法，幂等）。"""
+"""启动时补齐个人资料与校区功能所需的表结构。"""
 
 from database.mysql_config import async_engine
 from sqlalchemy import text

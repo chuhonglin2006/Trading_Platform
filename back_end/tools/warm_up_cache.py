@@ -145,7 +145,7 @@ def list_cache_key(
     version: str | int = "0"
 ) -> str:
     """ warming_up_products_list函数的工具函数 """
-    return f"product:list:v{version}:{page}:{page_size}"
+    return f"product:list:rank:v{version}:{page}:{page_size}"
 
 async def warming_up_products_list(redis,page_size:int) -> None:
     """ 预热首页前1~5页列表 """
@@ -201,7 +201,6 @@ async def warming_redis_main(redis) -> None:
     await warming_up_products(redis)
     # 预热首页前1~5页列表
     await warming_up_products_list(redis,page_size=20)
-
 
 
 

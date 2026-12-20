@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Any
 
 from crud.users import invalidate_user
+from crud.produces import refresh_seller_rank_and_invalidate
 from database.mysql_config import async_session_maker
 from fastapi import HTTPException, status
 from modles.products import Product
@@ -298,6 +299,8 @@ async def handle_report(
             await session.commit()
             await session.refresh(report)
             await invalidate_user(redis, reported_user_id)
+            if handle_type == "deduct_score":
+                await refresh_seller_rank_and_invalidate(redis, reported_user_id)
             logger.info(
                 "举报处理完成 report_id=%s handle_type=%s reported_user_id=%s",
                 report.id,
@@ -383,4 +386,3 @@ async def reject_report(
                 "handle_note": report.handle_note
             }
         }
-

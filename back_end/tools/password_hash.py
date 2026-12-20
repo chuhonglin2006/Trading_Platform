@@ -33,13 +33,13 @@ def check_password(password:str,hash_password:str) -> bool:
 _hash_semaphore = asyncio.Semaphore(4)
 
 async def password_hash_async(password: str) -> str:
-    """密码加密（异步版本，在 async 函数里请用这个）"""
+    """密码加密"""
     async with _hash_semaphore:
         return await asyncio.to_thread(password_hash, password)
 
 
 async def check_password_async(password: str, hash_password: str) -> bool:
-    """密码对比（异步版本，在 async 函数里请用这个）"""
+    """密码对比"""
     async with _hash_semaphore:
         return await asyncio.to_thread(check_password, password, hash_password)
 

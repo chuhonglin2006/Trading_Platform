@@ -36,6 +36,7 @@ from tools.product_cache_version import (
     bump_product_cache_version,
     get_product_cache_version,
 )
+from tools.product_rank import calculate_rank_score, refresh_seller_product_ranks
 from tools.product_serializer import build_product_detail
 from tools.product_state import status_after_resubmit
 from tools.review_product import validate_product
@@ -100,7 +101,7 @@ async def get_products_list_from_mysql(page: int, page_size: int) -> dict[str, A
             joinedload(Product.category),
             joinedload(Product.seller),
             joinedload(Product.images)
-        ).order_by(Product.created_at.desc(),Product.id.desc()).offset(
+        ).order_by(Product.rank_score.desc(), Product.id.desc()).offset(
             (page - 1) * page_size).limit(page_size)
 
         products = (await session.execute(stmt)).unique().scalars().all()
@@ -458,16 +459,19 @@ description: str,category_id: int,campus: str,publish_province: str,images: list
             # 发布数量上限校验放在 Redis 发布锁内，并直接查 MySQL：
             # 1. 不读用户缓存，认证状态变化后不会用到旧值；
             # 2. 同时锁用户行，即使 Redis 锁异常放行，同用户的并发发布也会在数据库层串行。
-            locked_user_id = await session.scalar(
-                select(User.id)
-                .where(User.id == user_id)
-                .with_for_update()
-            )
-            if locked_user_id is None:
+            locked_user = (
+                await session.execute(
+                    select(User.id, User.credit_score)
+                    .where(User.id == user_id)
+                    .with_for_update()
+                )
+            ).one_or_none()
+            if locked_user is None:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
                     detail="用户不存在"
                 )
+            credit_score = locked_user.credit_score
             approved_verification = await session.scalar(
                 select(StudentVerification.id)
                 .where(
@@ -511,6 +515,7 @@ description: str,category_id: int,campus: str,publish_province: str,images: list
                     "message": "商品信息不符合要求",
                     "data": {"reason": review_reason},
                 }
+            now = datetime.datetime.now()
             product = Product(
                 seller_id=user_id, name=produce_name, price=price,
                 original_price=original_price, description=description,
@@ -518,6 +523,10 @@ description: str,category_id: int,campus: str,publish_province: str,images: list
                 publish_province=publish_province,
                 review_status="pending", review_reason=None,
                 reviewed_at=None, status="on_sale", view_count=0,
+                created_at=now,
+                rank_score=Decimal(str(calculate_rank_score(
+                    is_verified, credit_score, now, now
+                ))),
             )
             session.add(product)
             await session.flush()
@@ -654,7 +663,7 @@ async def search_product_from_mysql(product_name: str) -> dict[str, Any]:
                 Product.status == "on_sale",
                 Product.review_status == "approved"
             )
-            .order_by(Product.created_at.desc()).limit(50)
+            .order_by(Product.rank_score.desc(), Product.id.desc()).limit(50)
         )
 
         products_class = await session.execute(stmt)
@@ -727,7 +736,7 @@ async def search_product_from_cache(redis,product_name: str,who:str) -> dict[str
 
     digest = hashlib.md5(keyword.encode("utf-8")).hexdigest()
     version = await get_product_cache_version(redis)
-    key = f"product:search:v{version}:{digest}"
+    key = f"product:search:rank:v{version}:{digest}"
 
     # 本地缓存
     data = search_local_cache.get(key)
@@ -1663,6 +1672,32 @@ async def delete_my_product(redis,user_id: int,product_id: int) -> dict[str, Any
 
 
 
+""" 商品排序缓存失效 """
+async def invalidate_ranked_product_caches(redis) -> None:
+    """ 卖家认证/信用分变化或新鲜度刷新后，让列表与搜索缓存立即失效 """
+    list_local_cache.clear()
+    search_local_cache.clear()
+    await bump_product_cache_version(redis)
+
+
+async def refresh_seller_rank_and_invalidate(redis, seller_id: int) -> None:
+    """
+    卖家认证状态 / 信用分变化后重算其商品排序分，并失效排名缓存。
+    失败只记录日志，不影响调用方的主业务结果。
+    """
+    try:
+        updated = await refresh_seller_product_ranks(seller_id)
+        app_logger.info(
+            "卖家商品排序分刷新完成 seller_id=%s updated=%s",
+            seller_id,
+            updated,
+        )
+    except Exception:
+        app_logger.exception("卖家商品排序分刷新失败 seller_id=%s", seller_id)
+    finally:
+        await invalidate_ranked_product_caches(redis)
+
+
 """ 修改商品 """
 async def invalidate_product(redis, product_id: int, seller_id: int | None = None) -> None:
     """ 商品状态或内容变化后调用 """
@@ -1914,8 +1949,6 @@ async def mark_as_sold(redis,user_id: int,product_id: int) -> dict[str, Any]:
     )
 
     return response
-
-
 
 
 

@@ -130,6 +130,15 @@ export const useMarketStore = defineStore('market', () => {
   const activeCategory = ref('all')
 
   // =========================
+  // 猜你喜欢（搜索推荐）
+  // =========================
+
+  const recommendations = ref([])
+  const recommendationsLoading = ref(false)
+  const clearingSearchHistory = ref(false)
+  let recommendationSeq = 0
+
+  // =========================
   // 卖家缓存
   // =========================
 
@@ -198,6 +207,8 @@ export const useMarketStore = defineStore('market', () => {
     myProductsTotal.value = 0
     myProductsPage.value = 1
     myProductsLoadingMore.value = false
+    clearRecommendations()
+    clearingSearchHistory.value = false
     // 只清业务数据缓存，不动令牌（换账号时新账号的令牌刚写入）
     clearUserData()
   }
@@ -466,6 +477,57 @@ export const useMarketStore = defineStore('market', () => {
     page.value = Number(result?.page ?? result?.data?.page ?? 1)
 
     return result
+  }
+
+  // =========================
+  // 猜你喜欢 / 搜索记录
+  // =========================
+
+  function clearRecommendations() {
+    // 让仍在途的旧推荐请求失效，避免退出登录后旧结果回填。
+    recommendationSeq += 1
+    recommendations.value = []
+    recommendationsLoading.value = false
+  }
+
+  async function fetchRecommendations() {
+    if (!userStore.currentUser) {
+      clearRecommendations()
+      return []
+    }
+
+    const seq = ++recommendationSeq
+    recommendationsLoading.value = true
+
+    try {
+      const result = await productsApi.recommendations()
+
+      // 已有更新请求或用户已退出时，忽略这个过期结果。
+      if (seq !== recommendationSeq) return recommendations.value
+
+      assertSuccess(result, '获取推荐商品失败')
+      recommendations.value = normalizeList(result).map(convertProduct)
+      return recommendations.value
+    } finally {
+      if (seq === recommendationSeq) {
+        recommendationsLoading.value = false
+      }
+    }
+  }
+
+  async function clearSearchHistory() {
+    if (clearingSearchHistory.value) return null
+
+    clearingSearchHistory.value = true
+    try {
+      const result = await productsApi.clearSearchHistory()
+      assertSuccess(result, '清除搜索记录失败')
+      // 后端已清除搜索记录与推荐缓存，前端同步隐藏推荐区块。
+      clearRecommendations()
+      return result
+    } finally {
+      clearingSearchHistory.value = false
+    }
   }
 
   // =========================
@@ -1434,6 +1496,13 @@ export const useMarketStore = defineStore('market', () => {
 
     searchText,
     activeCategory,
+
+    recommendations,
+    recommendationsLoading,
+    clearingSearchHistory,
+    fetchRecommendations,
+    clearRecommendations,
+    clearSearchHistory,
 
     categories,
     fetchCategories,

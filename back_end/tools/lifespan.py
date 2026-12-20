@@ -20,6 +20,7 @@ from tools.ip_region import (
 from tools.logger import get_logger
 from tools.review_schema import ensure_review_schema
 from tools.order_auto_receive_loop import order_auto_receive_loop
+from tools.product_rank_refresh_loop import product_rank_refresh_loop
 from tools.system_monitor import system_monitor_loop
 from tools.warm_up_cache import warming_blooms_main, warming_redis_main
 
@@ -37,6 +38,7 @@ async def lifespan(app: FastAPI):
     app.state.redis = await redis_content()
 
     order_task = None
+    rank_task = None
     warm_task = None
     view_task = None
     region_task = None
@@ -76,6 +78,11 @@ async def lifespan(app: FastAPI):
         order_task = asyncio.create_task(order_auto_receive_loop(app.state.redis))
         app_logger.info("订单自动处理后台任务已启动")
 
+        rank_task = asyncio.create_task(
+            product_rank_refresh_loop(app.state.redis)
+        )
+        app_logger.info("商品排序分新鲜度刷新后台任务已启动")
+
         view_task = asyncio.create_task(
             view_count_flush_loop(app.state.redis)
         )
@@ -105,7 +112,10 @@ async def lifespan(app: FastAPI):
 
         tasks = [
             task
-            for task in (order_task, warm_task, view_task, region_task, disk_task, system_task)
+            for task in (
+                order_task, rank_task, warm_task, view_task,
+                region_task, disk_task, system_task,
+            )
             if task is not None
         ]
         for task in tasks:

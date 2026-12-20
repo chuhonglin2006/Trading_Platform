@@ -28,6 +28,7 @@ class Product(Base):
     __table_args__ = (
         Index("ix_products_list", "status", "review_status", "created_at", "id"),
         Index("ix_products_seller_created", "seller_id", "created_at"),
+        Index("ix_products_ranked_list", "status", "review_status", "rank_score", "id"),
     )
 
 
@@ -81,6 +82,13 @@ class Product(Base):
         Integer(),
         nullable=False,
         default=0
+    )
+
+    rank_score: Mapped[Decimal] = mapped_column(
+        Numeric(10, 4),
+        nullable=False,
+        default=Decimal("0.0000"),
+        server_default="0.0000"
     )
 
     campus: Mapped[str | None] = mapped_column(

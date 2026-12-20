@@ -1,5 +1,5 @@
 """获取客户端 IP 的唯一入口
-真实 IP 的还原由 uvicorn 的 proxy-headers 机制完成（：
+真实 IP 的还原由 uvicorn 的 proxy-headers 机制完成
 只有当连接直接来自受信任的反向代理 Nginx 时，uvicorn 才会读取 X-Forwarded-For
 并改写 request.client；来自其他地址的请求即使带了转发头，也会被忽略，无法伪造。
 所以这里不再自己读取任何请求头，只读取 request.client.host 并做格式规范化。
@@ -8,7 +8,6 @@
 """
 
 import ipaddress
-
 from fastapi import Request
 
 

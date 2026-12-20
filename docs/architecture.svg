@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1290 1134" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" style="--flow-cycle: 7.520s; width: 1290px; height: 1134px; min-width: 0px;" width="1290" height="1134" xmlns="http://www.w3.org/2000/svg" data-theme="light"><style>
+<svg viewBox="0 0 1297 1126" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" style="--flow-cycle: 8.404s; width: 1297px; height: 1126px; min-width: 0px;" width="1297" height="1126" xmlns="http://www.w3.org/2000/svg" data-theme="light"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -432,356 +432,384 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-ripple { 
   0% { r: 2px; opacity: var(--flow-peak, 0.6); }
-  9.973%, 100% { r: 20px; opacity: 0; }
+  8.925%, 100% { r: 20px; opacity: 0; }
 }
 @keyframes archify-relay-comet-0 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.117% { opacity: var(--flow-peak, 0.9); }
-  5.585% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  7.713%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.223% { opacity: var(--flow-peak, 0.9); }
+  6.117% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  8.021%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-0 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  5.585% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  17.553%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  6.117% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  16.826%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-1 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.558% { opacity: var(--flow-peak, 0.9); }
-  7.788% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  9.916%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.402% { opacity: var(--flow-peak, 0.9); }
+  7.012% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  8.915%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-1 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  7.788% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  19.756%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  7.012% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  17.721%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-2 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.117% { opacity: var(--flow-peak, 0.9); }
-  5.585% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  7.713%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1% { opacity: var(--flow-peak, 0.9); }
+  4.998% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.902%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-2 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  5.585% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  17.553%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.998% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  15.707%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-3 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  8.263% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  10.391%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.058% { opacity: var(--flow-peak, 0.9); }
+  5.29% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  7.194%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-3 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  8.263% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  20.231%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  5.29% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  16%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-4 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  16.637% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.541%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-4 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  16.637% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  27.347%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-5 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-5 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-6 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-6 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-7 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.806% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.71%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-7 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.806% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.515%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-8 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  9.545% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  11.672%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  7.946% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  9.85%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-8 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  9.545% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  21.513%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  7.946% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  18.655%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-9 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  11.634% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  13.762%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1% { opacity: var(--flow-peak, 0.9); }
+  4.998% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.902%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-9 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  11.634% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  23.602%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.998% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  15.707%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-10 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  15.886% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.013%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  13.45% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  15.354%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-10 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  15.886% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  27.854%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  13.45% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  24.159%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-11 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-11 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-12 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.117% { opacity: var(--flow-peak, 0.9); }
-  5.585% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  7.713%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1% { opacity: var(--flow-peak, 0.9); }
+  4.998% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.902%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-12 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  5.585% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  17.553%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.998% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  15.707%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-13 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-13 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-14 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.117% { opacity: var(--flow-peak, 0.9); }
-  5.585% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  7.713%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1% { opacity: var(--flow-peak, 0.9); }
+  4.998% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.902%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-14 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  5.585% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  17.553%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.998% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  15.707%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-15 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-15 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-16 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-16 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-17 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-17 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-18 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-18 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-19 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-19 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-20 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  12.704% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  14.831%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1% { opacity: var(--flow-peak, 0.9); }
+  4.998% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.902%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-20 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  12.704% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  24.672%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.998% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  15.707%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-21 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  19.947% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  22.074%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-21 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  19.947% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  31.915%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-22 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.596% { opacity: var(--flow-peak, 0.9); }
-  10.756% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  12.884%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  7.373% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  9.277%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-22 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  10.756% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  22.724%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  7.373% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  18.082%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-23 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  17.849% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  19.753%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-23 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  17.849% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  28.559%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-24 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  1.428% { opacity: var(--flow-peak, 0.9); }
+  11.923% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  13.827%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-24 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  11.923% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  22.632%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-node-0 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   0% { filter: var(--ambient-node-base-filter, none); }
-  1.596%, 5.585% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  15.957% { filter: var(--ambient-node-base-filter, none); }
+  1.428%, 4.998% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  14.279% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-1 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   0% { filter: var(--ambient-node-base-filter, none); }
-  1.596%, 5.585% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  15.957% { filter: var(--ambient-node-base-filter, none); }
+  1.428%, 4.998% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  14.279% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-2 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  5.585% { filter: var(--ambient-node-base-filter, none); }
-  7.181%, 11.17% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  21.543% { filter: var(--ambient-node-base-filter, none); }
+  6.117% { filter: var(--ambient-node-base-filter, none); }
+  7.545%, 11.115% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  20.396% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-3 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  12.5% { filter: var(--ambient-node-base-filter, none); }
-  14.096%, 18.085% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  28.457% { filter: var(--ambient-node-base-filter, none); }
+  12.305% { filter: var(--ambient-node-base-filter, none); }
+  13.733%, 17.302% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  26.584% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-4 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  15.178% { filter: var(--ambient-node-base-filter, none); }
-  16.774%, 20.763% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  31.135% { filter: var(--ambient-node-base-filter, none); }
+  12.597% { filter: var(--ambient-node-base-filter, none); }
+  14.025%, 17.595% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  26.877% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-5 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  26.862% { filter: var(--ambient-node-base-filter, none); }
-  28.457%, 32.447% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  42.819% { filter: var(--ambient-node-base-filter, none); }
+  25.156% { filter: var(--ambient-node-base-filter, none); }
+  26.584%, 30.154% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  39.435% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-6 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  44.651% { filter: var(--ambient-node-base-filter, none); }
-  46.247%, 50.236% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  60.608% { filter: var(--ambient-node-base-filter, none); }
+  40.48% { filter: var(--ambient-node-base-filter, none); }
+  41.907%, 45.477% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  54.759% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-7 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  37.736% { filter: var(--ambient-node-base-filter, none); }
-  39.332%, 43.321% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  53.694% { filter: var(--ambient-node-base-filter, none); }
+  34.292% { filter: var(--ambient-node-base-filter, none); }
+  35.72%, 39.29% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  48.571% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-8 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  39.826% { filter: var(--ambient-node-base-filter, none); }
-  41.422%, 45.411% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  55.783% { filter: var(--ambient-node-base-filter, none); }
+  31.344% { filter: var(--ambient-node-base-filter, none); }
+  32.772%, 36.341% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  45.623% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-9 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  44.077% { filter: var(--ambient-node-base-filter, none); }
-  45.673%, 49.662% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  60.034% { filter: var(--ambient-node-base-filter, none); }
+  39.796% { filter: var(--ambient-node-base-filter, none); }
+  41.224%, 44.794% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  54.075% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-10 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  48.138% { filter: var(--ambient-node-base-filter, none); }
-  49.734%, 53.723% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  64.096% { filter: var(--ambient-node-base-filter, none); }
+  44.195% { filter: var(--ambient-node-base-filter, none); }
+  45.623%, 49.193% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  58.474% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-11 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  48.138% { filter: var(--ambient-node-base-filter, none); }
-  49.734%, 53.723% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  64.096% { filter: var(--ambient-node-base-filter, none); }
+  44.195% { filter: var(--ambient-node-base-filter, none); }
+  45.623%, 49.193% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  58.474% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-12 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  65.928% { filter: var(--ambient-node-base-filter, none); }
-  67.523%, 71.513% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  81.885% { filter: var(--ambient-node-base-filter, none); }
+  59.519% { filter: var(--ambient-node-base-filter, none); }
+  60.947%, 64.516% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  73.798% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-13 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  65.928% { filter: var(--ambient-node-base-filter, none); }
-  67.523%, 71.513% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  81.885% { filter: var(--ambient-node-base-filter, none); }
+  59.519% { filter: var(--ambient-node-base-filter, none); }
+  60.947%, 64.516% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  73.798% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-14 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  65.928% { filter: var(--ambient-node-base-filter, none); }
-  67.523%, 71.513% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  81.885% { filter: var(--ambient-node-base-filter, none); }
+  59.519% { filter: var(--ambient-node-base-filter, none); }
+  60.947%, 64.516% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  73.798% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-15 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  56.737% { filter: var(--ambient-node-base-filter, none); }
-  58.333%, 62.322% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  72.695% { filter: var(--ambient-node-base-filter, none); }
+  49.042% { filter: var(--ambient-node-base-filter, none); }
+  50.47%, 54.04% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  63.322% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-16 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  59.519% { filter: var(--ambient-node-base-filter, none); }
+  60.947%, 64.516% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  73.798% { filter: var(--ambient-node-base-filter, none); }
 }
 svg[data-node-ui] [data-node-id] &gt; rect:not(.c-mask) { stroke-width: 1.25px; }
 :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
@@ -803,7 +831,7 @@ svg[data-node-ui] g[data-edge-from] &gt; rect.c-mask { rx: 7px; stroke: var(--la
 svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] &gt; rect.c-mask, .phase-chip) { rx: 2px; }
 svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] &gt; rect.c-mask, .phase-chip) { rx: 3px; }
 :root, svg { --bg: #f4f5f7; --grid: #e9edf2; --canvas-dot: #e2e7ec; --text: #111827; --text-muted: #5b6474; --text-dim: #9aa3b2; --text-faint: #6b7280; --panel: #ffffff; --panel-border: #e5e7eb; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #64748b; --arrow-emphasis: #059669; --edge-label: #5b6474; --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; --reader-accent: #077f9c; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; }
-</style><rect x="0" y="0" width="1290" height="1134" fill="#f4f5f7"/><metadata id="archify-software-notices">NOTICE
+</style><rect x="0" y="0" width="1297" height="1126" fill="#f4f5f7"/><metadata id="archify-software-notices">NOTICE
 Archify
 Copyright (c) 2026 tt-a1i (Archify)
 Copyright (c) 2025 Cocoon AI
@@ -1170,7 +1198,7 @@ License. It is embedded in the analysis page and runs only when Atlas 3D is
 opened. The complete license is preserved in
 `modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill.</metadata>
         <title id="archify-diagram-title">校园二手交易平台 · 整体架构</title>
-        <desc id="archify-diagram-description">FastAPI + Vue 3 · MySQL + Redis · 本校学生认证 · 内容安全审核</desc>
+        <desc id="archify-diagram-description">FastAPI + Vue 3 · MySQL + Redis · 学生认证 · 排序推荐 · 内容安全</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -1215,425 +1243,453 @@ opened. The complete license is preserved in
         <rect width="100%" height="100%" fill="url(#grid)"/>
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="FastAPI 后端进程 (back_end)" x="18" y="444" width="1209" height="272" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="FastAPI 后端进程 (back_end)" x="48" y="440" width="1209" height="296" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 754.95 108 L 754.95 176" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="users" data-edge-to="nginx" data-edge-label="HTTPS 请求" data-edge-key="0" data-edge-id="users-nginx" data-composition-points="754.95,108;754.95,176" data-composition-crossover="halo" data-composition-independent="true" d="M 754.95 108 L 754.95 176" class="a-emphasis" data-animate="edge" style="--step: 0;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 739 78 L 779.95 78 Q 787.95 78 787.95 86 L 787.95 176" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="users" data-edge-to="nginx" data-edge-label="HTTPS 请求" data-edge-key="0" data-edge-id="users-nginx" data-composition-points="739,78;787.95,78;787.95,176" data-composition-crossover="halo" data-composition-independent="true" d="M 739 78 L 779.95 78 Q 787.95 78 787.95 86 L 787.95 176" class="a-emphasis" data-animate="edge" style="--step: 0;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 929 108 L 929 184 Q 929 192 921 192 L 846 192" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="admins" data-edge-to="nginx" data-edge-label="HTTPS /admin" data-edge-key="1" data-edge-id="admins-nginx" data-composition-points="929,108;929,192;846,192" data-composition-crossover="halo" data-composition-independent="true" d="M 929 108 L 929 184 Q 929 192 921 192 L 846 192" class="a-default" data-animate="edge" style="--step: 1;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 933 138 L 811 138 Q 803 138 803 146 L 803 176" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="admins" data-edge-to="nginx" data-edge-label="HTTPS /admin" data-edge-key="1" data-edge-id="admins-nginx" data-composition-points="933,138;803,138;803,176" data-composition-crossover="halo" data-composition-independent="true" d="M 933 138 L 811 138 Q 803 138 803 146 L 803 176" class="a-default" data-animate="edge" style="--step: 1;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 756 248 L 756 316" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="nginx" data-edge-to="web_spa" data-edge-label="托管 Vue 静态资源" data-edge-key="2" data-edge-id="nginx-web" data-composition-points="756,248;756,316" data-composition-crossover="halo" data-composition-independent="true" d="M 756 248 L 756 316" class="a-default" data-animate="edge" style="--step: 2;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 803 248 L 803 288 Q 803 296 795 296 L 759 296" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="nginx" data-edge-to="web_spa" data-edge-label="托管 Vue 静态资源" data-edge-key="2" data-edge-id="nginx-web" data-composition-points="803,248;803,296;759,296" data-composition-crossover="halo" data-composition-independent="true" d="M 803 248 L 803 288 Q 803 296 795 296 L 759 296" class="a-default" data-animate="edge" style="--step: 2;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 846 232 L 931 232 Q 939 232 939 240 L 939 316" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="nginx" data-edge-to="admin_console" data-edge-label="托管 /admin 页面" data-edge-key="3" data-edge-id="nginx-admin" data-composition-points="846,232;939,232;939,316" data-composition-crossover="halo" data-composition-independent="true" d="M 846 232 L 931 232 Q 939 232 939 240 L 939 316" class="a-default" data-animate="edge" style="--step: 3;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 886 219 L 978.5 219 Q 986.5 219 986.5 227 L 986.5 246" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="nginx" data-edge-to="admin_console" data-edge-label="托管 /admin 页面" data-edge-key="3" data-edge-id="nginx-admin" data-composition-points="886,219;986.5,219;986.5,246" data-composition-crossover="halo" data-composition-independent="true" d="M 886 219 L 978.5 219 Q 986.5 219 986.5 227 L 986.5 246" class="a-default" data-animate="edge" style="--step: 3;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 668 346 L 355.5 346 Q 347.5 346 347.5 354 L 347.5 474" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="web_spa" data-edge-to="backend" data-edge-label="REST /api" data-edge-key="4" data-edge-id="web-api" data-composition-points="668,346;347.5,346;347.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 668 346 L 355.5 346 Q 347.5 346 347.5 354 L 347.5 474" class="a-default" data-animate="edge" style="--step: 4;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 568 296 L 359.5 296 Q 351.5 296 351.5 304 L 351.5 474" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="web_spa" data-edge-to="backend" data-edge-label="REST /api" data-edge-key="4" data-edge-id="web-api" data-composition-points="568,296;351.5,296;351.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 568 296 L 359.5 296 Q 351.5 296 351.5 304 L 351.5 474" class="a-default" data-animate="edge" style="--step: 4;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 996.5 376 L 996.5 417 Q 996.5 425 988.5 425 L 369.5 425 Q 361.5 425 361.5 433 L 361.5 474" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="admin_console" data-edge-to="backend" data-edge-label="REST /api/admin" data-edge-key="5" data-edge-id="admin-api" data-composition-points="996.5,376;996.5,425;361.5,425;361.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 996.5 376 L 996.5 417 Q 996.5 425 988.5 425 L 369.5 425 Q 361.5 425 361.5 433 L 361.5 474" class="a-default" data-animate="edge" style="--step: 5;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 986.5 306 L 986.5 382 Q 986.5 390 978.5 390 L 373.5 390 Q 365.5 390 365.5 398 L 365.5 474" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="admin_console" data-edge-to="backend" data-edge-label="REST /api/admin" data-edge-key="5" data-edge-id="admin-api" data-composition-points="986.5,306;986.5,390;365.5,390;365.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 986.5 306 L 986.5 382 Q 986.5 390 978.5 390 L 373.5 390 Q 365.5 390 365.5 398 L 365.5 474" class="a-default" data-animate="edge" style="--step: 5;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 680 232 L 341.5 232 Q 333.5 232 333.5 240 L 333.5 474" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="nginx" data-edge-to="backend" data-edge-label="反向代理 /api" data-edge-key="6" data-edge-id="nginx-proxy" data-composition-points="680,232;333.5,232;333.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 680 232 L 341.5 232 Q 333.5 232 333.5 240 L 333.5 474" class="a-default" data-animate="edge" style="--step: 6;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 720 226 L 331.5 226 Q 323.5 226 323.5 234 L 323.5 474" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="nginx" data-edge-to="backend" data-edge-label="反向代理 /api" data-edge-key="6" data-edge-id="nginx-proxy" data-composition-points="720,226;323.5,226;323.5,474" data-composition-crossover="halo" data-composition-independent="true" d="M 720 226 L 331.5 226 Q 323.5 226 323.5 234 L 323.5 474" class="a-default" data-animate="edge" style="--step: 6;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 416 546 L 416 594 Q 416 602 424 602 L 832 602 Q 840 602 840 594 L 840 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud" data-composition-points="416,546;416,602;840,602;840,540" data-composition-crossover="halo" data-composition-independent="true" d="M 416 546 L 416 594 Q 416 602 424 602 L 832 602 Q 840 602 840 594 L 840 540" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 420 546 L 420 556 Q 420 564 428 564 L 824 564" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud" data-composition-points="420,546;420,564;824,564" data-composition-crossover="halo" data-composition-independent="true" d="M 420 546 L 420 556 Q 420 564 428 564 L 824 564" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 430 546 L 430 564 Q 430 572 438 572 L 571 572 Q 579 572 579 564 L 579 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws" data-composition-points="430,546;430,572;579,572;579,540" data-composition-crossover="halo" data-composition-independent="true" d="M 430 546 L 430 564 Q 430 572 438 572 L 571 572 Q 579 572 579 564 L 579 540" class="a-default" data-animate="edge" style="--step: 8;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 436 530 L 444 530 Q 452 530 452 522 L 452 522 Q 452 514 460 514 L 613 514" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws" data-composition-points="436,530;452,530;452,514;613,514" data-composition-crossover="halo" data-composition-independent="true" d="M 436 530 L 444 530 Q 452 530 452 522 L 452 522 Q 452 514 460 514 L 613 514" class="a-default" data-animate="edge" style="--step: 8;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 319.5 474 L 319.5 458 Q 319.5 450 311.5 450 L 130.5 450 Q 122.5 450 122.5 458 L 122.5 480" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="security" data-edge-label="JWT · 设备校验" data-edge-key="9" data-edge-id="backend-security" data-composition-points="319.5,474;319.5,450;122.5,450;122.5,480" data-composition-crossover="halo" data-composition-independent="true" d="M 319.5 474 L 319.5 458 Q 319.5 450 311.5 450 L 130.5 450 Q 122.5 450 122.5 458 L 122.5 480" class="a-default" data-animate="edge" style="--step: 9;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 323.5 546 L 323.5 550 Q 323.5 554 319.5 554 L 227 554" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="security" data-edge-label="JWT · 设备校验" data-edge-key="9" data-edge-id="backend-security" data-composition-points="323.5,546;323.5,554;227,554" data-composition-crossover="halo" data-composition-independent="true" d="M 323.5 546 L 323.5 550 Q 323.5 554 319.5 554 L 227 554" class="a-default" data-animate="edge" style="--step: 9;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 333.5 546 L 333.5 658 Q 333.5 666 341.5 666 L 551 666" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="workers" data-edge-label="启动后台任务" data-edge-key="10" data-edge-id="backend-workers" data-composition-points="333.5,546;333.5,666;551,666" data-composition-crossover="halo" data-composition-independent="true" d="M 333.5 546 L 333.5 658 Q 333.5 666 341.5 666 L 551 666" class="a-default" data-animate="edge" style="--step: 10;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 351.5 546 L 351.5 618 Q 351.5 626 359.5 626 L 591 626" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="workers" data-edge-label="启动后台任务" data-edge-key="10" data-edge-id="backend-workers" data-composition-points="351.5,546;351.5,626;591,626" data-composition-crossover="halo" data-composition-independent="true" d="M 351.5 546 L 351.5 618 Q 351.5 626 359.5 626 L 591 626" class="a-default" data-animate="edge" style="--step: 10;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 430 474 L 430 466 Q 430 458 438 458 L 1033 458 Q 1041 458 1041 466 L 1041 480" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="ip_region" data-edge-label="商品发布城市" data-edge-key="11" data-edge-id="backend-ip" data-composition-points="430,474;430,458;1041,458;1041,480" data-composition-crossover="halo" data-composition-independent="true" d="M 430 474 L 430 466 Q 430 458 438 458 L 1033 458 Q 1041 458 1041 466 L 1041 480" class="a-default" data-animate="edge" style="--step: 11;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 420 474 L 420 466 Q 420 458 428 458 L 1133 458 Q 1141 458 1141 466 L 1141 590" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="ip_region" data-edge-label="商品发布城市" data-edge-key="11" data-edge-id="backend-ip" data-composition-points="420,474;420,458;1141,458;1141,590" data-composition-crossover="halo" data-composition-independent="true" d="M 420 474 L 420 466 Q 420 458 428 458 L 1133 458 Q 1141 458 1141 466 L 1141 590" class="a-default" data-animate="edge" style="--step: 11;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 979 540 L 979 552 Q 979 560 987 560 L 1033 560 Q 1041 560 1041 552 L 1041 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip" data-composition-points="979,540;979,560;1041,560;1041,540" data-composition-crossover="halo" data-composition-independent="true" d="M 979 540 L 979 552 Q 979 560 987 560 L 1033 560 Q 1041 560 1041 552 L 1041 540" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 995 564 L 1063 564 Q 1071 564 1071 572 L 1071 590" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip" data-composition-points="995,564;1071,564;1071,590" data-composition-crossover="halo" data-composition-independent="true" d="M 995 564 L 1063 564 Q 1071 564 1071 572 L 1071 590" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1197 510 L 1213 510 Q 1221 510 1221 518 L 1221 1058 Q 1221 1066 1213 1066 L 320 1066 Q 312 1066 312 1058 L 312 1042" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ip_region" data-edge-to="redis" data-edge-label="缓存归属地" data-edge-key="13" data-edge-id="ip-redis" data-composition-points="1197,510;1221,510;1221,1066;312,1066;312,1042" data-composition-crossover="halo" data-composition-independent="true" d="M 1197 510 L 1213 510 Q 1221 510 1221 518 L 1221 1058 Q 1221 1066 1213 1066 L 320 1066 Q 312 1066 312 1058 L 312 1042" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1211 650 L 1211 1050 Q 1211 1058 1203 1058 L 374 1058 Q 366 1058 366 1050 L 366 1042" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ip_region" data-edge-to="redis" data-edge-label="缓存归属地" data-edge-key="13" data-edge-id="ip-redis" data-composition-points="1211,650;1211,1058;366,1058;366,1042" data-composition-crossover="halo" data-composition-independent="true" d="M 1211 650 L 1211 1050 Q 1211 1058 1203 1058 L 374 1058 Q 366 1058 366 1050 L 366 1042" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:14">
-          <path data-graph-role="automatic-crossover-underlay" d="M 712 510 L 824 510" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="chat_ws" data-edge-to="crud" data-edge-label="读写会话/消息" data-edge-key="14" data-edge-id="ws-crud" data-composition-points="712,510;824,510" data-composition-crossover="halo" data-composition-independent="true" d="M 712 510 L 824 510" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 762 500 L 832 500 Q 840 500 840 508 L 840 520" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="chat_ws" data-edge-to="crud" data-edge-label="读写会话/消息" data-edge-key="14" data-edge-id="ws-crud" data-composition-points="762,500;840,500;840,520" data-composition-crossover="halo" data-composition-independent="true" d="M 762 500 L 832 500 Q 840 500 840 508 L 840 520" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 937.5 540 L 937.5 998 Q 937.5 1006 945.5 1006 L 1061 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql" data-composition-points="937.5,540;937.5,1006;1061,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 937.5 540 L 937.5 998 Q 937.5 1006 945.5 1006 L 1061 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 930.5 580 L 930.5 958 Q 930.5 966 938.5 966 L 1011 966" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql" data-composition-points="930.5,580;930.5,966;1011,966" data-composition-crossover="halo" data-composition-independent="true" d="M 930.5 580 L 930.5 958 Q 930.5 966 938.5 966 L 1011 966" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
-          <path data-graph-role="automatic-crossover-underlay" d="M 881.5 540 L 881.5 905 Q 881.5 913 873.5 913 L 327 913 Q 319 913 319 921 L 319 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis" data-composition-points="881.5,540;881.5,913;319,913;319,970" data-composition-crossover="halo" data-composition-independent="true" d="M 881.5 540 L 881.5 905 Q 881.5 913 873.5 913 L 327 913 Q 319 913 319 921 L 319 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 888.5 580 L 888.5 865 Q 888.5 873 880.5 873 L 331 873 Q 323 873 323 881 L 323 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis" data-composition-points="888.5,580;888.5,873;323,873;323,970" data-composition-crossover="halo" data-composition-independent="true" d="M 888.5 580 L 888.5 865 Q 888.5 873 880.5 873 L 331 873 Q 323 873 323 881 L 323 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:17">
-          <path data-graph-role="automatic-crossover-underlay" d="M 291 546 L 291 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis" data-composition-points="291,546;291,970" data-composition-crossover="halo" data-composition-independent="true" d="M 291 546 L 291 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 337.5 546 L 337.5 622 Q 337.5 630 329.5 630 L 246 630 Q 238 630 238 638 L 238 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis" data-composition-points="337.5,546;337.5,630;238,630;238,970" data-composition-crossover="halo" data-composition-independent="true" d="M 337.5 546 L 337.5 622 Q 337.5 630 329.5 630 L 246 630 Q 238 630 238 638 L 238 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:18">
-          <path data-graph-role="automatic-crossover-underlay" d="M 895.5 540 L 895.5 944 Q 895.5 952 887.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images" data-composition-points="895.5,540;895.5,952;545.5,952;545.5,976" data-composition-crossover="halo" data-composition-independent="true" d="M 895.5 540 L 895.5 944 Q 895.5 952 887.5 952 L 553.5 952 Q 545.5 952 545.5 960 L 545.5 976" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 902.5 580 L 902.5 890 Q 902.5 898 894.5 898 L 553.5 898 Q 545.5 898 545.5 906 L 545.5 966" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images" data-composition-points="902.5,580;902.5,898;545.5,898;545.5,966" data-composition-crossover="halo" data-composition-independent="true" d="M 902.5 580 L 902.5 890 Q 902.5 898 894.5 898 L 553.5 898 Q 545.5 898 545.5 906 L 545.5 966" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:19">
-          <path data-graph-role="automatic-crossover-underlay" d="M 909.5 540 L 909.5 998 Q 909.5 1006 901.5 1006 L 827 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp" data-composition-points="909.5,540;909.5,1006;827,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 909.5 540 L 909.5 998 Q 909.5 1006 901.5 1006 L 827 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 916.5 580 L 916.5 998 Q 916.5 1006 908.5 1006 L 867 1006" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp" data-composition-points="916.5,580;916.5,1006;867,1006" data-composition-crossover="halo" data-composition-independent="true" d="M 916.5 580 L 916.5 998 Q 916.5 1006 908.5 1006 L 867 1006" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:20">
-          <path data-graph-role="automatic-crossover-underlay" d="M 723 666 L 859.5 666 Q 867.5 666 867.5 658 L 867.5 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud" data-composition-points="723,666;867.5,666;867.5,540" data-composition-crossover="halo" data-composition-independent="true" d="M 723 666 L 859.5 666 Q 867.5 666 867.5 658 L 867.5 540" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 763 612 L 832 612 Q 840 612 840 604 L 840 580" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud" data-composition-points="763,612;840,612;840,580" data-composition-crossover="halo" data-composition-independent="true" d="M 763 612 L 832 612 Q 840 612 840 604 L 840 580" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:21">
-          <path data-graph-role="automatic-crossover-underlay" d="M 551 680 L 313 680 Q 305 680 305 688 L 305 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis" data-composition-points="551,680;305,680;305,970" data-composition-crossover="halo" data-composition-independent="true" d="M 551 680 L 313 680 Q 305 680 305 688 L 305 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 591 640 L 289 640 Q 281 640 281 648 L 281 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis" data-composition-points="591,640;281,640;281,970" data-composition-crossover="halo" data-composition-independent="true" d="M 591 640 L 289 640 Q 281 640 281 648 L 281 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:22">
-          <path data-graph-role="automatic-crossover-underlay" d="M 951.5 540 L 951.5 688 Q 951.5 696 959.5 696 L 1025 696" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private" data-composition-points="951.5,540;951.5,696;1025,696" data-composition-crossover="halo" data-composition-independent="true" d="M 951.5 540 L 951.5 688 Q 951.5 696 959.5 696 L 1025 696" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 944.5 580 L 944.5 698 Q 944.5 706 952.5 706 L 995 706" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private" data-composition-points="944.5,580;944.5,706;995,706" data-composition-crossover="halo" data-composition-independent="true" d="M 944.5 580 L 944.5 698 Q 944.5 706 952.5 706 L 995 706" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:23">
+          <path data-graph-role="automatic-crossover-underlay" d="M 860.5 580 L 860.5 672 Q 860.5 680 852.5 680 L 518 680" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crud" data-edge-to="rank" data-edge-label="排序 · 搜索 · 推荐" data-edge-key="23" data-edge-id="crud-rank" data-composition-points="860.5,580;860.5,680;518,680" data-composition-crossover="halo" data-composition-independent="true" d="M 860.5 580 L 860.5 672 Q 860.5 680 852.5 680 L 518 680" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:24">
+          <path data-graph-role="automatic-crossover-underlay" d="M 308 700 L 301.5 700 Q 295 700 295 706.5 L 295 970" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="rank" data-edge-to="redis" data-edge-label="搜索历史 · 推荐缓存" data-edge-key="24" data-edge-id="rank-redis" data-composition-points="308,700;295,700;295,970" data-composition-crossover="halo" data-composition-independent="true" d="M 308 700 L 301.5 700 Q 295 700 295 706.5 L 295 970" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
         <g id="node-users" data-node-id="users" data-node-label="终端用户" tabindex="0" role="button" aria-label="聚焦终端用户，浏览器 / Windows / Android, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="浏览器 / Windows / Android" data-node-context="架构组件">
           <title>终端用户 · 浏览器 / Windows / Android · 架构组件</title>
-          <rect x="677" y="48" width="172" height="60" rx="8" class="c-mask"/>
-          <rect x="677" y="48" width="172" height="60" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="person" class="semantic-sigil s-external" transform="translate(683 54) scale(0.6875)">
+          <rect x="567" y="48" width="172" height="60" rx="8" class="c-mask"/>
+          <rect x="567" y="48" width="172" height="60" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="person" class="semantic-sigil s-external" transform="translate(573 54) scale(0.6875)">
             <circle cx="8" cy="4.5" r="2.5"/><path d="M3 14v-2a5 5 0 0 1 10 0v2"/>
           </g>
-          <text data-node-label="" x="763" y="76" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">终端用户</text>
-        <text x="763" y="92" class="t-muted" font-size="10.5" text-anchor="middle">浏览器 / Windows / Android</text>
+          <text data-node-label="" x="653" y="76" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">终端用户</text>
+        <text x="653" y="92" class="t-muted" font-size="10.5" text-anchor="middle">浏览器 / Windows / Android</text>
         </g>
 
         <g id="node-admins" data-node-id="admins" data-node-label="管理员" tabindex="0" role="button" aria-label="聚焦管理员，运营 · 超级管理员, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="运营 · 超级管理员" data-node-context="架构组件">
           <title>管理员 · 运营 · 超级管理员 · 架构组件</title>
-          <rect x="913" y="48" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="913" y="48" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="briefcase" class="semantic-sigil s-external" transform="translate(919 54) scale(0.6875)">
+          <rect x="933" y="108" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="933" y="108" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="briefcase" class="semantic-sigil s-external" transform="translate(939 114) scale(0.6875)">
             <rect x="2" y="5" width="12" height="9" rx="2"/><path d="M5 5V2h6v3M2 9h12M7 9v2h2V9"/>
           </g>
-          <text data-node-label="" x="973" y="76" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">管理员</text>
-        <text x="973" y="92" class="t-muted" font-size="10.5" text-anchor="middle">运营 · 超级管理员</text>
+          <text data-node-label="" x="993" y="136" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">管理员</text>
+        <text x="993" y="152" class="t-muted" font-size="10.5" text-anchor="middle">运营 · 超级管理员</text>
         </g>
 
         <g id="node-nginx" data-node-id="nginx" data-node-label="Nginx" tabindex="0" role="button" aria-label="聚焦Nginx，HTTPS · HTTP/3 · 反向代理, 架构组件" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="HTTPS · HTTP/3 · 反向代理" data-node-tag="TLS 入口" data-node-context="架构组件">
           <title>Nginx · HTTPS · HTTP/3 · 反向代理 · 架构组件 · TLS 入口</title>
-          <rect x="680" y="176" width="166" height="72" rx="8" class="c-mask"/>
-          <rect x="680" y="176" width="166" height="72" rx="8" class="c-cloud" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(686 182) scale(0.6875)">
+          <rect x="720" y="176" width="166" height="72" rx="8" class="c-mask"/>
+          <rect x="720" y="176" width="166" height="72" rx="8" class="c-cloud" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(726 182) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" x="763" y="210" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Nginx</text>
-        <text x="763" y="226" class="t-muted" font-size="10.5" text-anchor="middle">HTTPS · HTTP/3 · 反向代理</text>
-        <text x="763" y="240" class="t-cloud" font-size="7" text-anchor="middle">TLS 入口</text>
+          <text data-node-label="" x="803" y="210" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Nginx</text>
+        <text x="803" y="226" class="t-muted" font-size="10.5" text-anchor="middle">HTTPS · HTTP/3 · 反向代理</text>
+        <text x="803" y="240" class="t-cloud" font-size="7" text-anchor="middle">TLS 入口</text>
         </g>
 
         <g id="node-web_spa" data-node-id="web_spa" data-node-label="Vue 3 前端" tabindex="0" role="button" aria-label="聚焦Vue 3 前端，Vite · Pinia · Router · Axios, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Vite · Pinia · Router · Axios" data-node-context="架构组件">
           <title>Vue 3 前端 · Vite · Pinia · Router · Axios · 架构组件</title>
-          <rect x="668" y="316" width="191" height="60" rx="8" class="c-mask"/>
-          <rect x="668" y="316" width="191" height="60" rx="8" class="c-frontend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(674 322) scale(0.6875)">
+          <rect x="568" y="266" width="191" height="60" rx="8" class="c-mask"/>
+          <rect x="568" y="266" width="191" height="60" rx="8" class="c-frontend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(574 272) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" x="763.5" y="344" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Vue 3 前端</text>
-        <text x="763.5" y="360" class="t-muted" font-size="10.5" text-anchor="middle">Vite · Pinia · Router · Axios</text>
+          <text data-node-label="" x="663.5" y="294" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Vue 3 前端</text>
+        <text x="663.5" y="310" class="t-muted" font-size="10.5" text-anchor="middle">Vite · Pinia · Router · Axios</text>
         </g>
 
         <g id="node-admin_console" data-node-id="admin_console" data-node-label="管理后台" tabindex="0" role="button" aria-label="聚焦管理后台，数据概览 · 审核 · 日志, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="数据概览 · 审核 · 日志" data-node-context="架构组件">
           <title>管理后台 · 数据概览 · 审核 · 日志 · 架构组件</title>
-          <rect x="923" y="316" width="147" height="60" rx="8" class="c-mask"/>
-          <rect x="923" y="316" width="147" height="60" rx="8" class="c-frontend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(929 322) scale(0.6875)">
+          <rect x="913" y="246" width="147" height="60" rx="8" class="c-mask"/>
+          <rect x="913" y="246" width="147" height="60" rx="8" class="c-frontend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(919 252) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" x="996.5" y="344" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">管理后台</text>
-        <text x="996.5" y="360" class="t-muted" font-size="10.5" text-anchor="middle">数据概览 · 审核 · 日志</text>
+          <text data-node-label="" x="986.5" y="274" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">管理后台</text>
+        <text x="986.5" y="290" class="t-muted" font-size="10.5" text-anchor="middle">数据概览 · 审核 · 日志</text>
         </g>
 
         <g id="node-backend" data-node-id="backend" data-node-label="FastAPI 应用" tabindex="0" role="button" aria-label="聚焦FastAPI 应用，Uvicorn · CORS · 路由 · 中间件, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Uvicorn · CORS · 路由 · 中间件" data-node-tag=":8000" data-node-context="FastAPI 后端进程 (back_end)">
           <title>FastAPI 应用 · Uvicorn · CORS · 路由 · 中间件 · FastAPI 后端进程 (back_end) · :8000</title>
-          <rect x="249" y="474" width="197" height="72" rx="8" class="c-mask"/>
-          <rect x="249" y="474" width="197" height="72" rx="8" class="c-backend" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(255 480) scale(0.6875)">
+          <rect x="239" y="474" width="197" height="72" rx="8" class="c-mask"/>
+          <rect x="239" y="474" width="197" height="72" rx="8" class="c-backend" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(245 480) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="347.5" y="508" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">FastAPI 应用</text>
-        <text x="347.5" y="524" class="t-muted" font-size="10.5" text-anchor="middle">Uvicorn · CORS · 路由 · 中间件</text>
-        <text x="347.5" y="538" class="t-backend" font-size="7" text-anchor="middle">:8000</text>
+          <text data-node-label="" x="337.5" y="508" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">FastAPI 应用</text>
+        <text x="337.5" y="524" class="t-muted" font-size="10.5" text-anchor="middle">Uvicorn · CORS · 路由 · 中间件</text>
+        <text x="337.5" y="538" class="t-backend" font-size="7" text-anchor="middle">:8000</text>
         </g>
 
         <g id="node-crud" data-node-id="crud" data-node-label="业务逻辑层 (CRUD)" tabindex="0" role="button" aria-label="聚焦业务逻辑层 (CRUD)，SQLAlchemy 异步会话, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="SQLAlchemy 异步会话" data-node-context="FastAPI 后端进程 (back_end)">
           <title>业务逻辑层 (CRUD) · SQLAlchemy 异步会话 · FastAPI 后端进程 (back_end)</title>
-          <rect x="824" y="480" width="171" height="60" rx="8" class="c-mask"/>
-          <rect x="824" y="480" width="171" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 8; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(830 486) scale(0.6875)">
+          <rect x="824" y="520" width="171" height="60" rx="8" class="c-mask"/>
+          <rect x="824" y="520" width="171" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 8; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(830 526) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="909.5" y="508" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">业务逻辑层 (CRUD)</text>
-        <text x="909.5" y="524" class="t-muted" font-size="10.5" text-anchor="middle">SQLAlchemy 异步会话</text>
+          <text data-node-label="" x="909.5" y="548" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">业务逻辑层 (CRUD)</text>
+        <text x="909.5" y="564" class="t-muted" font-size="10.5" text-anchor="middle">SQLAlchemy 异步会话</text>
+        </g>
+
+        <g id="node-rank" data-node-id="rank" data-node-label="排序与推荐引擎" tabindex="0" role="button" aria-label="聚焦排序与推荐引擎，rank_score · 搜索历史 · 猜你喜欢, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="rank_score · 搜索历史 · 猜你喜欢" data-node-tag="新增" data-node-context="FastAPI 后端进程 (back_end)">
+          <title>排序与推荐引擎 · rank_score · 搜索历史 · 猜你喜欢 · FastAPI 后端进程 (back_end) · 新增</title>
+          <rect x="308" y="644" width="210" height="72" rx="8" class="c-mask"/>
+          <rect x="308" y="644" width="210" height="72" rx="8" class="c-backend" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-16;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(314 650) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" x="413" y="678" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">排序与推荐引擎</text>
+        <text x="413" y="694" class="t-muted" font-size="10.5" text-anchor="middle">rank_score · 搜索历史 · 猜你喜欢</text>
+        <text x="413" y="708" class="t-backend" font-size="7" text-anchor="middle">新增</text>
         </g>
 
         <g id="node-chat_ws" data-node-id="chat_ws" data-node-label="WebSocket 聊天" tabindex="0" role="button" aria-label="聚焦WebSocket 聊天，ConnectionManager 广播, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ConnectionManager 广播" data-node-context="FastAPI 后端进程 (back_end)">
           <title>WebSocket 聊天 · ConnectionManager 广播 · FastAPI 后端进程 (back_end)</title>
-          <rect x="563" y="480" width="149" height="60" rx="8" class="c-mask"/>
-          <rect x="563" y="480" width="149" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 9; --flow-node-name: archify-relay-node-7;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-backend" transform="translate(569 486) scale(0.6875)">
+          <rect x="613" y="470" width="149" height="60" rx="8" class="c-mask"/>
+          <rect x="613" y="470" width="149" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 9; --flow-node-name: archify-relay-node-7;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-backend" transform="translate(619 476) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" x="637.5" y="508" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">WebSocket 聊天</text>
-        <text x="637.5" y="524" class="t-muted" font-size="10.5" text-anchor="middle">ConnectionManager 广播</text>
+          <text data-node-label="" x="687.5" y="498" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">WebSocket 聊天</text>
+        <text x="687.5" y="514" class="t-muted" font-size="10.5" text-anchor="middle">ConnectionManager 广播</text>
         </g>
 
         <g id="node-workers" data-node-id="workers" data-node-label="后台任务" tabindex="0" role="button" aria-label="聚焦后台任务，自动收货 · 缓存预热 · 监控, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="自动收货 · 缓存预热 · 监控" data-node-context="FastAPI 后端进程 (back_end)">
           <title>后台任务 · 自动收货 · 缓存预热 · 监控 · FastAPI 后端进程 (back_end)</title>
-          <rect x="551" y="636" width="172" height="60" rx="8" class="c-mask"/>
-          <rect x="551" y="636" width="172" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 11; --flow-node-name: archify-relay-node-9;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(557 642) scale(0.6875)">
+          <rect x="591" y="596" width="172" height="60" rx="8" class="c-mask"/>
+          <rect x="591" y="596" width="172" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 11; --flow-node-name: archify-relay-node-9;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(597 602) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="637" y="664" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">后台任务</text>
-        <text x="637" y="680" class="t-muted" font-size="10.5" text-anchor="middle">自动收货 · 缓存预热 · 监控</text>
+          <text data-node-label="" x="677" y="624" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">后台任务</text>
+        <text x="677" y="640" class="t-muted" font-size="10.5" text-anchor="middle">自动收货 · 缓存预热 · 监控</text>
         </g>
 
         <g id="node-security" data-node-id="security" data-node-label="认证与设备信任" tabindex="0" role="button" aria-label="聚焦认证与设备信任，JWT · 设备指纹 · 限流, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="security" data-node-sublabel="JWT · 设备指纹 · 限流" data-node-context="FastAPI 后端进程 (back_end)">
           <title>认证与设备信任 · JWT · 设备指纹 · 限流 · FastAPI 后端进程 (back_end)</title>
-          <rect x="48" y="480" width="149" height="60" rx="8" class="c-mask"/>
-          <rect x="48" y="480" width="149" height="60" rx="8" class="c-security" data-animate="node" style="--step: 10; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(54 486) scale(0.6875)">
+          <rect x="78" y="510" width="149" height="60" rx="8" class="c-mask"/>
+          <rect x="78" y="510" width="149" height="60" rx="8" class="c-security" data-animate="node" style="--step: 10; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(84 516) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" x="122.5" y="508" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">认证与设备信任</text>
-        <text x="122.5" y="524" class="t-muted" font-size="10.5" text-anchor="middle">JWT · 设备指纹 · 限流</text>
+          <text data-node-label="" x="152.5" y="538" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">认证与设备信任</text>
+        <text x="152.5" y="554" class="t-muted" font-size="10.5" text-anchor="middle">JWT · 设备指纹 · 限流</text>
         </g>
 
         <g id="node-ip_region" data-node-id="ip_region" data-node-label="IP 城市解析" tabindex="0" role="button" aria-label="聚焦IP 城市解析，ip2region XDB · Redis 缓存, FastAPI 后端进程 (back_end)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ip2region XDB · Redis 缓存" data-node-context="FastAPI 后端进程 (back_end)">
           <title>IP 城市解析 · ip2region XDB · Redis 缓存 · FastAPI 后端进程 (back_end)</title>
-          <rect x="1025" y="480" width="172" height="60" rx="8" class="c-mask"/>
-          <rect x="1025" y="480" width="172" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-10;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1031 486) scale(0.6875)">
+          <rect x="1055" y="590" width="172" height="60" rx="8" class="c-mask"/>
+          <rect x="1055" y="590" width="172" height="60" rx="8" class="c-backend" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-10;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1061 596) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="1111" y="508" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">IP 城市解析</text>
-        <text x="1111" y="524" class="t-muted" font-size="10.5" text-anchor="middle">ip2region XDB · Redis 缓存</text>
+          <text data-node-label="" x="1141" y="618" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">IP 城市解析</text>
+        <text x="1141" y="634" class="t-muted" font-size="10.5" text-anchor="middle">ip2region XDB · Redis 缓存</text>
         </g>
 
         <g id="node-mysql" data-node-id="mysql" data-node-label="MySQL" tabindex="0" role="button" aria-label="聚焦MySQL，aiomysql · :3306, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="aiomysql · :3306" data-node-tag="主数据" data-node-context="架构组件">
           <title>MySQL · aiomysql · :3306 · 架构组件 · 主数据</title>
-          <rect x="1061" y="970" width="120" height="72" rx="8" class="c-mask"/>
-          <rect x="1061" y="970" width="120" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-12;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1067 976) scale(0.6875)">
+          <rect x="1011" y="930" width="120" height="72" rx="8" class="c-mask"/>
+          <rect x="1011" y="930" width="120" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-12;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1017 936) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="1121" y="1004" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">MySQL</text>
-        <text x="1121" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">aiomysql · :3306</text>
-        <text x="1121" y="1034" class="t-database" font-size="7" text-anchor="middle">主数据</text>
+          <text data-node-label="" x="1071" y="964" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">MySQL</text>
+        <text x="1071" y="980" class="t-muted" font-size="10.5" text-anchor="middle">aiomysql · :3306</text>
+        <text x="1071" y="994" class="t-database" font-size="7" text-anchor="middle">主数据</text>
         </g>
 
         <g id="node-redis" data-node-id="redis" data-node-label="Redis" tabindex="0" role="button" aria-label="聚焦Redis，缓存 · 锁 · 限流 · UV/PV, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="缓存 · 锁 · 限流 · UV/PV" data-node-tag=":6379" data-node-context="架构组件">
           <title>Redis · 缓存 · 锁 · 限流 · UV/PV · 架构组件 · :6379</title>
-          <rect x="232" y="970" width="160" height="72" rx="8" class="c-mask"/>
-          <rect x="232" y="970" width="160" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-11;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(238 976) scale(0.6875)">
+          <rect x="222" y="970" width="160" height="72" rx="8" class="c-mask"/>
+          <rect x="222" y="970" width="160" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-11;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(228 976) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="312" y="1004" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Redis</text>
-        <text x="312" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">缓存 · 锁 · 限流 · UV/PV</text>
-        <text x="312" y="1034" class="t-database" font-size="7" text-anchor="middle">:6379</text>
+          <text data-node-label="" x="302" y="1004" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Redis</text>
+        <text x="302" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">缓存 · 锁 · 限流 · UV/PV</text>
+        <text x="302" y="1034" class="t-database" font-size="7" text-anchor="middle">:6379</text>
         </g>
 
         <g id="node-images" data-node-id="images" data-node-label="图片存储" tabindex="0" role="button" aria-label="聚焦图片存储，image_data/images · /images, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="image_data/images · /images" data-node-context="架构组件">
           <title>图片存储 · image_data/images · /images · 架构组件</title>
-          <rect x="456" y="976" width="179" height="60" rx="8" class="c-mask"/>
-          <rect x="456" y="976" width="179" height="60" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-13;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(462 982) scale(0.6875)">
+          <rect x="456" y="966" width="179" height="60" rx="8" class="c-mask"/>
+          <rect x="456" y="966" width="179" height="60" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-13;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(462 972) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="545.5" y="1004" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">图片存储</text>
-        <text x="545.5" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">image_data/images · /images</text>
+          <text data-node-label="" x="545.5" y="994" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">图片存储</text>
+        <text x="545.5" y="1010" class="t-muted" font-size="10.5" text-anchor="middle">image_data/images · /images</text>
         </g>
 
         <g id="node-smtp" data-node-id="smtp" data-node-label="邮件服务" tabindex="0" role="button" aria-label="聚焦邮件服务，SMTP · QQ 邮箱 :465, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="SMTP · QQ 邮箱 :465" data-node-context="架构组件">
           <title>邮件服务 · SMTP · QQ 邮箱 :465 · 架构组件</title>
-          <rect x="699" y="976" width="128" height="60" rx="8" class="c-mask"/>
-          <rect x="699" y="976" width="128" height="60" rx="8" class="c-external" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-14;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(705 982) scale(0.6875)">
+          <rect x="739" y="976" width="128" height="60" rx="8" class="c-mask"/>
+          <rect x="739" y="976" width="128" height="60" rx="8" class="c-external" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-14;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(745 982) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="763" y="1004" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">邮件服务</text>
-        <text x="763" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">SMTP · QQ 邮箱 :465</text>
+          <text data-node-label="" x="803" y="1004" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">邮件服务</text>
+        <text x="803" y="1020" class="t-muted" font-size="10.5" text-anchor="middle">SMTP · QQ 邮箱 :465</text>
         </g>
 
         <g id="node-private_store" data-node-id="private_store" data-node-label="认证材料私有存储" tabindex="0" role="button" aria-label="聚焦认证材料私有存储，private_data · 管理员鉴权, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="private_data · 管理员鉴权" data-node-tag="非公开" data-node-context="架构组件">
           <title>认证材料私有存储 · private_data · 管理员鉴权 · 架构组件 · 非公开</title>
-          <rect x="1025" y="680" width="166" height="72" rx="8" class="c-mask"/>
-          <rect x="1025" y="680" width="166" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-15;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1031 686) scale(0.6875)">
+          <rect x="995" y="670" width="166" height="72" rx="8" class="c-mask"/>
+          <rect x="995" y="670" width="166" height="72" rx="8" class="c-database" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-15;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1001 676) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="1108" y="714" class="t-primary" font-size="12.2" font-weight="600" text-anchor="middle">认证材料私有存储</text>
-        <text x="1108" y="730" class="t-muted" font-size="10.5" text-anchor="middle">private_data · 管理员鉴权</text>
-        <text x="1108" y="744" class="t-database" font-size="7" text-anchor="middle">非公开</text>
+          <text data-node-label="" x="1078" y="704" class="t-primary" font-size="12.2" font-weight="600" text-anchor="middle">认证材料私有存储</text>
+        <text x="1078" y="720" class="t-muted" font-size="10.5" text-anchor="middle">private_data · 管理员鉴权</text>
+        <text x="1078" y="734" class="t-database" font-size="7" text-anchor="middle">非公开</text>
         </g>
 
         <!-- Connection labels -->
         <g data-edge-from="users" data-edge-to="nginx" data-edge-label="HTTPS 请求" data-edge-key="0" data-edge-id="users-nginx">
-          <rect x="690.95" y="135" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="719.95" y="145" class="t-edge-emphasis" font-size="9.3" font-weight="500" text-anchor="middle">HTTPS 请求</text>
+          <rect x="758.95" y="107" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="787.95" y="117" class="t-edge-emphasis" font-size="9.3" font-weight="500" text-anchor="middle">HTTPS 请求</text>
         </g>
         <g data-edge-from="admins" data-edge-to="nginx" data-edge-label="HTTPS /admin" data-edge-key="1" data-edge-id="admins-nginx">
-          <rect x="853.7" y="172" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="887.5" y="182" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">HTTPS /admin</text>
+          <rect x="834.2" y="118" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="868" y="128" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">HTTPS /admin</text>
         </g>
         <g data-edge-from="nginx" data-edge-to="web_spa" data-edge-label="托管 Vue 静态资源" data-edge-key="2" data-edge-id="nginx-web">
-          <rect x="658.4000000000001" y="275" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="704.2" y="285" class="t-edge-default" font-size="9.1" font-weight="500" text-anchor="middle">托管 Vue 静态资源</text>
+          <rect x="809" y="265" width="91.6" height="14" rx="3" class="c-mask"/>
+          <text x="854.8" y="275" class="t-edge-default" font-size="9.1" font-weight="500" text-anchor="middle">托管 Vue 静态资源</text>
         </g>
         <g data-edge-from="nginx" data-edge-to="admin_console" data-edge-label="托管 /admin 页面" data-edge-key="3" data-edge-id="nginx-admin">
-          <rect x="895.6" y="254" width="86.8" height="14" rx="3" class="c-mask"/>
-          <text x="939" y="264" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">托管 /admin 页面</text>
+          <rect x="892.85" y="199" width="86.8" height="14" rx="3" class="c-mask"/>
+          <text x="936.25" y="209" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">托管 /admin 页面</text>
         </g>
         <g data-edge-from="web_spa" data-edge-to="backend" data-edge-label="REST /api" data-edge-key="4" data-edge-id="web-api">
-          <rect x="481.15" y="326" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="507.75" y="336" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">REST /api</text>
+          <rect x="433.15" y="276" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="459.75" y="286" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">REST /api</text>
         </g>
         <g data-edge-from="admin_console" data-edge-to="backend" data-edge-label="REST /api/admin" data-edge-key="5" data-edge-id="admin-api">
-          <rect x="638" y="405" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="679" y="415" class="t-edge-default" font-size="10" font-weight="500" textLength="78" lengthAdjust="spacingAndGlyphs" text-anchor="middle">REST /api/admin</text>
+          <rect x="635" y="370" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="676" y="380" class="t-edge-default" font-size="10" font-weight="500" textLength="78" lengthAdjust="spacingAndGlyphs" text-anchor="middle">REST /api/admin</text>
         </g>
         <g data-edge-from="nginx" data-edge-to="backend" data-edge-label="反向代理 /api" data-edge-key="6" data-edge-id="nginx-proxy">
-          <rect x="470.55" y="212" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="506.75" y="222" class="t-edge-default" font-size="9.2" font-weight="500" text-anchor="middle">反向代理 /api</text>
+          <rect x="485.55" y="206" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="521.75" y="216" class="t-edge-default" font-size="9.2" font-weight="500" text-anchor="middle">反向代理 /api</text>
         </g>
         <g data-edge-from="backend" data-edge-to="crud" data-edge-label="调用业务逻辑" data-edge-key="7" data-edge-id="backend-crud">
-          <rect x="594.2" y="582" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="628" y="592" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">调用业务逻辑</text>
+          <rect x="588.2" y="544" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="622" y="554" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">调用业务逻辑</text>
         </g>
         <g data-edge-from="backend" data-edge-to="chat_ws" data-edge-label="挂载 WebSocket" data-edge-key="8" data-edge-id="backend-ws">
-          <rect x="465.9" y="552" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="504.5" y="562" class="t-edge-default" font-size="8.9" font-weight="500" text-anchor="middle">挂载 WebSocket</text>
+          <rect x="493.9" y="524" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="532.5" y="534" class="t-edge-default" font-size="8.9" font-weight="500" text-anchor="middle">挂载 WebSocket</text>
         </g>
         <g data-edge-from="backend" data-edge-to="security" data-edge-label="JWT · 设备校验" data-edge-key="9" data-edge-id="backend-security">
-          <rect x="182.4" y="430" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="221" y="440" class="t-edge-default" font-size="9.1" font-weight="500" text-anchor="middle">JWT · 设备校验</text>
+          <rect x="236.65" y="564" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="275.25" y="574" class="t-edge-default" font-size="9.1" font-weight="500" text-anchor="middle">JWT · 设备校验</text>
         </g>
         <g data-edge-from="backend" data-edge-to="workers" data-edge-label="启动后台任务" data-edge-key="10" data-edge-id="backend-workers">
-          <rect x="408.45" y="646" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="442.25" y="656" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">启动后台任务</text>
+          <rect x="437.45" y="606" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="471.25" y="616" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">启动后台任务</text>
         </g>
         <g data-edge-from="backend" data-edge-to="ip_region" data-edge-label="商品发布城市" data-edge-key="11" data-edge-id="backend-ip">
-          <rect x="701.7" y="438" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="735.5" y="448" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">商品发布城市</text>
+          <rect x="746.7" y="438" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="780.5" y="448" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">商品发布城市</text>
         </g>
         <g data-edge-from="crud" data-edge-to="ip_region" data-edge-label="用户/设备归属地" data-edge-key="12" data-edge-id="crud-ip">
-          <rect x="1022" y="578" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="1063" y="588" class="t-edge-default" font-size="9.3" font-weight="500" text-anchor="middle">用户/设备归属地</text>
+          <rect x="1030" y="549" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="1071" y="559" class="t-edge-default" font-size="9.3" font-weight="500" text-anchor="middle">用户/设备归属地</text>
         </g>
         <g data-edge-from="ip_region" data-edge-to="redis" data-edge-label="缓存归属地" data-edge-key="13" data-edge-id="ip-redis">
-          <rect x="1192" y="768" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="1221" y="778" class="t-edge-default" font-size="9.8" font-weight="500" text-anchor="middle">缓存归属地</text>
+          <rect x="759.5" y="1038" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="788.5" y="1048" class="t-edge-default" font-size="9.8" font-weight="500" text-anchor="middle">缓存归属地</text>
         </g>
         <g data-edge-from="chat_ws" data-edge-to="crud" data-edge-label="读写会话/消息" data-edge-key="14" data-edge-id="ws-crud">
-          <rect x="731.8" y="490" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="768" y="500" class="t-edge-default" font-size="9.5" font-weight="500" text-anchor="middle">读写会话/消息</text>
+          <rect x="764.8" y="480" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="801" y="490" class="t-edge-default" font-size="9.5" font-weight="500" text-anchor="middle">读写会话/消息</text>
         </g>
         <g data-edge-from="crud" data-edge-to="mysql" data-edge-label="SQL 读写" data-edge-key="15" data-edge-id="crud-mysql">
-          <rect x="975.05" y="986" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="999.25" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">SQL 读写</text>
+          <rect x="946.55" y="946" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="970.75" y="956" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">SQL 读写</text>
         </g>
         <g data-edge-from="crud" data-edge-to="redis" data-edge-label="缓存 · 锁" data-edge-key="16" data-edge-id="crud-redis">
-          <rect x="573.65" y="893" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="600.25" y="903" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">缓存 · 锁</text>
+          <rect x="579.15" y="853" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="605.75" y="863" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">缓存 · 锁</text>
         </g>
         <g data-edge-from="backend" data-edge-to="redis" data-edge-label="限流 · UV/PV" data-edge-key="17" data-edge-id="backend-redis">
-          <rect x="217.39999999999998" y="751" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="251.2" y="761" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">限流 · UV/PV</text>
+          <rect x="253.95" y="610" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="287.75" y="620" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">限流 · UV/PV</text>
         </g>
         <g data-edge-from="crud" data-edge-to="images" data-edge-label="写入图片" data-edge-key="18" data-edge-id="crud-images">
-          <rect x="696.3" y="932" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="720.5" y="942" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">写入图片</text>
+          <rect x="699.8" y="908" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="724" y="918" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">写入图片</text>
         </g>
         <g data-edge-from="crud" data-edge-to="smtp" data-edge-label="验证码/通知" data-edge-key="19" data-edge-id="crud-smtp">
-          <rect x="836.85" y="986" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="868.25" y="996" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">验证码/通知</text>
+          <rect x="847.7" y="945.75" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="879.1" y="955.75" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">验证码/通知</text>
         </g>
         <g data-edge-from="workers" data-edge-to="crud" data-edge-label="定时处理" data-edge-key="20" data-edge-id="workers-crud">
-          <rect x="771.05" y="646" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="795.25" y="656" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">定时处理</text>
+          <rect x="777.3" y="592" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="801.5" y="602" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">定时处理</text>
         </g>
         <g data-edge-from="workers" data-edge-to="redis" data-edge-label="清理/计数" data-edge-key="21" data-edge-id="workers-redis">
-          <rect x="401.4" y="690" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="428" y="700" class="t-edge-default" font-size="9.8" font-weight="500" text-anchor="middle">清理/计数</text>
+          <rect x="525.65" y="650" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="552.25" y="660" class="t-edge-default" font-size="9.8" font-weight="500" text-anchor="middle">清理/计数</text>
         </g>
         <g data-edge-from="crud" data-edge-to="private_store" data-edge-label="认证材料" data-edge-key="22" data-edge-id="crud-private">
-          <rect x="964.05" y="676" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="988.25" y="686" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">认证材料</text>
+          <rect x="945.55" y="686" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="969.75" y="696" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">认证材料</text>
+        </g>
+        <g data-edge-from="crud" data-edge-to="rank" data-edge-label="排序 · 搜索 · 推荐" data-edge-key="23" data-edge-id="crud-rank">
+          <rect x="641.05" y="660" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="689.25" y="670" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">排序 · 搜索 · 推荐</text>
+        </g>
+        <g data-edge-from="rank" data-edge-to="redis" data-edge-label="搜索历史 · 推荐缓存" data-edge-key="24" data-edge-id="rank-redis">
+          <rect x="301" y="828" width="101.2" height="14" rx="3" class="c-mask"/>
+          <text x="351.6" y="838" class="t-edge-default" font-size="9.1" font-weight="500" text-anchor="middle">搜索历史 · 推荐缓存</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
         <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="FastAPI 后端进程 (back_end)">
-          <rect data-graph-role="structural-frame-label-mask" x="130.5" y="454" width="155.79999999999998" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="134.5" y="467" class="t-cloud" font-size="9" font-weight="600">FastAPI 后端进程 (back_end)</text>
+          <rect data-graph-role="structural-frame-label-mask" x="52" y="450" width="155.79999999999998" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="56" y="463" class="t-cloud" font-size="9" font-weight="600">FastAPI 后端进程 (back_end)</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="">
-          <text x="40" y="1098" class="t-primary" font-size="12" font-weight="650">图例</text>
-          <g data-legend-semantic-kind="frontend" data-legend-x="40" data-legend-baseline="1118" data-legend-width="68">
-            <rect x="40" y="1109" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="1118" class="t-muted" font-size="10" font-weight="500">前端</text>
+          <text x="40" y="1090" class="t-primary" font-size="12" font-weight="650">图例</text>
+          <g data-legend-semantic-kind="frontend" data-legend-x="40" data-legend-baseline="1110" data-legend-width="68">
+            <rect x="40" y="1101" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="1110" class="t-muted" font-size="10" font-weight="500">前端</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-x="130" data-legend-baseline="1118" data-legend-width="68">
-            <rect x="130" y="1109" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="152" y="1118" class="t-muted" font-size="10" font-weight="500">后端</text>
+          <g data-legend-semantic-kind="backend" data-legend-x="130" data-legend-baseline="1110" data-legend-width="68">
+            <rect x="130" y="1101" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="152" y="1110" class="t-muted" font-size="10" font-weight="500">后端</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-x="220" data-legend-baseline="1118" data-legend-width="81">
-            <rect x="220" y="1109" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="242" y="1118" class="t-muted" font-size="10" font-weight="500">数据库</text>
+          <g data-legend-semantic-kind="database" data-legend-x="220" data-legend-baseline="1110" data-legend-width="81">
+            <rect x="220" y="1101" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="242" y="1110" class="t-muted" font-size="10" font-weight="500">数据库</text>
           </g>
-          <g data-legend-semantic-kind="cloud" data-legend-x="323" data-legend-baseline="1118" data-legend-width="81">
-            <rect x="323" y="1109" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
-            <text x="345" y="1118" class="t-muted" font-size="10" font-weight="500">云服务</text>
+          <g data-legend-semantic-kind="cloud" data-legend-x="323" data-legend-baseline="1110" data-legend-width="81">
+            <rect x="323" y="1101" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="345" y="1110" class="t-muted" font-size="10" font-weight="500">云服务</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-x="426" data-legend-baseline="1118" data-legend-width="68">
-            <rect x="426" y="1109" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="448" y="1118" class="t-muted" font-size="10" font-weight="500">安全</text>
+          <g data-legend-semantic-kind="security" data-legend-x="426" data-legend-baseline="1110" data-legend-width="68">
+            <rect x="426" y="1101" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="448" y="1110" class="t-muted" font-size="10" font-weight="500">安全</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-x="516" data-legend-baseline="1118" data-legend-width="93">
-            <rect x="516" y="1109" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="538" y="1118" class="t-muted" font-size="10" font-weight="500">外部系统</text>
+          <g data-legend-semantic-kind="external" data-legend-x="516" data-legend-baseline="1110" data-legend-width="93">
+            <rect x="516" y="1101" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="538" y="1110" class="t-muted" font-size="10" font-weight="500">外部系统</text>
           </g>
         </g>
       </svg>
