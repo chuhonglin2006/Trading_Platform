@@ -20,10 +20,15 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from tools.check_student_id import check_student_id
 from tools.create_token import (
-    create_refresh_token,
-    create_token,
+    consume_refresh_token,
+    create_user_tokens,
     decode_token,
+    get_session_version,
+    is_token_session_valid,
     refresh_key,
+    revoke_all_user_sessions,
+    revoke_refresh_session,
+    user_sessions_key,
 )
 from tools.email import send_email
 from tools.email_hash import hash_email
@@ -369,11 +374,10 @@ async def _build_login_result(redis, user: User, ip: str | None) -> dict[str, An
     )
     async with async_session_maker() as session:
         is_verified = await has_approved_verification(session, user.id)
-    token = create_token({"user_id": user.id})
-    refresh_token = await create_refresh_token(redis, user.id)
+    tokens = await create_user_tokens(redis, user.id)
     return {
-        "access_token": token,
-        "refresh_token": refresh_token,
+        "access_token": tokens["access_token"],
+        "refresh_token": tokens["refresh_token"],
         "user": {
             "id": user.id,
             "username": user.username,
@@ -804,12 +808,11 @@ user_agent: str | None = None) -> dict[Any, Any]:
             user.username
         )
 
-        token = create_token({"user_id": user.id})
-        refresh_token = await create_refresh_token(redis, user.id)
+        tokens = await create_user_tokens(redis, user.id)
 
         return {
-            "access_token": token,
-            "refresh_token": refresh_token,
+            "access_token": tokens["access_token"],
+            "refresh_token": tokens["refresh_token"],
             "user": {
                 "id": user.id,
                 "username": user.username,
@@ -952,13 +955,10 @@ async def user_login(
             user.id,
             login_ip
         )
-        token = create_token({
-            "user_id": user.id
-        })
-        refresh_token = await create_refresh_token(redis, user.id)
+        tokens = await create_user_tokens(redis, user.id)
         return {
-            "access_token": token,
-            "refresh_token": refresh_token,
+            "access_token": tokens["access_token"],
+            "refresh_token": tokens["refresh_token"],
             "user": {
                 "id": user.id,
                 "username": user.username,
@@ -982,30 +982,32 @@ async def refresh_tokens(redis, refresh_token: str) -> dict[str, str]:
     :return: 新的 access_token 和 refresh_token
     """
     key = refresh_key(refresh_token)
-    user_id = await redis.get(key)
-    if not user_id:
+    parsed = await consume_refresh_token(redis, refresh_token)
+    if parsed is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="登录已过期，请重新登录"
         )
-    user_id = int(user_id)
+    user_id, token_version = parsed
+    if token_version != await get_session_version(redis, user_id):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="登录已过期，请重新登录"
+        )
     user = await get_user_cached(redis, user_id)
     if user is None or user["status"] == "banned":
         await redis.delete(key)
+        await redis.zrem(user_sessions_key(user_id), refresh_token)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="登录已过期，请重新登录"
         )
-    # 轮换: 旧的 refresh token 只能用一次
-    await redis.delete(key)
-    return {
-        "access_token": create_token({"user_id": user_id}),
-        "refresh_token": await create_refresh_token(redis, user_id),
-    }
+    # 轮换: 旧的 refresh token 已在 consume_refresh_token 中原子删除
+    return await create_user_tokens(redis, user_id)
 
 async def revoke_refresh_token(redis, refresh_token: str) -> None:
     """退出登录时让 refresh token 立即失效"""
-    await redis.delete(refresh_key(refresh_token))
+    await revoke_refresh_session(redis, refresh_token)
 
 async def get_user_info(redis = Depends(get_redis),authorization: str | None = Header(default=None)) -> dict[str, Any | None]:
     """
@@ -1043,6 +1045,11 @@ async def get_user_info(redis = Depends(get_redis),authorization: str | None = H
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="缺少必要信息"
+        )
+    if not await is_token_session_valid(redis, payload):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="登录已失效，请重新登录"
         )
     user = await get_user_cached(redis,user_id)
     if user is None:
@@ -1085,6 +1092,8 @@ async def get_optional_user_info(redis = Depends(get_redis),authorization:str | 
     user_id = payload.get("user_id")
     if not isinstance(user_id, int):
         return None
+    if not await is_token_session_valid(redis, payload):
+        return None
     user = await get_user_cached(redis, user_id)
     if user is None or user["status"] == "banned":
         return None
@@ -1113,6 +1122,11 @@ async def verify_websocket_user(redis, token: str) -> dict[str, Any]:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token缺少用户id"
+        )
+    if not await is_token_session_valid(redis, payload):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="登录已失效，请重新登录"
         )
 
     user = await get_user_cached(redis, user_id)
@@ -1296,8 +1310,12 @@ async def user_reset_password(redis, user_email: str, email_code: str,new_passwo
     await redis.delete(code_key, fail_key)      # 一次性
     await _clear_login_failures(redis, ip, user_email)
     await invalidate_user(redis, user_id)
+    try:
+        await revoke_all_user_sessions(redis, user_id)
+    except Exception:
+        # 密码已修改成功，会话撤销失败只记日志，不回滚密码
+        app_logger.exception("重置密码后撤销用户会话失败 user_id=%s", user_id)
     app_logger.info("用户重置密码成功 user_id=%s ip=%s", user_id, ip)
-
 
 
 

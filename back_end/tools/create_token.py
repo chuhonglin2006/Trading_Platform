@@ -1,6 +1,7 @@
 """生成用户登录token"""
 import os
 import secrets
+import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,8 @@ SECRET_KEY = os.getenv('SECRET_KEY', '')
 ALGORITHM = os.getenv('ALGORITHM', '')
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 REFRESH_TOKEN_EXPIRE_DAYS = 30  # refresh token 有效期 每次刷新都会重新计时
+MAX_USER_SESSIONS = 20  # 每个用户最多保留的 refresh token 数量
+SESSION_VERSION_TTL_SECONDS = REFRESH_TOKEN_EXPIRE_DAYS * 86400 + 86400
 
 
 # 启动时检查配置 缺失或太弱就直接报错退出
@@ -71,5 +74,147 @@ async def create_refresh_token(redis, user_id: int) -> str:
     :return: refresh token
     """
     token = secrets.token_urlsafe(48)
-    await redis.set(refresh_key(token), user_id, ex=REFRESH_TOKEN_EXPIRE_DAYS * 86400)
+    version = await get_session_version(redis, user_id)
+    await redis.set(
+        refresh_key(token),
+        f"{user_id}:{version}",
+        ex=REFRESH_TOKEN_EXPIRE_DAYS * 86400
+    )
+    await _remember_refresh_token(redis, user_id, token)
     return token
+
+
+# =========================
+# 会话撤销（refresh token 索引 + access token 版本）
+# =========================
+
+def user_sessions_key(user_id: int) -> str:
+    """用户所有有效 refresh token 的集合（ZSET，score 为过期时间戳）"""
+    return f"user_sessions:{user_id}"
+
+
+def user_session_version_key(user_id: int) -> str:
+    """用户会话版本号；递增后旧 access token 全部失效"""
+    return f"user_session_version:{user_id}"
+
+
+async def get_session_version(redis, user_id: int) -> int:
+    raw = await redis.get(user_session_version_key(user_id))
+    try:
+        return int(raw or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+async def bump_session_version(redis, user_id: int) -> int:
+    key = user_session_version_key(user_id)
+    version = int(await redis.incr(key))
+    await redis.expire(key, SESSION_VERSION_TTL_SECONDS)
+    return version
+
+
+def _parse_refresh_value(raw) -> tuple[int, int] | None:
+    """兼容旧值（纯 user_id）和新值（user_id:session_version）"""
+    if raw is None:
+        return None
+    if isinstance(raw, bytes):
+        raw = raw.decode()
+    text = str(raw)
+    try:
+        if ":" in text:
+            user_id, version = text.split(":", 1)
+            return int(user_id), int(version)
+        return int(text), 0
+    except (TypeError, ValueError):
+        return None
+
+
+async def _remember_refresh_token(redis, user_id: int, token: str) -> None:
+    """登记 refresh token，并清理过期/超出上限的会话，避免集合无限增长"""
+    now = time.time()
+    expires_at = now + REFRESH_TOKEN_EXPIRE_DAYS * 86400
+    key = user_sessions_key(user_id)
+    await redis.zremrangebyscore(key, 0, now)
+    await redis.zadd(key, {token: expires_at})
+    await redis.expire(key, SESSION_VERSION_TTL_SECONDS)
+    overflow = int(await redis.zcard(key)) - MAX_USER_SESSIONS
+    if overflow > 0:
+        old_tokens = await redis.zrange(key, 0, overflow - 1)
+        if old_tokens:
+            pipe = redis.pipeline()
+            pipe.zrem(key, *old_tokens)
+            for old_token in old_tokens:
+                old_token = old_token.decode() if isinstance(old_token, bytes) else str(old_token)
+                pipe.delete(refresh_key(old_token))
+            await pipe.execute()
+
+
+async def create_user_tokens(redis, user_id: int) -> dict[str, str]:
+    """一次签发带会话版本的 access token 和 refresh token"""
+    version = await get_session_version(redis, user_id)
+    access_token = create_token({"user_id": user_id, "sv": version})
+    refresh_token = secrets.token_urlsafe(48)
+    await redis.set(
+        refresh_key(refresh_token),
+        f"{user_id}:{version}",
+        ex=REFRESH_TOKEN_EXPIRE_DAYS * 86400
+    )
+    await _remember_refresh_token(redis, user_id, refresh_token)
+    return {
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+    }
+
+
+async def is_token_session_valid(redis, payload: dict[str, Any]) -> bool:
+    """校验 access token 里的会话版本是否仍为当前版本"""
+    user_id = payload.get("user_id")
+    if not isinstance(user_id, int):
+        return False
+    token_version = payload.get("sv", 0)
+    if not isinstance(token_version, int):
+        return False
+    return token_version == await get_session_version(redis, user_id)
+
+
+async def revoke_all_user_sessions(redis, user_id: int) -> int:
+    """让该用户所有已签发的 access token 和 refresh token 立即失效"""
+    version = await bump_session_version(redis, user_id)
+    key = user_sessions_key(user_id)
+    tokens = await redis.zrange(key, 0, -1)
+    if tokens:
+        pipe = redis.pipeline()
+        for token in tokens:
+            token = token.decode() if isinstance(token, bytes) else str(token)
+            pipe.delete(refresh_key(token))
+        pipe.delete(key)
+        await pipe.execute()
+    else:
+        await redis.delete(key)
+    return version
+
+
+async def consume_refresh_token(redis, refresh_token: str) -> tuple[int, int] | None:
+    """原子读取并删除 refresh token，返回 (user_id, session_version)"""
+    key = refresh_key(refresh_token)
+    raw = await redis.eval(
+        "local v = redis.call('GET', KEYS[1]); "
+        "if v then redis.call('DEL', KEYS[1]) end; "
+        "return v",
+        1,
+        key,
+    )
+    parsed = _parse_refresh_value(raw)
+    if parsed is not None:
+        await redis.zrem(user_sessions_key(parsed[0]), refresh_token)
+    return parsed
+
+
+async def revoke_refresh_session(redis, refresh_token: str) -> None:
+    """退出登录：删除单个 refresh token，并从用户会话集合中移除"""
+    key = refresh_key(refresh_token)
+    raw = await redis.get(key)
+    await redis.delete(key)
+    parsed = _parse_refresh_value(raw)
+    if parsed is not None:
+        await redis.zrem(user_sessions_key(parsed[0]), refresh_token)

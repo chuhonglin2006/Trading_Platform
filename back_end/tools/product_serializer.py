@@ -18,6 +18,10 @@ def build_product_detail(product) -> dict:
         "view_count": product.view_count,
         "created_at": product.created_at,
         "images": [normalize_image_url(i.image_url) for i in product.images],
+        "thumbnail_images": [
+            normalize_image_url(i.thumbnail_url or i.image_url)
+            for i in product.images
+        ],
         "category": {
             "id": product.category.id,
             "key": product.category.key,

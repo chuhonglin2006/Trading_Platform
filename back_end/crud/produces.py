@@ -70,6 +70,10 @@ def build_list_item(product: Product) -> dict[str, Any]:
         "publish_province": product.publish_province,
         "created_at": product.created_at,
         "images": [normalize_image_url(i.image_url) for i in product.images],
+        "thumbnail_images": [
+            normalize_image_url(i.thumbnail_url or i.image_url)
+            for i in product.images
+        ],
         "category": {
             "id": product.category.id,
             "key": product.category.key,
@@ -537,14 +541,22 @@ description: str,category_id: int,campus: str,publish_province: str,images: list
             for image in images:
                 result = await upload_image(product_id=product_id,file=image)
                 uploaded_names.append(result["data"]["filename"])
+                uploaded_names.append(result["data"]["thumbnail_filename"])
                 image_url = normalize_image_url(result["data"]["image_url"])
                 if not image_url:
                     raise HTTPException(
                         status_code=status.HTTP_502_BAD_GATEWAY,
                         detail="图片服务器返回地址无效"
                     )
+                thumbnail_url = normalize_image_url(
+                    result["data"].get("thumbnail_url")
+                ) or image_url
                 image_urls.append(image_url)
-                session.add(ProductImage(product_id=product_id,image_url=image_url))
+                session.add(ProductImage(
+                    product_id=product_id,
+                    image_url=image_url,
+                    thumbnail_url=thumbnail_url,
+                ))
 
             await session.commit()
             published = True
@@ -687,6 +699,10 @@ async def search_product_from_mysql(product_name: str) -> dict[str, Any]:
                 # 统一转换图片地址
                 "images": [
                     normalize_image_url(image.image_url)
+                    for image in product.images
+                ],
+                "thumbnail_images": [
+                    normalize_image_url(image.thumbnail_url or image.image_url)
                     for image in product.images
                 ],
 
@@ -906,6 +922,10 @@ async def get_my_products(redis,user_id: int,page: int,page_size: int) -> Any | 
                     normalize_image_url(image.image_url)
                     for image in product.images
                 ],
+                "thumbnail_images": [
+                    normalize_image_url(image.thumbnail_url or image.image_url)
+                    for image in product.images
+                ],
 
                 "category": {
                     "id": product.category.id,
@@ -1038,6 +1058,10 @@ async def get_my_product_info(redis,user_id: int,product_id: int) -> Any | None:
 
                 "images": [
                     normalize_image_url(image.image_url)
+                    for image in product.images
+                ],
+                "thumbnail_images": [
+                    normalize_image_url(image.thumbnail_url or image.image_url)
                     for image in product.images
                 ],
 
@@ -1435,6 +1459,10 @@ async def get_others_products(redis,other_user_id: int,page: int,page_size: int)
                         "images": [
                             normalize_image_url(image.image_url)
                             for image in product.images
+                        ],
+                        "thumbnail_images": [
+                            normalize_image_url(image.thumbnail_url or image.image_url)
+                            for image in product.images
                         ]
                     }
                     for product in products
@@ -1558,10 +1586,15 @@ async def delete_my_product(redis,user_id: int,product_id: int) -> dict[str, Any
         images_class = await session.execute(image_stmt)
         images = images_class.scalars().all()
 
-        image_file_names = [
-            get_image_filename(image.image_url)
-            for image in images
-        ]
+        image_file_names = []
+        for image in images:
+            full_name = get_image_filename(image.image_url)
+            if full_name:
+                image_file_names.append(full_name)
+            if image.thumbnail_url:
+                thumbnail_name = get_image_filename(image.thumbnail_url)
+                if thumbnail_name:
+                    image_file_names.append(thumbnail_name)
 
         # 先删除聊天消息和会话
         # chat_conversations 通过 order_id 关联订单
@@ -1949,7 +1982,6 @@ async def mark_as_sold(redis,user_id: int,product_id: int) -> dict[str, Any]:
     )
 
     return response
-
 
 
 

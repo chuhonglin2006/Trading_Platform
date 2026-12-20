@@ -16,10 +16,18 @@ from tools.create_order_no import create_order_number
 from tools.logger import get_logger
 from tools.product_state import status_after_order_cancelled
 
-from crud.produces import invalidate_product
+from crud.produces import invalidate_product, refresh_seller_rank_and_invalidate
+from crud.users import invalidate_user
 
 logger = get_logger(__name__, "python")
 mysql_logger = get_logger(__name__, "mysql")
+
+# 订单防占单与频繁取消信用惩罚配置
+MAX_PENDING_ORDERS_PER_BUYER = 3   # 每个买家同时最多持有的待处理订单数
+PENDING_ORDER_TIMEOUT_HOURS = 24   # 下单后多久未双方确认见面则自动释放
+CANCEL_PENALTY_WINDOW_DAYS = 7     # 统计频繁取消的时间窗口
+CANCEL_FREE_COUNT = 2              # 窗口内前 N 次买家主动取消不扣分
+CANCEL_PENALTY_POINTS = 5          # 超出后每次取消扣除的信用分
 
 
 async def create_order(redis,user_id:int,product_id:int) -> dict[str,Any]:
@@ -32,6 +40,15 @@ async def create_order(redis,user_id:int,product_id:int) -> dict[str,Any]:
     """
     async with async_session_maker() as session:
         async with session.begin():
+            # 先锁买家行，串行化同一买家的下单/取消，避免并发绕过待处理订单上限
+            buyer = await session.scalar(
+                select(User).where(User.id == user_id).with_for_update()
+            )
+            if buyer is None:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail="用户不存在"
+                )
             stmt = (
                 select(Product)
                 .where(Product.id == product_id)
@@ -65,6 +82,20 @@ async def create_order(redis,user_id:int,product_id:int) -> dict[str,Any]:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="该商品已经被下单")
+            pending_count = (await session.execute(
+                select(func.count(Order.id)).where(
+                    Order.buyer_id == user_id,
+                    Order.status == "pending",
+                )
+            )).scalar_one()
+            if pending_count >= MAX_PENDING_ORDERS_PER_BUYER:
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail=(
+                        f"您当前待处理的订单已达上限（{MAX_PENDING_ORDERS_PER_BUYER} 笔），"
+                        "请先完成或取消已有订单"
+                    )
+                )
             seller = await session.scalar(
                 select(User).where(
                     User.id == product.seller_id))
@@ -128,19 +159,30 @@ async def create_order(redis,user_id:int,product_id:int) -> dict[str,Any]:
         )
         return order_data
 
-async def get_my_orders(user_id:int) -> dict[str,Any]:
+async def get_my_orders(user_id:int, page: int = 1, page_size: int = 10) -> dict[str,Any]:
     """
     获取用户订单
     :param user_id:用户id
     :return:用户订单
     """
+    if page < 1 or page_size < 1 or page_size > 50:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="分页参数不合法"
+        )
     async with async_session_maker() as session:
+        total = (await session.execute(
+            select(func.count(Order.id)).where(Order.buyer_id == user_id)
+        )).scalar_one()
         stmt= select(Order).where(
             Order.buyer_id == user_id
         ).options(
             selectinload(Order.product),
             selectinload(Order.seller)
-        ).order_by(Order.created_at.desc())
+        ).order_by(
+            Order.created_at.desc(),
+            Order.id.desc()
+        ).offset((page - 1) * page_size).limit(page_size)
         user_orders_class = await session.execute(stmt)
         user_orders = user_orders_class.scalars().all()
         user_order_list = []
@@ -167,7 +209,11 @@ async def get_my_orders(user_id:int) -> dict[str,Any]:
         return {
             "code": 200,
             "message": "获取成功",
-            "data": user_order_list
+            "data": user_order_list,
+            "total": total,
+            "page": page,
+            "page_size": page_size,
+            "has_more": page * page_size < total,
         }
 
 async def get_order_info(user_id:int,order_id:int) -> dict[str,Any]:
@@ -240,20 +286,31 @@ async def get_order_info(user_id:int,order_id:int) -> dict[str,Any]:
             }
         }
 
-async def get_my_sales(user_id: int) -> dict[str, Any]:
+async def get_my_sales(user_id: int, page: int = 1, page_size: int = 10) -> dict[str, Any]:
     """
     获取我出售的订单
     :param user_id:用户id
     :return:出售的订单
     """
+    if page < 1 or page_size < 1 or page_size > 50:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="分页参数不合法"
+        )
     async with async_session_maker() as session:
+        total = (await session.execute(
+            select(func.count(Order.id)).where(Order.seller_id == user_id)
+        )).scalar_one()
         stmt = (
             select(Order)
             .where(Order.seller_id == user_id)
             .options(
                 selectinload(Order.buyer),
                 selectinload(Order.product)
-            ).order_by(Order.created_at.desc()))
+            ).order_by(
+                Order.created_at.desc(),
+                Order.id.desc()
+            ).offset((page - 1) * page_size).limit(page_size))
         result = await session.execute(stmt)
         orders = result.scalars().all()
         order_list = []
@@ -277,7 +334,11 @@ async def get_my_sales(user_id: int) -> dict[str, Any]:
         return {
             "code": 200,
             "message": "获取成功",
-            "data": order_list
+            "data": order_list,
+            "total": total,
+            "page": page,
+            "page_size": page_size,
+            "has_more": page * page_size < total,
         }
 
 async def cancel_order(redis,user_id:int,order_id:int) -> dict[str,Any]:
@@ -290,6 +351,15 @@ async def cancel_order(redis,user_id:int,order_id:int) -> dict[str,Any]:
     """
     async with async_session_maker() as session:
         async with session.begin():
+            # 先锁操作者，保证取消次数统计与信用分扣减串行执行
+            actor = await session.scalar(
+                select(User).where(User.id == user_id).with_for_update()
+            )
+            if actor is None:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail="用户不存在"
+                )
             stmt = (
                 select(Order)
                 .where(Order.id == order_id)
@@ -333,10 +403,33 @@ async def cancel_order(redis,user_id:int,order_id:int) -> dict[str,Any]:
             cancel_time = datetime.datetime.now()
             order.status = "cancelled"
             order.cancelled_at = cancel_time
+            order.cancelled_by = user_id
             # 被驳回 / 强制下架的商品不能因为取消订单而重新上架
             product.status = status_after_order_cancelled(product.review_status)
             cancel_product_id = product.id
             cancel_seller_id = product.seller_id
+            credit_penalty = 0
+            new_credit_score = None
+            if cancel_role == "buyer":
+                new_credit_score = float(actor.credit_score or 0)
+                cutoff = cancel_time - timedelta(days=CANCEL_PENALTY_WINDOW_DAYS)
+                prior_cancel_count = (await session.execute(
+                    select(func.count(Order.id)).where(
+                        Order.buyer_id == user_id,
+                        Order.status == "cancelled",
+                        Order.cancelled_by == user_id,
+                        Order.cancelled_at.is_not(None),
+                        Order.cancelled_at >= cutoff,
+                    )
+                )).scalar_one()
+                if prior_cancel_count >= CANCEL_FREE_COUNT:
+                    credit_penalty = CANCEL_PENALTY_POINTS
+                    actor.credit_score = max(
+                        Decimal("0"),
+                        Decimal(actor.credit_score or 0)
+                        - Decimal(str(CANCEL_PENALTY_POINTS)),
+                    )
+                    new_credit_score = float(actor.credit_score)
             notification = {
                 "email": receiver.email,
                 "username": receiver.username,
@@ -348,19 +441,40 @@ async def cancel_order(redis,user_id:int,order_id:int) -> dict[str,Any]:
                 )
             }
         await invalidate_product(redis, cancel_product_id, cancel_seller_id)
+        if credit_penalty:
+            try:
+                await invalidate_user(redis, user_id)
+            except Exception:
+                logger.exception(
+                    "订单取消扣信用分后清理用户缓存失败 user_id=%s", user_id
+                )
+            try:
+                await refresh_seller_rank_and_invalidate(redis, user_id)
+            except Exception:
+                logger.exception(
+                    "订单取消扣信用分后刷新商品排序失败 user_id=%s", user_id
+                )
         logger.info(
-            "订单取消成功 order_id=%s user_id=%s role=%s",
+            "订单取消成功 order_id=%s user_id=%s role=%s credit_penalty=%s",
             order_id,
             user_id,
-            cancel_role
+            cancel_role,
+            credit_penalty,
         )
+        cancel_message = "订单取消成功"
+        if credit_penalty:
+            cancel_message = (
+                f"订单取消成功，本次取消扣除 {CANCEL_PENALTY_POINTS} 信用分"
+            )
         return {
             "code": 200,
-            "message": "订单取消成功",
+            "message": cancel_message,
             "data": {
                 "order_id": order_id,
                 "product_id": order.product_id,
-                "status": "cancelled"
+                "status": "cancelled",
+                "credit_penalty": credit_penalty,
+                "credit_score": new_credit_score,
             },
             "notification": notification
         }
@@ -501,6 +615,71 @@ async def auto_receive_orders() -> dict[str,Any]:
                 "count": count
             }
         }
+
+async def auto_cancel_stale_orders(redis) -> dict[str, Any]:
+    """
+    自动取消超时未确认见面的待处理订单，释放被占用的商品。
+    下单后超过 PENDING_ORDER_TIMEOUT_HOURS 小时，仍没有设置交易时间/地点，
+    且买卖双方均未确认交易安排的待处理订单会被取消；已设置或已确认
+    交易安排视为已有沟通，不自动取消。自动取消不扣信用分，cancelled_by 保持为空。
+    """
+    now = datetime.datetime.now()
+    deadline = now - timedelta(hours=PENDING_ORDER_TIMEOUT_HOURS)
+    released: list[tuple[int, int]] = []
+
+    async with async_session_maker() as session, session.begin():
+        stmt = (
+            select(Order)
+            .where(
+                Order.status == "pending",
+                Order.created_at <= deadline,
+                Order.meeting_time.is_(None),
+                Order.meeting_location.is_(None),
+                Order.buyer_meeting_confirmed.is_not(True),
+                Order.seller_meeting_confirmed.is_not(True),
+            )
+            .order_by(Order.created_at.asc(), Order.id.asc())
+            .limit(200)
+            .with_for_update()
+        )
+        orders = (await session.execute(stmt)).scalars().all()
+
+        for order in orders:
+            product = (await session.execute(
+                select(Product).where(
+                    Product.id == order.product_id
+                ).with_for_update()
+            )).scalar_one_or_none()
+
+            order.status = "cancelled"
+            order.cancelled_at = now
+            order.cancelled_by = None
+            if product is not None:
+                product.status = status_after_order_cancelled(
+                    product.review_status
+                )
+                released.append((product.id, product.seller_id))
+
+    # 事务提交后再清缓存；单个商品清缓存失败不影响其他商品
+    for product_id, seller_id in released:
+        try:
+            await invalidate_product(redis, product_id, seller_id)
+        except Exception:
+            logger.exception(
+                "超时订单自动取消后清理商品缓存失败 product_id=%s",
+                product_id,
+            )
+
+    if orders:
+        mysql_logger.info("超时待处理订单自动取消写入MySQL count=%s", len(orders))
+
+    return {
+        "code": 200,
+        "message": "超时订单自动取消处理结束",
+        "data": {
+            "count": len(orders),
+        },
+    }
 
 async def auto_complete_orders(redis) -> dict[str, Any]:
     """
@@ -867,10 +1046,6 @@ async def get_meting(user_id:int,order_id:int) -> dict[str,Any]:
                 "confirmed": confirmed
             }
         }
-
-
-
-
 
 
 

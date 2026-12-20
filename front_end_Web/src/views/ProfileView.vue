@@ -159,6 +159,15 @@
         >
           退出登录
         </button>
+
+        <button
+          class="logout-all-btn"
+          type="button"
+          :disabled="loggingOutAll"
+          @click="handleLogoutAll"
+        >
+          {{ loggingOutAll ? '退出中...' : '退出所有设备' }}
+        </button>
       </div>
 
     </section>
@@ -174,7 +183,7 @@
         </h2>
 
         <span>
-          共 {{ marketStore.completedSales.length }} 笔已完成销售
+          共 {{ marketStore.completedSalesCount }} 笔已完成销售
         </span>
 
       </div>
@@ -296,7 +305,7 @@
         我的订单
 
         <span class="tab-count">
-          {{ marketStore.orders.length }}
+          {{ marketStore.ordersTotal }}
         </span>
       </button>
 
@@ -311,7 +320,7 @@
         我的销售
 
         <span class="tab-count">
-          {{ marketStore.mySales.length }}
+          {{ marketStore.mySalesTotal }}
         </span>
       </button>
 
@@ -415,8 +424,8 @@
           >
 
             <img
-              v-if="product.images?.length"
-              :src="product.images[0]"
+              v-if="product.thumbnail || product.images?.length"
+              :src="product.thumbnail || product.images[0]"
               :alt="product.name"
               class="product-image"
             />
@@ -666,8 +675,8 @@
           <div class="product-image-wrapper">
 
             <img
-              v-if="product.images?.length"
-              :src="product.images[0]"
+              v-if="product.thumbnail || product.images?.length"
+              :src="product.thumbnail || product.images[0]"
               :alt="product.name"
               class="product-image"
             />
@@ -786,7 +795,7 @@
           </h2>
 
           <p>
-            共 {{ marketStore.orders.length }} 笔订单
+            共 {{ marketStore.ordersTotal }} 笔订单
           </p>
 
         </div>
@@ -884,6 +893,28 @@
 
       </div>
 
+      <!-- 订单分页：一次只加载一页，避免订单多时一次返回全部 -->
+      <div
+        v-if="marketStore.orders.length > 0"
+        class="orders-load-more"
+      >
+        <button
+          v-if="marketStore.ordersHasMore"
+          type="button"
+          class="load-more-btn"
+          :disabled="marketStore.ordersLoadingMore"
+          @click="handleLoadMoreOrders"
+        >
+          {{ marketStore.ordersLoadingMore ? '加载中...' : '加载更多订单' }}
+        </button>
+        <span
+          v-else
+          class="all-loaded-tip"
+        >
+          已显示全部订单
+        </span>
+      </div>
+
     </section>
 
 
@@ -905,7 +936,7 @@
           </h2>
 
           <p>
-            别人购买我的商品产生的订单
+            共 {{ marketStore.mySalesTotal }} 笔销售订单
           </p>
 
         </div>
@@ -1001,6 +1032,28 @@
 
         </div>
 
+      </div>
+
+      <!-- 销售订单分页 -->
+      <div
+        v-if="marketStore.mySales.length > 0"
+        class="orders-load-more"
+      >
+        <button
+          v-if="marketStore.mySalesHasMore"
+          type="button"
+          class="load-more-btn"
+          :disabled="marketStore.mySalesLoadingMore"
+          @click="handleLoadMoreMySales"
+        >
+          {{ marketStore.mySalesLoadingMore ? '加载中...' : '加载更多销售订单' }}
+        </button>
+        <span
+          v-else
+          class="all-loaded-tip"
+        >
+          已显示全部销售订单
+        </span>
       </div>
 
     </section>
@@ -1371,6 +1424,10 @@ import {
 } from '../api/studentVerifications'
 
 import {
+  authApi
+} from '../api/auth'
+
+import {
   useMarketStore
 } from '../stores/market'
 
@@ -1420,6 +1477,8 @@ const userStore = useUserStore()
 const safetyDialog = ref(null)
 
 const { show: showToast } = useToast()
+
+const loggingOutAll = ref(false)
 
 
 // =========================================================
@@ -2515,6 +2574,78 @@ function handleLogout() {
 
 }
 
+// 退出所有设备：撤销服务端该用户全部会话并清理本地登录状态
+async function handleLogoutAll() {
+  if (loggingOutAll.value) {
+    return
+  }
+
+  const confirmed = window.confirm(
+    '确定要退出所有设备吗？\n\n' +
+    '退出后，包括当前设备在内的所有设备都需要重新登录。'
+  )
+
+  if (!confirmed) {
+    return
+  }
+
+  loggingOutAll.value = true
+
+  try {
+    const result = await authApi.logoutAll()
+    assertLogoutAllSuccess(result)
+    userStore.logout()
+    marketStore.clearFavorites()
+    router.push({
+      name: 'auth'
+    })
+    showToast('已退出所有设备，请重新登录')
+  } catch (error) {
+    console.error('退出所有设备失败：', error)
+    window.alert(
+      describeError(error, '退出所有设备失败，请稍后重试')
+    )
+  } finally {
+    loggingOutAll.value = false
+  }
+}
+
+function assertLogoutAllSuccess(result) {
+  const code = Number(result?.code)
+  if (
+    result?.code !== undefined &&
+    !(code >= 200 && code < 300)
+  ) {
+    throw new Error(result?.message || '退出所有设备失败')
+  }
+}
+
+// =========================================================
+// 订单 / 销售分页加载
+// =========================================================
+
+async function handleLoadMoreOrders() {
+  try {
+    await marketStore.loadMoreOrders()
+  } catch (error) {
+    console.error('加载更多订单失败：', error)
+    showToast(
+      describeError(error, '加载更多订单失败，请稍后重试')
+    )
+  }
+}
+
+async function handleLoadMoreMySales() {
+  try {
+    await marketStore.loadMoreMySales()
+  } catch (error) {
+    console.error('加载更多销售订单失败：', error)
+    showToast(
+      describeError(error, '加载更多销售订单失败，请稍后重试')
+    )
+  }
+}
+
 
 // =========================================================
 // 商品状态
@@ -3450,6 +3581,45 @@ onUnmounted(() => {
   color: var(--ink);
 }
 
+.logout-all-btn {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--danger-soft);
+  color: var(--danger-deep);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform .3s ease-in-out, box-shadow .3s ease-in-out, background .3s ease-in-out, color .3s ease-in-out;
+}
+
+.logout-all-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--danger-soft);
+  color: var(--danger-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.logout-all-btn:active:not(:disabled) {
+  transform: translateY(0) scale(.96);
+}
+
+.logout-all-btn:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+  box-shadow: none;
+  transform: none;
+}
+
+.logout-all-btn:focus-visible,
+.load-more-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--primary-ring);
+}
+
 
 /* =========================================================
    销售统计
@@ -4207,6 +4377,44 @@ onUnmounted(() => {
   gap: 12px;
 }
 
+.orders-load-more {
+  display: flex;
+  justify-content: center;
+  padding: 22px 0 4px;
+}
+
+.load-more-btn {
+  padding: 10px 26px;
+  border: none;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: transform .3s ease-in-out, box-shadow .3s ease-in-out, background .3s ease-in-out;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--primary-soft-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.load-more-btn:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+  box-shadow: none;
+  transform: none;
+}
+
+.all-loaded-tip {
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
 
 .order-card {
   display: flex;
@@ -4424,7 +4632,8 @@ onUnmounted(() => {
 
 
   .verification-btn,
-  .logout-btn {
+  .logout-btn,
+  .logout-all-btn {
     width: 100%;
   }
 

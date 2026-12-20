@@ -7,6 +7,7 @@ from fastapi import HTTPException, status
 from modles.student_verifications import StudentVerification
 from modles.user import User
 from sqlalchemy import func, or_, select
+from tools.create_token import revoke_all_user_sessions
 from tools.ip_region import UNKNOWN_REGION, get_ip_region
 from tools.logger import get_logger
 
@@ -179,6 +180,12 @@ async def update_user_status(redis,user_id: int,new_status: str) -> dict[str, An
 
     # 提交成功之后清用户缓存
     await invalidate_user(redis, user_id)
+    if new_status == "banned":
+        try:
+            await revoke_all_user_sessions(redis, user_id)
+        except Exception:
+            # 封禁状态已提交，会话撤销失败只记日志，不回滚封禁
+            logger.exception("封禁用户后撤销会话失败 user_id=%s", user_id)
     logger.info(
         "管理员修改用户状态 user_id=%s status=%s",
         user_id,

@@ -24,6 +24,10 @@ class Order(Base):
     __table_args__ = (
         Index("ix_orders_auto_receive", "status", "auto_receive_at"),
         Index("ix_orders_auto_complete", "status", "received_at"),
+        Index("ix_orders_buyer_created", "buyer_id", "created_at", "id"),
+        Index("ix_orders_seller_created", "seller_id", "created_at", "id"),
+        Index("ix_orders_cancelled_by_time", "cancelled_by", "cancelled_at"),
+        Index("ix_orders_status_created", "status", "created_at"),
     )
 
     id: Mapped[int] = mapped_column(
@@ -106,6 +110,13 @@ class Order(Base):
 
     cancelled_at: Mapped[datetime | None] = mapped_column(
         DateTime,
+        nullable=True
+    )
+
+    # 手动取消人（买家或卖家）；系统自动取消为空，用于统计频繁取消
+    cancelled_by: Mapped[int | None] = mapped_column(
+        BigInteger,
+        ForeignKey("users.id"),
         nullable=True
     )
 

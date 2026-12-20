@@ -122,6 +122,22 @@ export const useMarketStore = defineStore('market', () => {
   const mySales = ref(readArray('cm_mysales'))
   const reports = ref(readArray('cm_reports'))
 
+  // 订单 / 销售分页状态（后端一次只返回一页，不再全量加载）
+  const ordersTotal = ref(orders.value.length)
+  const ordersPage = ref(1)
+  const ordersPageSize = ref(10)
+  const ordersHasMore = ref(false)
+  const ordersLoadingMore = ref(false)
+
+  const mySalesTotal = ref(mySales.value.length)
+  const mySalesPage = ref(1)
+  const mySalesPageSize = ref(10)
+  const mySalesHasMore = ref(false)
+  const mySalesLoadingMore = ref(false)
+
+  // 销售统计接口返回的汇总（不依赖分页后的当前页列表）
+  const salesStats = ref(null)
+
   // =========================
   // 搜索 / 分类
   // =========================
@@ -202,6 +218,15 @@ export const useMarketStore = defineStore('market', () => {
     favorites.value = new Set()
     orders.value = []
     mySales.value = []
+    ordersTotal.value = 0
+    ordersPage.value = 1
+    ordersHasMore.value = false
+    ordersLoadingMore.value = false
+    mySalesTotal.value = 0
+    mySalesPage.value = 1
+    mySalesHasMore.value = false
+    mySalesLoadingMore.value = false
+    salesStats.value = null
     reports.value = []
     myProducts.value = []
     myProductsTotal.value = 0
@@ -280,6 +305,12 @@ export const useMarketStore = defineStore('market', () => {
       images: Array.isArray(product.images)
         ? product.images
         : [],
+
+      thumbnail:
+        (Array.isArray(product.thumbnail_images) &&
+          product.thumbnail_images[0]) ||
+        (Array.isArray(product.images) && product.images[0]) ||
+        '',
 
       category:
         category.key ||
@@ -1003,12 +1034,24 @@ export const useMarketStore = defineStore('market', () => {
   })
 
   const totalRevenue = computed(() => {
+    if (
+      salesStats.value &&
+      salesStats.value.total_amount !== undefined &&
+      salesStats.value.total_amount !== null
+    ) {
+      return Number(salesStats.value.total_amount || 0)
+    }
     return completedSales.value.reduce(
       (sum, sale) =>
         sum +
         Number(sale.amount || 0),
       0
     )
+  })
+
+  const completedSalesCount = computed(() => {
+    const count = Number(salesStats.value?.completed_orders)
+    return Number.isFinite(count) ? count : completedSales.value.length
   })
 
   // =========================
@@ -1107,27 +1150,86 @@ export const useMarketStore = defineStore('market', () => {
   // 订单
   // =========================
 
-  async function fetchOrders() {
-    const result =
-      await ordersApi.listMine()
+  function readPageMeta(result, page, pageSize, total, loadedCount) {
+    const responseTotal = Number(result?.total ?? result?.data?.total)
+    const nextTotal = Number.isFinite(responseTotal) ? responseTotal : total
+    const hasMoreValue = result?.has_more ?? result?.data?.has_more
+    const hasMore = hasMoreValue !== undefined
+      ? Boolean(hasMoreValue)
+      : loadedCount < nextTotal
+    return {
+      total: nextTotal,
+      page,
+      pageSize,
+      hasMore,
+    }
+  }
 
-    assertSuccess(
-      result,
-      '获取订单失败'
-    )
+  async function fetchOrders(
+    currentPage = 1,
+    currentPageSize = ordersPageSize.value,
+    append = false
+  ) {
+    if (append && ordersLoadingMore.value) return
+    if (append) ordersLoadingMore.value = true
+    try {
+      const result =
+        await ordersApi.listMine({
+          page: currentPage,
+          page_size: currentPageSize,
+        })
 
-    orders.value =
-      normalizeList(result)
-        .map(convertOrder)
-
-    localStorage.setItem(
-      'cm_orders',
-      JSON.stringify(
-        orders.value
+      assertSuccess(
+        result,
+        '获取订单失败'
       )
-    )
 
-    return result
+      const nextOrders =
+        normalizeList(result)
+          .map(convertOrder)
+
+      if (append) {
+        const seen = new Set(orders.value.map(item => String(item.id)))
+        orders.value = [
+          ...orders.value,
+          ...nextOrders.filter(item => !seen.has(String(item.id))),
+        ]
+      } else {
+        orders.value = nextOrders
+      }
+
+      const meta = readPageMeta(
+        result,
+        currentPage,
+        currentPageSize,
+        ordersTotal.value,
+        orders.value.length
+      )
+      ordersTotal.value = meta.total
+      ordersPage.value = meta.page
+      ordersPageSize.value = meta.pageSize
+      ordersHasMore.value = meta.hasMore
+
+      localStorage.setItem(
+        'cm_orders',
+        JSON.stringify(
+          orders.value
+        )
+      )
+
+      return result
+    } finally {
+      if (append) ordersLoadingMore.value = false
+    }
+  }
+
+  async function loadMoreOrders() {
+    if (ordersLoadingMore.value || !ordersHasMore.value) return
+    return fetchOrders(
+      ordersPage.value + 1,
+      ordersPageSize.value,
+      true
+    )
   }
 
   async function createOrder(
@@ -1160,6 +1262,10 @@ export const useMarketStore = defineStore('market', () => {
 
     if (order) {
       orders.value.unshift(order)
+      ordersTotal.value = Math.max(
+        ordersTotal.value + 1,
+        orders.value.length
+      )
     } else {
       await fetchOrders()
     }
@@ -1206,27 +1312,89 @@ export const useMarketStore = defineStore('market', () => {
   // 销售记录
   // =========================
 
-  async function fetchMySales() {
-    const result =
-      await salesApi.listMine()
+  async function fetchSalesStatistics() {
+    try {
+      const result = await ordersApi.salesStatistics()
+      assertSuccess(result, '获取销售统计失败')
+      const stats = unwrapData(result)
+      salesStats.value =
+        stats && typeof stats === 'object' && !Array.isArray(stats)
+          ? stats
+          : null
+    } catch (error) {
+      // 统计失败不影响销售列表本身，页面回退到按已加载列表计算。
+      console.error('获取销售统计失败:', error)
+      salesStats.value = null
+    }
+  }
 
-    assertSuccess(
-      result,
-      '获取销售记录失败'
-    )
+  async function fetchMySales(
+    currentPage = 1,
+    currentPageSize = mySalesPageSize.value,
+    append = false
+  ) {
+    if (append && mySalesLoadingMore.value) return
+    if (append) mySalesLoadingMore.value = true
+    try {
+      const [result] = await Promise.all([
+        salesApi.listMine({
+          page: currentPage,
+          page_size: currentPageSize,
+        }),
+        fetchSalesStatistics(),
+      ])
 
-    mySales.value =
-      normalizeList(result)
-        .map(convertSale)
-
-    localStorage.setItem(
-      'cm_mysales',
-      JSON.stringify(
-        mySales.value
+      assertSuccess(
+        result,
+        '获取销售记录失败'
       )
-    )
 
-    return result
+      const nextSales =
+        normalizeList(result)
+          .map(convertSale)
+
+      if (append) {
+        const seen = new Set(mySales.value.map(item => String(item.id)))
+        mySales.value = [
+          ...mySales.value,
+          ...nextSales.filter(item => !seen.has(String(item.id))),
+        ]
+      } else {
+        mySales.value = nextSales
+      }
+
+      const meta = readPageMeta(
+        result,
+        currentPage,
+        currentPageSize,
+        mySalesTotal.value,
+        mySales.value.length
+      )
+      mySalesTotal.value = meta.total
+      mySalesPage.value = meta.page
+      mySalesPageSize.value = meta.pageSize
+      mySalesHasMore.value = meta.hasMore
+
+      localStorage.setItem(
+        'cm_mysales',
+        JSON.stringify(
+          mySales.value
+        )
+      )
+
+      return result
+    } finally {
+      if (append) mySalesLoadingMore.value = false
+    }
+  }
+
+  async function loadMoreMySales() {
+    if (mySalesLoadingMore.value || !mySalesHasMore.value) return
+    return fetchMySales(
+      mySalesPage.value + 1,
+      mySalesPageSize.value,
+      true
+    )
   }
 
   async function markAsSold(product) {
@@ -1522,17 +1690,31 @@ export const useMarketStore = defineStore('market', () => {
     clearFavorites,
 
     orders,
+    ordersTotal,
+    ordersPage,
+    ordersPageSize,
+    ordersHasMore,
+    ordersLoadingMore,
     fetchOrders,
+    loadMoreOrders,
     createOrder,
     cancelOrder,
     completeOrder,
     buy,
 
     mySales,
+    mySalesTotal,
+    mySalesPage,
+    mySalesPageSize,
+    mySalesHasMore,
+    mySalesLoadingMore,
+    salesStats,
     completedSales,
+    completedSalesCount,
     soldCount,
     totalRevenue,
     fetchMySales,
+    loadMoreMySales,
     markAsSold,
     seedMySalesIfNeeded,
 

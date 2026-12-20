@@ -23,7 +23,7 @@ const heartMarkup = `<svg viewBox="0 0 24 24" fill="none">${ICON_HEART}</svg>`
 const imageError = ref(false)
 
 watch(
-  () => props.product.images?.[0],
+  () => props.product.thumbnail || props.product.images?.[0],
   () => { imageError.value = false }
 )
 
@@ -54,8 +54,8 @@ function onOpen() {
     <!-- 商品图片 -->
     <div class="card-media">
       <img
-        v-if="product.images && product.images.length > 0 && !imageError"
-        :src="product.images[0]"
+        v-if="(product.thumbnail || (product.images && product.images.length > 0)) && !imageError"
+        :src="product.thumbnail || product.images[0]"
         :alt="product.name"
         class="product-image"
         loading="lazy"

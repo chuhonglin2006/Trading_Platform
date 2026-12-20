@@ -16,7 +16,7 @@ from crud.orders import (
 )
 from crud.users import get_user_info
 from database.redis_config import get_redis
-from fastapi import APIRouter, BackgroundTasks, Body, Depends
+from fastapi import APIRouter, BackgroundTasks, Body, Depends, Query
 from schemas.orders import MeetingRequest
 from tools.email import send_cancel_notification, send_new_order_notification
 
@@ -41,8 +41,16 @@ async def create_my_order(background_tasks: BackgroundTasks,product_id:int = Bod
 
 """获取我的订单接口"""
 @order.get("/api/orders/my")
-async def get_orders(current_user = Depends(get_user_info)) -> dict[str,Any]:
-    result = await get_my_orders(current_user["id"])
+async def get_orders(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=50),
+    current_user=Depends(get_user_info),
+) -> dict[str,Any]:
+    result = await get_my_orders(
+        current_user["id"],
+        page=page,
+        page_size=page_size,
+    )
     return result
 
 """获取订单详情接口"""
@@ -56,9 +64,16 @@ async def get_my_order_info(order_id:int,current_user = Depends(get_user_info)) 
 
 """获取出售的订单接口"""
 @order.get("/api/sales/my")
-async def get_my_sales_api(current_user=Depends(get_user_info)) -> dict[str,Any]:
+async def get_my_sales_api(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=50),
+    current_user=Depends(get_user_info),
+) -> dict[str,Any]:
     result = await get_my_sales(
-        user_id=current_user["id"])
+        user_id=current_user["id"],
+        page=page,
+        page_size=page_size,
+    )
     return result
 
 """取消订单接口"""
@@ -136,7 +151,6 @@ async def get_order_meeting(order_id:int,current_user = Depends(get_user_info)) 
         order_id=order_id
     )
     return result
-
 
 
 

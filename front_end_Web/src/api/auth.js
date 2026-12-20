@@ -32,6 +32,11 @@ export const authApi = {
     return request.post('/auth/logout', { refresh_token: refreshToken })
   },
 
+  // 退出所有设备：撤销当前用户全部 refresh token 和 access token
+  logoutAll() {
+    return request.post('/auth/logout-all')
+  },
+
   // 忘记密码：发送邮箱验证码（后端不会透露邮箱是否已注册）
   forgotSendCode(email, captchaId, captchaCode) {
     return request.post('/auth/forgot-password/send-code', {

@@ -959,10 +959,14 @@ import {
 
 import { getApiErrorMessage } from '../utils/apiError'
 
+import { useToast } from '../composables/useToast'
+
 
 const route = useRoute()
 
 const router = useRouter()
+
+const { show: showToast } = useToast()
 
 
 /* =========================================================
@@ -2293,12 +2297,16 @@ async function handleCancelOrder() {
 
   try {
 
-    await ordersApi.cancel(
+    const result = await ordersApi.cancel(
       order.value.id
     )
 
 
     await loadOrder()
+
+    if (result?.message) {
+      showToast(result.message)
+    }
 
   } catch (err) {
 

@@ -110,7 +110,10 @@ async def get_all_products(page: int = 1,page_size: int = 20,keyword: str = "",r
                 "images": [
                     {
                         "id": image.id,
-                        "url": normalize_image_url(image.image_url)
+                        "url": normalize_image_url(image.image_url),
+                        "thumbnail_url": normalize_image_url(
+                            image.thumbnail_url or image.image_url
+                        ),
                     }
                     for image in product.images
                 ],

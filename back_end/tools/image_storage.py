@@ -6,6 +6,14 @@ from pathlib import Path
 
 from fastapi import HTTPException, UploadFile, status
 
+from tools.image_processor import (
+    AVATAR_MAX_DIMENSION,
+    AVATAR_QUALITY,
+    PRODUCT_IMAGE_MAX_DIMENSION,
+    PRODUCT_THUMBNAIL_MAX_DIMENSION,
+    ImageProcessingError,
+    process_image_to_webp,
+)
 from tools.logger import get_logger
 
 logger = get_logger(__name__, "image")
@@ -43,7 +51,8 @@ def _bad_request(detail: str) -> HTTPException:
 
 async def upload_image(product_id: int, file: UploadFile) -> dict:
     """
-    保存商品图片。返回结构和原来的图片服务器保持一致，
+    保存商品图片：校验后去除 EXIF、压缩转 WebP，并生成缩略图。
+    返回结构在原有基础上增加 thumbnail_url / thumbnail_filename。
     """
     if product_id <= 0:
         raise _bad_request("商品ID无效")
@@ -59,12 +68,29 @@ async def upload_image(product_id: int, file: UploadFile) -> dict:
     if extension is None:
         raise _bad_request("只允许上传 JPG、PNG、WEBP 图片")
 
-    filename = f"{uuid.uuid4().hex}{extension}"
+    try:
+        image_data, thumbnail_data = await asyncio.to_thread(
+            process_image_to_webp,
+            data,
+            max_dimension=PRODUCT_IMAGE_MAX_DIMENSION,
+            thumbnail_max_dimension=PRODUCT_THUMBNAIL_MAX_DIMENSION,
+            label="图片",
+        )
+    except ImageProcessingError as exc:
+        raise _bad_request(str(exc))
+
+    filename = f"{uuid.uuid4().hex}.webp"
+    thumbnail_filename = f"{uuid.uuid4().hex}_thumb.webp"
     product_dir = IMAGE_DIR / str(product_id)
 
     def _write() -> None:
         product_dir.mkdir(parents=True, exist_ok=True)
-        (product_dir / filename).write_bytes(data)
+        (product_dir / filename).write_bytes(image_data)
+        try:
+            (product_dir / thumbnail_filename).write_bytes(thumbnail_data)
+        except Exception:
+            (product_dir / filename).unlink(missing_ok=True)
+            raise
 
     try:
         # 磁盘写入放进线程，避免阻塞事件循环
@@ -79,9 +105,10 @@ async def upload_image(product_id: int, file: UploadFile) -> dict:
         )
 
     logger.info(
-        "图片上传成功 product_id=%s filename=%s size=%s",
+        "图片上传成功 product_id=%s filename=%s size=%s original_size=%s",
         product_id,
         filename,
+        len(image_data),
         len(data),
     )
     return {
@@ -90,8 +117,10 @@ async def upload_image(product_id: int, file: UploadFile) -> dict:
         "data": {
             "filename": filename,
             "image_url": f"/images/{product_id}/{filename}",
+            "thumbnail_filename": thumbnail_filename,
+            "thumbnail_url": f"/images/{product_id}/{thumbnail_filename}",
             "product_id": product_id,
-            "size": len(data),
+            "size": len(image_data),
         },
     }
 
@@ -132,7 +161,7 @@ async def delete_image(product_id: int, file_name: str) -> dict:
 
 
 async def save_avatar(file: UploadFile) -> str:
-    """保存用户头像，返回可访问的 /images/avatars/<uuid>.<ext> 地址。"""
+    """保存用户头像（去除 EXIF、压缩并转 WebP），返回可访问地址。"""
     data = await file.read(AVATAR_MAX_FILE_SIZE + 1)
     if not data:
         raise _bad_request("头像文件为空")
@@ -143,12 +172,23 @@ async def save_avatar(file: UploadFile) -> str:
     if extension is None:
         raise _bad_request("只允许上传 JPG、PNG、WEBP 格式的头像")
 
-    filename = f"{uuid.uuid4().hex}{extension}"
+    try:
+        image_data, _ = await asyncio.to_thread(
+            process_image_to_webp,
+            data,
+            max_dimension=AVATAR_MAX_DIMENSION,
+            quality=AVATAR_QUALITY,
+            label="头像",
+        )
+    except ImageProcessingError as exc:
+        raise _bad_request(str(exc))
+
+    filename = f"{uuid.uuid4().hex}.webp"
     avatar_dir = IMAGE_DIR / AVATAR_SUBDIR
 
     def _write() -> None:
         avatar_dir.mkdir(parents=True, exist_ok=True)
-        (avatar_dir / filename).write_bytes(data)
+        (avatar_dir / filename).write_bytes(image_data)
 
     try:
         await asyncio.to_thread(_write)
@@ -159,7 +199,12 @@ async def save_avatar(file: UploadFile) -> str:
             detail="头像保存失败",
         )
 
-    logger.info("头像上传成功 filename=%s size=%s", filename, len(data))
+    logger.info(
+        "头像上传成功 filename=%s size=%s original_size=%s",
+        filename,
+        len(image_data),
+        len(data),
+    )
     return f"{AVATAR_URL_PREFIX}{filename}"
 
 

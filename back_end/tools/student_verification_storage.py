@@ -10,6 +10,12 @@ from pathlib import Path
 
 from fastapi import HTTPException, UploadFile, status
 
+from tools.image_processor import (
+    STUDENT_VERIFICATION_MAX_DIMENSION,
+    STUDENT_VERIFICATION_QUALITY,
+    ImageProcessingError,
+    process_image_to_webp,
+)
 from tools.logger import get_logger
 
 logger = get_logger(__name__, "image")
@@ -68,21 +74,39 @@ async def save_student_verification_images(
     cover_image: UploadFile | None,
     first_page_image: UploadFile | None,
 ) -> tuple[str, str]:
-    """校验并保存封面、第一页两张图片，返回两个随机文件名。"""
-    cover_data, cover_ext = await _read_and_validate(cover_image, "学生证封面")
-    first_data, first_ext = await _read_and_validate(
+    """校验、去除 EXIF 并压缩保存封面与第一页，返回两个随机文件名。"""
+    cover_data, _ = await _read_and_validate(cover_image, "学生证封面")
+    first_data, _ = await _read_and_validate(
         first_page_image, "学生证第一页内容"
     )
 
-    cover_name = f"{uuid.uuid4().hex}{cover_ext}"
-    first_name = f"{uuid.uuid4().hex}{first_ext}"
+    try:
+        cover_webp, _ = await asyncio.to_thread(
+            process_image_to_webp,
+            cover_data,
+            max_dimension=STUDENT_VERIFICATION_MAX_DIMENSION,
+            quality=STUDENT_VERIFICATION_QUALITY,
+            label="学生证封面",
+        )
+        first_webp, _ = await asyncio.to_thread(
+            process_image_to_webp,
+            first_data,
+            max_dimension=STUDENT_VERIFICATION_MAX_DIMENSION,
+            quality=STUDENT_VERIFICATION_QUALITY,
+            label="学生证第一页内容",
+        )
+    except ImageProcessingError as exc:
+        raise _bad_request(str(exc))
+
+    cover_name = f"{uuid.uuid4().hex}.webp"
+    first_name = f"{uuid.uuid4().hex}.webp"
 
     def _write() -> None:
         STUDENT_VERIFICATION_DIR.mkdir(parents=True, exist_ok=True)
         cover_path = STUDENT_VERIFICATION_DIR / cover_name
-        cover_path.write_bytes(cover_data)
+        cover_path.write_bytes(cover_webp)
         try:
-            (STUDENT_VERIFICATION_DIR / first_name).write_bytes(first_data)
+            (STUDENT_VERIFICATION_DIR / first_name).write_bytes(first_webp)
         except Exception:
             cover_path.unlink(missing_ok=True)
             raise

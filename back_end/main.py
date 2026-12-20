@@ -33,14 +33,21 @@ from tools.client_ip import get_client_ip
 from tools.image_storage import IMAGE_DIR
 from tools.lifespan import lifespan
 from tools.logger import configure_uvicorn_logging, get_logger
+import os
 
 logger = get_logger(__name__, "python")
 configure_uvicorn_logging("python")
 
 
-app = FastAPI(lifespan=lifespan)
 
 
+ENABLE_DOCS = os.getenv("ENABLE_DOCS", "").lower() in ("1", "true", "yes")
+app = FastAPI(
+    lifespan=lifespan,
+    docs_url="/docs" if ENABLE_DOCS else None,
+    redoc_url="/redoc" if ENABLE_DOCS else None,
+    openapi_url="/openapi.json" if ENABLE_DOCS else None,
+)
 
 
 @app.middleware("http")

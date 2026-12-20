@@ -103,5 +103,14 @@ export const ordersApi = {
     return request.post(
       `/orders/${encodeURIComponent(orderId)}/meeting/confirm`
     )
-  }
+  },
+
+  /**
+   * 获取销售统计
+   *
+   * GET /api/sales-statistics
+   */
+  salesStatistics() {
+    return request.get('/sales-statistics')
+  },
 }

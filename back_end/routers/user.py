@@ -8,6 +8,7 @@ from crud.users import (
     remove_user_avatar,
     refresh_tokens,
     request_device_login_code,
+    revoke_all_user_sessions,
     revoke_refresh_token,
     send_code,
     set_user_avatar,
@@ -143,6 +144,12 @@ async def refresh(data:RefreshRequest,redis = Depends(get_redis)) -> dict[str,st
 async def logout(data:RefreshRequest,redis = Depends(get_redis)) -> dict[str,Any]:
     await revoke_refresh_token(redis,data.refresh_token)
     return {"code": 200, "message": "已退出"}
+
+"""退出所有设备接口 让该用户全部 refresh token 与 access token 失效"""
+@user.post("/api/auth/logout-all")
+async def logout_all(current_user: dict = Depends(get_user_info), redis = Depends(get_redis)) -> dict[str,Any]:
+    await revoke_all_user_sessions(redis, current_user["id"])
+    return {"code": 200, "message": "已退出所有设备，请重新登录"}
 
 """获取当前用户信息接口"""
 @user.get("/api/auth/me")

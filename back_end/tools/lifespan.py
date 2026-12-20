@@ -10,6 +10,7 @@ from sqlalchemy import text
 from tools.add_ip_data_to_memory import init_ip_region_searcher
 from tools.disk_monitor import disk_monitor_loop
 from tools.ensure_feedback_schema import ensure_feedback_schema
+from tools.ensure_hardening_schema import ensure_hardening_schema
 from tools.ensure_profile_schema import ensure_profile_schema
 from tools.flush_view_counts import flush_view_counts, view_count_flush_loop
 from tools.ip_region import (
@@ -67,6 +68,7 @@ async def lifespan(app: FastAPI):
         await ensure_feedback_schema()
         await ensure_product_region_schema()
         await ensure_review_schema()
+        await ensure_hardening_schema()
         await upgrade_product_publish_regions(app.state.redis)
         region_task = asyncio.create_task(
             backfill_product_publish_provinces(app.state.redis)
