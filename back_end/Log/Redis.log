@@ -1,0 +1,123 @@
+2026-12-20 18:21:48 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 18:21:48 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 18:21:48 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=28
+2026-12-20 18:21:48 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=9
+2026-12-20 18:21:48 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=28
+2026-12-20 18:21:48 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 19:09:41 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 19:09:41 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 19:09:41 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=29
+2026-12-20 19:09:41 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 19:09:41 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=29
+2026-12-20 19:09:41 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 19:10:02 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-20 20:20:01 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 20:20:01 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 20:20:01 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=30
+2026-12-20 20:20:01 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 20:20:01 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=30
+2026-12-20 20:20:01 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 20:20:01 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=31
+2026-12-20 20:20:01 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-20 20:20:10 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 20:20:10 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 20:20:10 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=32
+2026-12-20 20:20:10 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 20:20:10 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=32
+2026-12-20 20:20:10 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 20:20:12 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=33
+2026-12-20 20:20:12 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-20 20:20:24 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 20:20:24 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 20:20:24 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=34
+2026-12-20 20:20:24 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 20:20:24 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=34
+2026-12-20 20:20:24 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 20:20:30 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=35
+2026-12-20 20:20:30 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-20 20:20:38 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 20:20:38 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 20:20:38 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=36
+2026-12-20 20:20:38 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 20:20:38 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=36
+2026-12-20 20:20:38 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 20:20:44 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=38
+2026-12-20 20:20:44 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-20 20:20:53 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 20:20:53 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 20:20:53 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=39
+2026-12-20 20:20:53 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 20:20:53 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=39
+2026-12-20 20:20:53 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 20:20:59 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=41
+2026-12-20 20:20:59 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-20 20:21:21 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-20 20:21:21 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-20 20:21:21 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=42
+2026-12-20 20:21:21 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-20 20:21:21 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=42
+2026-12-20 20:21:21 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-20 20:21:28 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=43
+2026-12-20 20:21:29 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=44
+2026-12-20 20:21:29 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=45
+2026-12-20 20:21:30 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=46
+2026-12-20 20:21:31 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=47
+2026-12-20 20:21:32 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=48
+2026-12-20 20:21:33 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=49
+2026-12-20 20:21:33 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=50
+2026-12-20 20:21:33 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=51
+2026-12-20 20:21:34 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=52
+2026-12-20 20:21:35 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=53
+2026-12-20 20:21:36 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=54
+2026-12-20 20:21:36 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=55
+2026-12-20 20:21:36 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=56
+2026-12-20 20:21:36 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=57
+2026-12-20 20:21:36 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=59
+2026-12-20 20:21:36 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-21 11:54:25 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-21 11:54:25 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-21 11:54:25 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=0
+2026-12-21 11:54:25 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=60
+2026-12-21 11:54:25 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=61
+2026-12-21 11:54:25 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=60
+2026-12-21 11:54:25 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-21 11:54:25 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-21 11:54:57 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-21 11:54:57 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-21 11:54:57 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=62
+2026-12-21 11:54:57 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=1
+2026-12-21 11:54:57 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=62
+2026-12-21 11:54:57 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-21 11:54:58 | WARNING  | backend.redis.crud.users | 登录冷却中 ip=203.0.113.10 retry_after=60
+2026-12-21 11:54:58 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-21 11:55:26 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-21 11:55:26 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-21 11:55:26 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=63
+2026-12-21 11:55:26 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=1
+2026-12-21 11:55:26 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=63
+2026-12-21 11:55:26 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-21 11:55:27 | WARNING  | backend.redis.crud.users | 登录冷却中 ip=203.0.113.10 retry_after=60
+2026-12-21 11:55:28 | WARNING  | backend.redis.crud.users | 登录失败次数达到上限 ip=203.0.113.10 retry_after=60
+2026-12-21 11:55:28 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-21 11:55:58 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-21 11:55:58 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-21 11:55:58 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=64
+2026-12-21 11:55:58 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=1
+2026-12-21 11:55:58 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=64
+2026-12-21 11:55:58 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-21 11:55:59 | WARNING  | backend.redis.crud.users | 登录冷却中 ip=203.0.113.10 retry_after=60
+2026-12-21 11:56:00 | WARNING  | backend.redis.crud.users | 登录冷却中 ip=203.0.113.10 retry_after=900
+2026-12-21 11:56:00 | WARNING  | backend.redis.crud.users | 同一 IP 登录失败次数达到上限 ip=203.0.113.10 retry_after=900
+2026-12-21 11:56:01 | WARNING  | backend.redis.tools.admin_login_limit | 管理员登录被限制 ip=203.0.113.10 retry_after=120
+2026-12-21 11:56:02 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭
+2026-12-21 12:10:14 | INFO     | backend.redis.database.redis_config | Redis连接成功 host=127.0.0.1 port=6379 max_connections=50
+2026-12-21 12:10:14 | INFO     | backend.redis.tools.lifespan | 浏览量刷新后台任务已启动
+2026-12-21 12:10:14 | INFO     | backend.redis.tools.product_cache_version | 商品缓存版本已更新 version=65
+2026-12-21 12:10:14 | INFO     | backend.redis.tools.warm_up_cache | 商品分类和热门商品缓存预热完成 categories=8 products=1
+2026-12-21 12:10:14 | INFO     | backend.redis.tools.warm_up_cache | 商品列表缓存预热完成 pages=1 page_size=20 version=65
+2026-12-21 12:10:14 | INFO     | backend.redis.tools.lifespan | Redis缓存预热完成
+2026-12-21 12:10:15 | WARNING  | backend.redis.crud.users | 登录冷却中 ip=203.0.113.10 retry_after=60
+2026-12-21 12:10:16 | WARNING  | backend.redis.crud.users | 登录冷却中 ip=203.0.113.10 retry_after=900
+2026-12-21 12:10:16 | WARNING  | backend.redis.crud.users | 同一 IP 登录失败次数达到上限 ip=203.0.113.10 retry_after=900
+2026-12-21 12:10:17 | WARNING  | backend.redis.tools.admin_login_limit | 管理员登录被限制 ip=203.0.113.10 retry_after=120
+2026-12-21 12:10:18 | INFO     | backend.redis.database.redis_config | Redis连接池已关闭

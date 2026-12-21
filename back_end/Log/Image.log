@@ -1,0 +1,23 @@
+2026-12-20 20:20:30 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=ad1b08e6b18c4df48c79ce7cc9d897bd.webp size=434 original_size=8423
+2026-12-20 20:20:30 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=4066be6541954a0fab1aa88da66b8825.webp size=202 original_size=639
+2026-12-20 20:20:30 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=ad1b08e6b18c4df48c79ce7cc9d897bd.webp
+2026-12-20 20:20:30 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=4066be6541954a0fab1aa88da66b8825.webp
+2026-12-20 20:20:30 | INFO     | backend.image.tools.student_verification_storage | 学生认证材料保存成功 cover=317768c3753e470fa4aad8ad148ef82d.webp first_page=3881344937984c4588aee9d17c8e27f6.webp
+2026-12-20 20:20:44 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=ab2e36cb6d9d4ae7920e6de8119a5889.webp size=434 original_size=8423
+2026-12-20 20:20:44 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=12975d49041746729d7f089afd3bbb80.webp size=202 original_size=639
+2026-12-20 20:20:44 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=ab2e36cb6d9d4ae7920e6de8119a5889.webp
+2026-12-20 20:20:44 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=12975d49041746729d7f089afd3bbb80.webp
+2026-12-20 20:20:44 | INFO     | backend.image.tools.student_verification_storage | 学生认证材料保存成功 cover=209d6a6b974c4a58841e35c281f38e90.webp first_page=2feac493c2ab428c8038acbb253c1134.webp
+2026-12-20 20:20:44 | INFO     | backend.image.tools.image_storage | 图片上传成功 product_id=101533 filename=950aef1847d54df7b737aa190be543ef.webp size=948 original_size=8423
+2026-12-20 20:20:59 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=71dfda3c91ad4685a30a86a452bc241a.webp size=434 original_size=8423
+2026-12-20 20:20:59 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=1cde9a91d9794db78d6beecf87f00294.webp size=202 original_size=639
+2026-12-20 20:20:59 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=71dfda3c91ad4685a30a86a452bc241a.webp
+2026-12-20 20:20:59 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=1cde9a91d9794db78d6beecf87f00294.webp
+2026-12-20 20:20:59 | INFO     | backend.image.tools.student_verification_storage | 学生认证材料保存成功 cover=2113a50648e14779832b8e34f0df72d4.webp first_page=9bf51aa852b04f45a3ab2d35c421e401.webp
+2026-12-20 20:20:59 | INFO     | backend.image.tools.image_storage | 图片上传成功 product_id=101534 filename=59f0c5be5e9e4f81a1ccfa745b716c0a.webp size=948 original_size=8423
+2026-12-20 20:21:27 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=a4fdf681b89841108f31f5673bfa054b.webp size=434 original_size=8423
+2026-12-20 20:21:27 | INFO     | backend.image.tools.image_storage | 头像上传成功 filename=21d8adf106ce44f4811f739cd08bfd65.webp size=202 original_size=639
+2026-12-20 20:21:27 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=a4fdf681b89841108f31f5673bfa054b.webp
+2026-12-20 20:21:27 | INFO     | backend.image.tools.image_storage | 头像文件删除成功 filename=21d8adf106ce44f4811f739cd08bfd65.webp
+2026-12-20 20:21:28 | INFO     | backend.image.tools.student_verification_storage | 学生认证材料保存成功 cover=e46e0d64da9d4b5ba17740b4ba3808a4.webp first_page=eb5da5d03d6a4e4abb8859224fe0c637.webp
+2026-12-20 20:21:28 | INFO     | backend.image.tools.image_storage | 图片上传成功 product_id=101536 filename=13123537c0774f41a10373f4a001f415.webp size=948 original_size=8423

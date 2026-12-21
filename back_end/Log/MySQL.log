@@ -1,0 +1,77 @@
+2026-12-20 18:21:48 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 18:21:48 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 18:21:48 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=6
+2026-12-20 18:21:48 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=13
+2026-12-20 18:24:48 | INFO     | backend.mysql.tools.flush_view_counts | 浏览量写回MySQL成功 products=1 total_delta=1
+2026-12-20 19:09:41 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 19:09:41 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 19:09:41 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 19:09:41 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 19:10:02 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:20:01 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 20:20:01 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 20:20:01 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 20:20:01 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 20:20:01 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:20:10 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 20:20:10 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 20:20:10 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 20:20:10 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 20:20:12 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:20:24 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 20:20:24 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 20:20:24 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 20:20:24 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 20:20:30 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:20:38 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 20:20:38 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 20:20:38 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 20:20:38 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 20:20:44 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:20:53 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 20:20:53 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 20:20:53 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 20:20:53 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 20:20:59 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:21:21 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-20 20:21:21 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-20 20:21:21 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=2
+2026-12-20 20:21:21 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=1
+2026-12-20 20:21:36 | INFO     | backend.mysql.crud.orders | 超时待处理订单自动取消写入MySQL count=3
+2026-12-20 20:21:36 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-20 20:43:05 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-20 20:43:32 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构已自动补齐: orders.cancelled_by, product_images.thumbnail_url, orders.ix_orders_buyer_created, orders.ix_orders_seller_created, orders.ix_orders_status_created, orders.ix_orders_cancelled_by_time, orders.ix_orders_auto_complete, orders.ix_orders_auto_receive, products.ix_products_list, products.ix_products_seller_created, products.ix_products_ranked_list, fk_orders_cancelled_by
+2026-12-20 20:43:32 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-20 20:43:41 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构已自动补齐: orders.cancelled_by, product_images.thumbnail_url, orders.ix_orders_buyer_created, orders.ix_orders_seller_created, orders.ix_orders_status_created, orders.ix_orders_cancelled_by_time, orders.ix_orders_auto_complete, orders.ix_orders_auto_receive, products.ix_products_list, products.ix_products_seller_created, products.ix_products_ranked_list, fk_orders_cancelled_by
+2026-12-20 20:43:41 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-21 11:54:25 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-21 11:54:25 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-21 11:54:25 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-21 11:54:25 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=7
+2026-12-21 11:54:25 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=2
+2026-12-21 11:54:25 | INFO     | backend.mysql.crud.orders | 超时待处理订单自动取消写入MySQL count=1
+2026-12-21 11:54:25 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-21 11:54:57 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-21 11:54:57 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-21 11:54:57 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-21 11:54:57 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=7
+2026-12-21 11:54:57 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=2
+2026-12-21 11:54:58 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-21 11:55:26 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-21 11:55:26 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-21 11:55:26 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-21 11:55:26 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=7
+2026-12-21 11:55:26 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=2
+2026-12-21 11:55:28 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-21 11:55:58 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-21 11:55:58 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-21 11:55:58 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-21 11:55:58 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=7
+2026-12-21 11:55:58 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=2
+2026-12-21 11:56:02 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
+2026-12-21 12:10:14 | INFO     | backend.mysql.tools.lifespan | MySQL连接成功
+2026-12-21 12:10:14 | INFO     | backend.mysql.tools.ensure_feedback_schema | feedbacks 表已就绪
+2026-12-21 12:10:14 | INFO     | backend.mysql.tools.ensure_hardening_schema | 数据库加固结构检查完成，无需变更
+2026-12-21 12:10:14 | INFO     | backend.mysql.tools.warm_up_cache | 用户名布隆过滤器加载完成 users=7
+2026-12-21 12:10:14 | INFO     | backend.mysql.tools.warm_up_cache | 商品ID布隆过滤器加载完成 products=2
+2026-12-21 12:10:18 | INFO     | backend.mysql.tools.lifespan | MySQL连接池已关闭
