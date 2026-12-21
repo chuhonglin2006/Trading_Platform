@@ -113,6 +113,19 @@ async def get_message(user_id:int, conversation_id:int,before_id: int | None = N
     :return:聊天消息列表
     """
     async with async_session_maker() as session:
+        # 消息属于会话，必须先校验会话存在且当前用户是买家或卖家，
+        # 否则任何登录用户都可以通过自增的会话 ID 读取他人的私信。
+        conversation = await session.get(ChatConversation, conversation_id)
+        if conversation is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="聊天会话不存在"
+            )
+        if user_id not in (conversation.buyer_id, conversation.seller_id):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="无权访问该聊天"
+            )
         stmt = (
             select(ChatMessage)
             .where(ChatMessage.conversation_id == conversation_id)
@@ -329,7 +342,6 @@ async def check_chat_permission(user_id:int,conversation_id:int) -> bool:
                 detail="无权访问该聊天"
             )
         return True
-
 
 
 

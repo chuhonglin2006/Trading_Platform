@@ -21,6 +21,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 REFRESH_TOKEN_EXPIRE_DAYS = 30  # refresh token 有效期 每次刷新都会重新计时
 MAX_USER_SESSIONS = 20  # 每个用户最多保留的 refresh token 数量
 SESSION_VERSION_TTL_SECONDS = REFRESH_TOKEN_EXPIRE_DAYS * 86400 + 86400
+REVOKED_ACCESS_TOKEN_PREFIX = "revoked:access:"
 
 
 # 启动时检查配置 缺失或太弱就直接报错退出
@@ -98,6 +99,11 @@ def user_session_version_key(user_id: int) -> str:
     return f"user_session_version:{user_id}"
 
 
+def revoked_access_token_key(jti: str) -> str:
+    """已注销 access token 的黑名单 key（TTL 覆盖剩余有效期）"""
+    return f"{REVOKED_ACCESS_TOKEN_PREFIX}{jti}"
+
+
 async def get_session_version(redis, user_id: int) -> int:
     raw = await redis.get(user_session_version_key(user_id))
     try:
@@ -113,18 +119,20 @@ async def bump_session_version(redis, user_id: int) -> int:
     return version
 
 
-def _parse_refresh_value(raw) -> tuple[int, int] | None:
-    """兼容旧值（纯 user_id）和新值（user_id:session_version）"""
+def _parse_refresh_value(raw) -> tuple[int, int, str | None] | None:
+    """兼容旧值（纯 user_id / user_id:session_version）和新值（user_id:session_version:jti）"""
     if raw is None:
         return None
     if isinstance(raw, bytes):
         raw = raw.decode()
     text = str(raw)
     try:
-        if ":" in text:
-            user_id, version = text.split(":", 1)
-            return int(user_id), int(version)
-        return int(text), 0
+        parts = text.split(":", 2)
+        if len(parts) == 1:
+            return int(parts[0]), 0, None
+        if len(parts) == 2:
+            return int(parts[0]), int(parts[1]), None
+        return int(parts[0]), int(parts[1]), parts[2] or None
     except (TypeError, ValueError):
         return None
 
@@ -152,11 +160,13 @@ async def _remember_refresh_token(redis, user_id: int, token: str) -> None:
 async def create_user_tokens(redis, user_id: int) -> dict[str, str]:
     """一次签发带会话版本的 access token 和 refresh token"""
     version = await get_session_version(redis, user_id)
-    access_token = create_token({"user_id": user_id, "sv": version})
+    # jti 让单个 access token 可在退出登录时立即拉黑，而不影响该用户的其他设备。
+    jti = secrets.token_urlsafe(18)
+    access_token = create_token({"user_id": user_id, "sv": version, "jti": jti})
     refresh_token = secrets.token_urlsafe(48)
     await redis.set(
         refresh_key(refresh_token),
-        f"{user_id}:{version}",
+        f"{user_id}:{version}:{jti}",
         ex=REFRESH_TOKEN_EXPIRE_DAYS * 86400
     )
     await _remember_refresh_token(redis, user_id, refresh_token)
@@ -167,14 +177,19 @@ async def create_user_tokens(redis, user_id: int) -> dict[str, str]:
 
 
 async def is_token_session_valid(redis, payload: dict[str, Any]) -> bool:
-    """校验 access token 里的会话版本是否仍为当前版本"""
+    """校验 access token 的会话版本，以及是否已被退出登录拉黑"""
     user_id = payload.get("user_id")
     if not isinstance(user_id, int):
         return False
     token_version = payload.get("sv", 0)
     if not isinstance(token_version, int):
         return False
-    return token_version == await get_session_version(redis, user_id)
+    if token_version != await get_session_version(redis, user_id):
+        return False
+    jti = payload.get("jti")
+    if jti and await redis.exists(revoked_access_token_key(str(jti))):
+        return False
+    return True
 
 
 async def revoke_all_user_sessions(redis, user_id: int) -> int:
@@ -194,8 +209,8 @@ async def revoke_all_user_sessions(redis, user_id: int) -> int:
     return version
 
 
-async def consume_refresh_token(redis, refresh_token: str) -> tuple[int, int] | None:
-    """原子读取并删除 refresh token，返回 (user_id, session_version)"""
+async def consume_refresh_token(redis, refresh_token: str) -> tuple[int, int, str | None] | None:
+    """原子读取并删除 refresh token，返回 (user_id, session_version, access_jti)"""
     key = refresh_key(refresh_token)
     raw = await redis.eval(
         "local v = redis.call('GET', KEYS[1]); "
@@ -211,10 +226,19 @@ async def consume_refresh_token(redis, refresh_token: str) -> tuple[int, int] | 
 
 
 async def revoke_refresh_session(redis, refresh_token: str) -> None:
-    """退出登录：删除单个 refresh token，并从用户会话集合中移除"""
+    """退出登录：删除单个 refresh token，并拉黑与它配对的 access token"""
     key = refresh_key(refresh_token)
     raw = await redis.get(key)
     await redis.delete(key)
     parsed = _parse_refresh_value(raw)
     if parsed is not None:
         await redis.zrem(user_sessions_key(parsed[0]), refresh_token)
+        jti = parsed[2]
+        if jti:
+            # access token 最长存活 ACCESS_TOKEN_EXPIRE_MINUTES 分钟，
+            # 黑名单 TTL 覆盖它即可，不会无限增长。
+            await redis.set(
+                revoked_access_token_key(jti),
+                "1",
+                ex=ACCESS_TOKEN_EXPIRE_MINUTES * 60 + 60,
+            )

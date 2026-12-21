@@ -1,6 +1,21 @@
 (() => {
     'use strict';
 
+    // CSP 不允许内联事件处理器：图片加载失败时统一用 data-fallback 文案回退。
+    document.addEventListener('error', (event) => {
+        const target = event.target;
+
+        if (!(target instanceof HTMLImageElement)) return;
+
+        const fallback = target.getAttribute('data-fallback');
+        if (fallback === null) return;
+
+        target.style.display = 'none';
+        if (target.parentElement) {
+            target.parentElement.textContent = fallback;
+        }
+    }, true);
+
     const API = {
         me: '/api/admin/me',
         overview: '/api/admin/overview',
@@ -371,7 +386,7 @@
             return `<span style="${wrapperStyle};color:#9ca3af;font-size:12px;">无</span>`;
         }
 
-        return `<span style="${wrapperStyle}"><img src="${escapeHTML(url)}" alt="用户头像" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.textContent='无';"></span>`;
+        return `<span style="${wrapperStyle}"><img src="${escapeHTML(url)}" alt="用户头像" loading="lazy" style="width:100%;height:100%;object-fit:cover;" data-fallback="无"></span>`;
     }
 
     function productThumbnail(product) {
@@ -398,7 +413,7 @@
                     class="product-thumbnail"
                     alt="商品主图"
                     loading="lazy"
-                    onerror="this.style.display='none';this.parentElement.textContent='图片加载失败'"
+                    data-fallback="图片加载失败"
                 >
             </button>
         `;

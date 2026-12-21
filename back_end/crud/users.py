@@ -43,7 +43,13 @@ app_logger = get_logger(__name__, "python")
 
 
 _LOGIN_MAX_FAILURES = 5
-_LOGIN_WINDOW_SECONDS = 300
+_LOGIN_WINDOW_SECONDS = 900
+_LOGIN_IP_MAX_FAILURES = 30
+_LOGIN_IP_WINDOW_SECONDS = 900
+# 渐进式冷却：连续失败越多，下一次可尝试前的等待越久。
+# 第一次触发在 5 次（60 秒），避免旧逻辑下 5 次失败直接锁满 5 分钟被用于定向 DoS；
+# 同时整体猜测速率比原先 5 次/5 分钟更低。
+_LOGIN_COOLDOWN_STEPS = ((9, 900), (7, 180), (5, 60))
 _login_failures: dict[str, deque[float]] = defaultdict(deque)
 _login_lock = Lock()
 
@@ -71,15 +77,46 @@ def _login_fail_key(login_ip: str, user_email: str) -> str:
     email_id = hash_email((user_email or "").strip().lower())
     return f"ratelimit:login:{(login_ip or 'unknown').strip()}:{email_id}"
 
+
+def _login_cooldown_key(login_ip: str, user_email: str) -> str:
+    email_id = hash_email((user_email or "").strip().lower())
+    return f"ratelimit:login:cooldown:{(login_ip or 'unknown').strip()}:{email_id}"
+
+
+def _login_ip_fail_key(login_ip: str) -> str:
+    return f"ratelimit:login:ip:{(login_ip or 'unknown').strip()}"
+
+
 async def _check_login_rate(redis, login_ip: str, user_email: str) -> None:
-    """ 登录前检查 失败次数达到上限就拒绝 """
-    key = _login_fail_key(login_ip, user_email)
+    """ 登录前检查：IP 维度防撞库 + IP+账号维度渐进冷却 """
+    ip_key = _login_ip_fail_key(login_ip)
     try:
-        raw = await redis.get(key)
-        if raw is not None and int(raw) >= _LOGIN_MAX_FAILURES:
-            retry_after = max(await redis.ttl(key), 1)
+        raw_ip = await redis.get(ip_key)
+        if raw_ip is not None and int(raw_ip) >= _LOGIN_IP_MAX_FAILURES:
+            retry_after = max(await redis.ttl(ip_key), 1)
             logger.warning(
-                "登录失败次数达到上限 ip=%s retry_after=%s",
+                "同一 IP 登录失败次数达到上限 ip=%s retry_after=%s",
+                login_ip,
+                retry_after
+            )
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=f"登录失败次数过多，请 {retry_after} 秒后再试",
+                headers={"Retry-After": str(retry_after)}
+            )
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("登录 IP 限流读取失败，本次请求放行 ip=%s", login_ip)
+
+    key = _login_fail_key(login_ip, user_email)
+    cooldown_key = _login_cooldown_key(login_ip, user_email)
+    try:
+        cooldown_ttl = await redis.ttl(cooldown_key)
+        if cooldown_ttl > 0:
+            retry_after = max(cooldown_ttl, 1)
+            logger.warning(
+                "登录冷却中 ip=%s retry_after=%s",
                 login_ip,
                 retry_after
             )
@@ -98,19 +135,33 @@ async def _check_login_rate(redis, login_ip: str, user_email: str) -> None:
 
 async def _record_login_failure(redis, login_ip: str, user_email: str) -> None:
     key = _login_fail_key(login_ip, user_email)
+    cooldown_key = _login_cooldown_key(login_ip, user_email)
+    ip_key = _login_ip_fail_key(login_ip)
     try:
         pipe = redis.pipeline(transaction=True)
         pipe.incr(key)
         pipe.ttl(key)
-        count, ttl = await pipe.execute()
+        pipe.set(ip_key, 0, nx=True, ex=_LOGIN_IP_WINDOW_SECONDS)
+        pipe.incr(ip_key)
+        count, ttl, _ip_created, _ip_count = await pipe.execute()
         if count == 1 or ttl == -1:           # 首次失败 或 key 没有过期时间
             await redis.expire(key, _LOGIN_WINDOW_SECONDS)
+        cooldown = 0
+        for threshold, seconds in _LOGIN_COOLDOWN_STEPS:
+            if count >= threshold:
+                cooldown = seconds
+                break
+        if cooldown:
+            await redis.set(cooldown_key, "1", ex=cooldown)
     except Exception:
         logger.exception("记录登录失败次数出错 ip=%s", login_ip)
 
 async def _clear_login_failures(redis, login_ip: str, user_email: str) -> None:
     try:
-        await redis.delete(_login_fail_key(login_ip, user_email))
+        await redis.delete(
+            _login_fail_key(login_ip, user_email),
+            _login_cooldown_key(login_ip, user_email),
+        )
     except Exception:
         logger.exception("清除登录失败记录出错 ip=%s", login_ip)
 
@@ -988,7 +1039,7 @@ async def refresh_tokens(redis, refresh_token: str) -> dict[str, str]:
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="登录已过期，请重新登录"
         )
-    user_id, token_version = parsed
+    user_id, token_version, _access_jti = parsed
     if token_version != await get_session_version(redis, user_id):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -1316,9 +1367,6 @@ async def user_reset_password(redis, user_email: str, email_code: str,new_passwo
         # 密码已修改成功，会话撤销失败只记日志，不回滚密码
         app_logger.exception("重置密码后撤销用户会话失败 user_id=%s", user_id)
     app_logger.info("用户重置密码成功 user_id=%s ip=%s", user_id, ip)
-
-
-
 
 
 

@@ -52,7 +52,7 @@ app = FastAPI(
 
 @app.middleware("http")
 async def add_security_headers(request, call_next):
-    """为 API 响应补充基础安全响应头。"""
+    """为 API 响应补充请求追踪头；安全响应头由 nginx 统一设置，避免重复/冲突。"""
     request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
     started_at = time.perf_counter()
 
@@ -103,12 +103,6 @@ async def add_security_headers(request, call_next):
         pass
 
     response.headers.setdefault("X-Request-ID", request_id)
-    response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    response.headers.setdefault("X-Frame-Options", "DENY")
-    response.headers.setdefault(
-        "Referrer-Policy",
-        "strict-origin-when-cross-origin"
-    )
     return response
 
 """添加中间件"""
