@@ -250,15 +250,25 @@ def not_found() -> HTTPException:
     """
     return HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="商品不存在")
 
+# 首次浏览才累加浏览量：判重和计数在一次往返内完成
+_RECORD_VIEW_LUA = """
+if redis.call('set', KEYS[1], 1, 'NX', 'EX', ARGV[2]) then
+    redis.call('hincrby', KEYS[2], ARGV[1], 1)
+end
+return 0
+"""
+
 async def finish(redis,detail:dict,active_order_status,viewer_id,client_ip: str | None = None,) -> dict[str,Any]:
     """ 统一出口 记录浏览器 + 拼响应 """
     seller_id = (detail.get("seller") or {}).get("id")
     who = f"u{viewer_id}" if viewer_id else f"ip{client_ip or 'unknown'}"
     if viewer_id != seller_id:
         try:
-            first_view = await redis.set(f"product:viewed:{detail['id']}:{who}", 1, nx=True, ex=600)
-            if first_view:
-                await redis.hincrby("product:view_delta", str(detail["id"]), 1)
+            await redis.eval(
+                _RECORD_VIEW_LUA, 2,
+                f"product:viewed:{detail['id']}:{who}", "product:view_delta",
+                str(detail["id"]), 600,
+            )
         except Exception:
             redis_logger.exception(
                 "记录商品浏览量失败 product_id=%s viewer=%s",

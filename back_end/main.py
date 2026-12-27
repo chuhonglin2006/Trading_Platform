@@ -91,13 +91,18 @@ async def add_security_headers(request, call_next):
         ):
             day = time.strftime("%Y%m%d")
             visit_key = f"stats:visit:{day}"
-            if await redis.sadd(visit_key, get_client_ip(request)):
-                await redis.incr("stats:visit:total")
-            await redis.expire(visit_key, 40 * 86400)
-
             pv_key = f"stats:pv:{day}"
-            await redis.incr(pv_key)
-            await redis.expire(pv_key, 40 * 86400)
+
+            # 四条命令一次往返发出（统计数据不要求原子性）
+            async with redis.pipeline(transaction=False) as pipe:
+                pipe.sadd(visit_key, get_client_ip(request))
+                pipe.expire(visit_key, 40 * 86400)
+                pipe.incr(pv_key)
+                pipe.expire(pv_key, 40 * 86400)
+                added, *_ = await pipe.execute()
+
+            if added:  # 当天新 IP 才多一次往返
+                await redis.incr("stats:visit:total")
     except Exception:
         # 统计失败不能影响业务请求
         pass
@@ -111,8 +116,6 @@ allowed_origins = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ALLOWED_ORIGINS",
-        "https://chuhlblog.top,"
-        "https://www.chuhlblog.top,"
         "http://localhost,"
         "https://localhost,"
         "capacitor://localhost,"
