@@ -3,11 +3,13 @@
 排序分由后台写入 ``products.rank_score``，列表/搜索只按该字段和 id 排序。
 权重集中放在这里，后续调整只需要改常量并重新初始化分数。
 """
+import asyncio
 import datetime
 from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import select, text
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database.mysql_config import async_session_maker
@@ -24,6 +26,9 @@ RANK_SCORE_DECIMALS = 4
 
 # 后台刷新新鲜度分的间隔
 RANK_REFRESH_INTERVAL_SECONDS = 300
+# 每批覆盖的 ID 跨度，一批一个事务，行锁很快释放
+RANK_REFRESH_BATCH_SIZE = 2000
+RANK_REFRESH_BATCH_PAUSE_SECONDS = 0.02
 
 _RANK_FORMULA_SQL = (
     "ROUND("
@@ -112,23 +117,56 @@ async def refresh_seller_product_ranks(seller_id: int) -> int:
         return int(result.rowcount or 0)
 
 
-async def refresh_all_product_ranks() -> int:
-    """刷新在售/下架且已审核通过商品的新鲜度分（后台定时任务使用）。"""
+async def _update_rank_batch(stmt, params: dict[str, Any]) -> int:
+    """单批更新并提交；遇到死锁或锁等待超时只重试这一批。"""
+    for attempt in range(1, 4):
+        try:
+            async with async_session_maker() as session:
+                result = await session.execute(stmt, params)
+                await session.commit()
+                return int(result.rowcount or 0)
+        except OperationalError as e:
+            code = e.orig.args[0] if e.orig and e.orig.args else None
+            if code not in (1205, 1213) or attempt == 3:
+                raise
+            await asyncio.sleep(0.2 * attempt)
+    return 0
+
+
+async def refresh_all_product_ranks(on_batch=None) -> int:
+    """分批刷新在售/下架且已审核通过商品的新鲜度分（后台定时任务使用）。
+
+    on_batch: 可选的异步回调，每批提交后调用一次（用于锁续期）。
+    """
+    # FORCE INDEX + STRAIGHT_JOIN：保证按主键范围扫描 products，避免每批都扫全表
     stmt = text(
         f"""
-        UPDATE products p
-        JOIN users u ON u.id = p.seller_id
+        UPDATE products p FORCE INDEX (PRIMARY)
+        STRAIGHT_JOIN users u ON u.id = p.seller_id
         LEFT JOIN (
             SELECT DISTINCT user_id
             FROM student_verifications
             WHERE status = 'approved'
         ) sv ON sv.user_id = p.seller_id
         SET p.rank_score = {_RANK_FORMULA_SQL}
-        WHERE p.review_status = 'approved'
+        WHERE p.id BETWEEN :lo AND :hi
+          AND p.review_status = 'approved'
           AND p.status IN ('on_sale', 'off_sale')
         """
     )
     async with async_session_maker() as session:
-        result = await session.execute(stmt, _rank_params())
-        await session.commit()
-        return int(result.rowcount or 0)
+        min_id, max_id = (
+            await session.execute(text("SELECT MIN(id), MAX(id) FROM products"))
+        ).one()
+    if min_id is None:
+        return 0
+
+    params = _rank_params()
+    updated = 0
+    for lo in range(min_id, max_id + 1, RANK_REFRESH_BATCH_SIZE):
+        hi = lo + RANK_REFRESH_BATCH_SIZE - 1
+        updated += await _update_rank_batch(stmt, {**params, "lo": lo, "hi": hi})
+        if on_batch:
+            await on_batch()
+        await asyncio.sleep(RANK_REFRESH_BATCH_PAUSE_SECONDS)
+    return updated
